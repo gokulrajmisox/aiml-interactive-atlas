@@ -1,7 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
+import { ALL_PROBLEM_SUMMARIES, FORMULAS_DATA } from "../data/problemsRegistry";
 
-export default function SearchModal({ open, onClose, topics, glossary, onSelectTopic }) {
+export default function SearchModal({
+  open,
+  onClose,
+  topics,
+  glossary,
+  onSelectTopic,
+  onSelectPath,
+}) {
   const [q, setQ] = useState("");
 
   useEffect(() => {
@@ -16,15 +24,28 @@ export default function SearchModal({ open, onClose, topics, glossary, onSelectT
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
     if (!term) {
-      return { topics: topics.slice(0, 6), terms: glossary.slice(0, 4) };
+      return {
+        problems: ALL_PROBLEM_SUMMARIES.filter((p) => p.important).slice(0, 5),
+        formulas: FORMULAS_DATA.formulas.slice(0, 4),
+        topics: topics.slice(0, 5),
+        terms: glossary.slice(0, 4),
+      };
     }
     return {
+      problems: ALL_PROBLEM_SUMMARIES.filter((p) =>
+        `${p.title} ${p.topicTitle} ${p.preview} unit ${p.unit} ${p.difficulty}`
+          .toLowerCase()
+          .includes(term)
+      ).slice(0, 8),
+      formulas: FORMULAS_DATA.formulas.filter((f) =>
+        `${f.name} ${f.topic} ${f.concept} ${f.category} ${f.meaning}`.toLowerCase().includes(term)
+      ).slice(0, 5),
       topics: topics
         .filter((t) => `${t.title} ${t.summary} unit ${t.unit}`.toLowerCase().includes(term))
-        .slice(0, 8),
+        .slice(0, 6),
       terms: glossary
         .filter((g) => `${g.term} ${g.definition}`.toLowerCase().includes(term))
-        .slice(0, 6),
+        .slice(0, 5),
     };
   }, [q, topics, glossary]);
 
@@ -49,7 +70,7 @@ export default function SearchModal({ open, onClose, topics, glossary, onSelectT
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search 40 lessons, algorithms, or 213 glossary terms..."
+            placeholder="Search 141 problems, 50+ formulas, 40 lessons, or glossary..."
             className="w-full bg-transparent text-base outline-none placeholder:text-[#6f6f5c]"
           />
           <button
@@ -62,7 +83,63 @@ export default function SearchModal({ open, onClose, topics, glossary, onSelectT
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-5 space-y-6">
+        <div className="max-h-[68vh] overflow-y-auto p-5 space-y-6">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[#6f6f5c] mb-2">
+              Worked Problems ({results.problems.length})
+            </p>
+            {results.problems.length === 0 ? (
+              <p className="text-sm text-[#6f6f5c]">No matching problems.</p>
+            ) : (
+              <div className="divide-y divide-[#0d0d0c]/10">
+                {results.problems.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => onSelectPath?.(p.path)}
+                    className="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#0d0d0c]/[0.05] px-2 rounded-lg cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-medium block truncate">{p.title}</span>
+                      <span className="text-xs text-[#6f6f5c]">
+                        Unit 0{p.unit} · {p.topicTitle} · {p.difficulty}
+                      </span>
+                    </div>
+                    <ArrowUpRight size={15} className="shrink-0 text-[#6f6f5c]" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[#6f6f5c] mb-2">
+              Formulas ({results.formulas.length})
+            </p>
+            {results.formulas.length === 0 ? (
+              <p className="text-sm text-[#6f6f5c]">No matching formulas.</p>
+            ) : (
+              <div className="divide-y divide-[#0d0d0c]/10">
+                {results.formulas.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => onSelectPath?.(`/problems/formulas?q=${encodeURIComponent(f.name)}`)}
+                    className="w-full py-2 flex items-center justify-between gap-3 text-left hover:bg-[#0d0d0c]/[0.05] px-2 rounded-lg cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-medium text-sm block truncate">{f.name}</span>
+                      <span className="text-xs text-[#6f6f5c]">
+                        Unit 0{f.unit} · {f.category}
+                      </span>
+                    </div>
+                    <ArrowUpRight size={15} className="shrink-0 text-[#6f6f5c]" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-[#6f6f5c] mb-2">
               Lessons ({results.topics.length})

@@ -1,0 +1,257 @@
+{
+  "id": "unit-4-salary-normal-equation",
+  "slug": "salary-normal-equation",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 21,
+  "title": "Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+  "originalTitle": "salary normal equation",
+  "topicSlug": "linear-regression",
+  "topicTitle": "Linear Regression & Least Squares",
+  "lessonPath": "/learn/unit-4/linear-regression",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 14,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Build the design matrix X with a leading bias column of 1s",
+      "Compute XᵀX, invert it cleanly (2×2 or 3×3), multiply by Xᵀy to solve w = (XᵀX)⁻¹Xᵀy",
+      "Verify that the Normal Equation gives the EXACT same solution as scalar OLS on 1D problems"
+    ],
+    "prerequisites": [
+      "Matrix transpose, multiplication, and 2×2 inverse"
+    ],
+    "realWorldRelevance": "The Normal Equation generalizes OLS seamlessly to multiple features (size, bedrooms, age) in one single matrix equation."
+  },
+  "statement": {
+    "fullMarkdown": "Find the line for the experience and salary data again. This time, use the normal equation w = (XᵀX)⁻¹Xᵀy.",
+    "given": "This time, use the normal equation w = (XᵀX)⁻¹Xᵀy.",
+    "find": "Find the line for the experience and salary data again.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "For design matrix X (n × (d+1), first column all 1s) and target vector y, minimizing ‖y − Xw‖² yields the Normal Equation XᵀXw = Xᵀy, with closed-form solution w = (XᵀX)⁻¹Xᵀy whenever XᵀX is invertible.",
+    "terminology": [
+      {
+        "term": "Design Matrix (X)",
+        "meaning": "Each row is [1, xᵢ₁, …, xᵢd] for one training example."
+      },
+      {
+        "term": "Gram Matrix (XᵀX)",
+        "meaning": "Symmetric (d+1) × (d+1) matrix summarizing feature inner products."
+      },
+      {
+        "term": "2×2 Inverse",
+        "meaning": "[[a, b], [c, d]]⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]."
+      }
+    ],
+    "intuition": "Geometrically, Xw is the orthogonal projection of y onto the column space of X—so the error vector (y − Xw) is perpendicular to every column of X: Xᵀ(y − Xw) = 0!",
+    "howItWorks": "1) Write X with column of 1s. 2) Compute XᵀX (check symmetry!). 3) Compute Xᵀy. 4) Invert XᵀX (or solve linear system) and multiply to get w = [w₀, w₁, …]ᵀ.",
+    "whyUsed": "Solves multi-feature linear regression in one shot with zero learning-rate tuning.",
+    "whenToApply": "Multi-feature regression or exam problems explicitly asking for w = (XᵀX)⁻¹Xᵀy."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "| Experience x (years) | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| Salary y (lakh rupees per year) | 2 | 4 | 5 | 4 | 5 |",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Execute Step 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "X has a column of 1s and a column with the years of experience. For a 2 × 2 matrix, the inverse needs only the *determinant*.\n\n1. X has the rows (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5), and y = (2, 4, 5, 4, 5). So:",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Apply Mathematical Formula",
+      "why": "Applying the governing equation explicitly shows every intermediate numerical transformation.",
+      "content": ":::math\nX^T X = \\begin{bmatrix} 5 & 15 \\\\ 15 & 55 \\end{bmatrix}, \\quad X^T y = \\begin{bmatrix} 20 \\\\ 66 \\end{bmatrix}\n:::",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Apply Mathematical Formula",
+      "why": "Applying the governing equation explicitly shows every intermediate numerical transformation.",
+      "content": "2. The determinant is 5 × 55 − 15 × 15 = 50.\n3. Multiply the inverse by Xᵀy:\n\n:::math\nw = \\frac{1}{50} \\begin{bmatrix} 55 & -15 \\\\ -15 & 5 \\end{bmatrix} \\begin{bmatrix} 20 \\\\ 66 \\end{bmatrix} = \\frac{1}{50} \\begin{bmatrix} 110 \\\\ 30 \\end{bmatrix} = \\begin{bmatrix} 2.2 \\\\ 0.6 \\end{bmatrix}\n:::",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "*w₀ = 2.2* and *w₁ = 0.6*, the same line as before.",
+      "result": "w₀ = 2.2 and w₁ = 0.6, the same line as before."
+    }
+  ],
+  "conclusion": "*w₀ = 2.2* and *w₁ = 0.6*, the same line as before.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Visual Explanation — Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters).",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+      "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+      "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+    "teaches": "Explains ordinary least squares line fitting, squared residuals, and R² goodness-of-fit."
+  },
+  "workedExample": {
+    "title": "Normal Equation on 3 Points: (0, 1), (1, 3), (2, 5)",
+    "given": "x = [0, 1, 2], y = [1, 3, 5]ᵀ.",
+    "required": "Solve w = (XᵀX)⁻¹Xᵀy.",
+    "steps": [
+      {
+        "label": "Step 1: Design matrix X",
+        "detail": "X = [[1, 0], [1, 1], [1, 2]]."
+      },
+      {
+        "label": "Step 2: XᵀX and Xᵀy",
+        "detail": "XᵀX = [[3, 3], [3, 5]] (det = 15 − 9 = 6). Xᵀy = [9, 13]ᵀ."
+      },
+      {
+        "label": "Step 3: Inverse (XᵀX)⁻¹",
+        "detail": "(1/6) [[5, −3], [−3, 3]]."
+      },
+      {
+        "label": "Step 4: Multiply",
+        "detail": "w = (1/6) [5(9) − 3(13), −3(9) + 3(13)]ᵀ = (1/6) [6, 12]ᵀ = [1, 2]ᵀ → ŷ = 1 + 2x."
+      }
+    ],
+    "finalAnswer": "w₀ = 1, w₁ = 2 (ŷ = 1 + 2x, exact zero error!).",
+    "explanation": "Notice XᵀX is always symmetric (off-diagonals both equal Σx = 3)—use that as a quick check!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting the column of 1s in X (which forces the regression line through the origin w₀ = 0!).",
+      "Forgetting to divide by the determinant (ad − bc) when inverting the 2×2 matrix."
+    ],
+    "examTips": [
+      "Check that XᵀX is symmetric AND that its (1,1) entry equals n (the number of training examples)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on linear regression & least squares and look for Find the line for the experience and salary data again.",
+    "approachSummary": "1) Write X with column of 1s. 2) Compute XᵀX (check symmetry!). 3) Compute Xᵀy. 4) Invert XᵀX (or solve linear system) and multiply to get w = [w₀, w₁, …]ᵀ."
+  },
+  "practice": [
+    {
+      "id": "unit-4-salary-normal-equation-q1",
+      "difficulty": "beginner",
+      "question": "Why do we prepend a column of 1s to the design matrix X?",
+      "options": [
+        "To make X square",
+        "To include the intercept (bias) term w₀ inside the single matrix product Xw",
+        "To normalize feature x₁",
+        "To ensure all predictions are ≥ 1"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute [1, x] · [w₀, w₁]ᵀ.",
+      "explanation": "The 1 multiplies w₀ in every row, turning w₀ + w₁x₁ + … into a clean matrix product Xw."
+    },
+    {
+      "id": "unit-4-salary-normal-equation-q2",
+      "difficulty": "intermediate",
+      "question": "When is XᵀX NOT invertible (singular)?",
+      "options": [
+        "When y has negative values",
+        "When features are linearly dependent (collinear) or when features exceed samples (d + 1 > n)",
+        "When all residuals are zero",
+        "When n is odd"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about what makes det(XᵀX) = 0.",
+      "explanation": "Exact multicollinearity or more parameters than rows makes XᵀX rank-deficient (fixed by Ridge regression adding +λI!)."
+    },
+    {
+      "id": "unit-4-salary-normal-equation-q3",
+      "difficulty": "exam-level",
+      "question": "Given XᵀX = [[4, 2], [2, 2]] and Xᵀy = [10, 6]ᵀ, what is w = (XᵀX)⁻¹Xᵀy?",
+      "options": [
+        "[2, 1]ᵀ",
+        "[1, 2]ᵀ",
+        "[3, −1]ᵀ",
+        "[2, 2]ᵀ"
+      ],
+      "answerIndex": 0,
+      "hint": "Check XᵀX · w = Xᵀy directly or invert with det = 8 − 4 = 4.",
+      "explanation": "Check [2, 1]ᵀ: 4(2)+2(1)=10 and 2(2)+2(1)=6! Matches Xᵀy identically."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "normal-eq",
+      "name": "Normal Equation",
+      "latex": "\\mathbf{w} = (\\mathbf{X}^T \\mathbf{X})^{-1} \\mathbf{X}^T \\mathbf{y}",
+      "meaning": "Closed-form multi-feature least-squares weight vector requiring O(d³) matrix inversion."
+    },
+    {
+      "id": "linear-reg-model",
+      "name": "Linear Regression Model",
+      "latex": "\\hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \\cdots + w_d x_d = \\mathbf{w}^T \\mathbf{x}",
+      "meaning": "Predicts a continuous output as a weighted linear combination of input features."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+      "path": "/problems/unit-04/salary-least-squares",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Multi-Class Softmax Probabilities from Raw Logits",
+      "path": "/problems/unit-04/softmax",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-hours-gradient-descent",
+      "slug": "hours-gradient-descent",
+      "unitSlug": "unit-04",
+      "title": "Linear Regression Fitted with Gradient Descent",
+      "difficulty": "exam-level",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/hours-gradient-descent"
+    },
+    {
+      "id": "unit-4-hours-least-squares",
+      "slug": "hours-least-squares",
+      "unitSlug": "unit-04",
+      "title": "Simple Linear Regression via Ordinary Least Squares (Hours vs Marks)",
+      "difficulty": "intermediate",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/hours-least-squares"
+    },
+    {
+      "id": "unit-4-house-normal-equation",
+      "slug": "house-normal-equation",
+      "unitSlug": "unit-04",
+      "title": "Multiple Linear Regression via Normal Equation (House Price)",
+      "difficulty": "exam-level",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/house-normal-equation"
+    },
+    {
+      "id": "unit-4-salary-least-squares",
+      "slug": "salary-least-squares",
+      "unitSlug": "unit-04",
+      "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+      "difficulty": "intermediate",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/salary-least-squares"
+    }
+  ]
+}

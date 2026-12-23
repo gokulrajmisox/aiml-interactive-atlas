@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "extract": "node scripts/extract-content.mjs"
+    "extract": "node scripts/extract-content.mjs",
+    "build:problems": "node scripts/build-problems-content.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@barba/core": "^2.10.3",
@@ -28,7 +30,11 @@
     "vecteur": "^0.3.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^7.1.2",
     "vite": "^6.3.5"
   }
 }

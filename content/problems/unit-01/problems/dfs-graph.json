@@ -1,0 +1,281 @@
+{
+  "id": "unit-1-dfs-graph",
+  "slug": "dfs-graph",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 14,
+  "title": "Depth-First Search (DFS) on a Graph",
+  "originalTitle": "DFS on a graph",
+  "topicSlug": "uninformed-search",
+  "topicTitle": "Uninformed Search",
+  "lessonPath": "/learn/unit-1/uninformed-search",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Trace Depth-First Search accurately using a LIFO stack (and pushing neighbors in reverse order if visiting left-to-right)",
+      "Compare DFS's O(bm) linear memory advantage against BFS's O(b^d) exponential memory",
+      "Explain why DFS is neither optimal nor complete in infinite-depth spaces without cycle checking"
+    ],
+    "prerequisites": [
+      "Stacks (LIFO: push and pop at the same end)",
+      "Recursion and backtracking"
+    ],
+    "realWorldRelevance": "DFS underpins topological sorting, cycle detection, compiler dependency analysis, puzzle backtracking, and memory-constrained embedded search."
+  },
+  "statement": {
+    "fullMarkdown": "Use DFS on the same graph as BFS example 2. Start at node 0. The goal is node 3. Is the path as short as the BFS path?",
+    "given": "Start at node 0. The goal is node 3.",
+    "find": "Use DFS on the same graph as BFS example 2. Is the path as short as the BFS path?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Depth-First Search (DFS) always expands the deepest unexpanded node in the frontier, using a Last-In, First-Out (LIFO) stack or call-stack recursion.",
+    "terminology": [
+      {
+        "term": "LIFO Stack",
+        "meaning": "Frontier structure where the most recently pushed child is popped first."
+      },
+      {
+        "term": "Backtracking",
+        "meaning": "Returning to the most recent ancestor with unexplored siblings after reaching a dead end."
+      },
+      {
+        "term": "Maximum Depth (m)",
+        "meaning": "Length of the longest path in the state space (may be infinite)."
+      },
+      {
+        "term": "Graph DFS",
+        "meaning": "DFS augmented with a visited set so cycles do not cause infinite loops in finite graphs."
+      }
+    ],
+    "intuition": "DFS walks down one corridor of a maze all the way to a dead end before stepping back to the last junction and trying the next corridor.",
+    "howItWorks": "Push the start node onto the stack. Pop the top node; if not the goal, push its unvisited children (in reverse alphabetical order so the alphabetically first child sits on top of the stack). Repeat until the goal is found or the stack empties.",
+    "whyUsed": "DFS requires only O(bm) memory (storing just the current path and its siblings), making it viable when BFS runs out of RAM.",
+    "whenToApply": "Use when memory is tight, solutions are deep and plentiful, or you need exhaustive topological/backtracking exploration."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Visit the first successor that is not yet visited. At a dead end, *backtrack*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Visit | What happens |\n| --- | --- | --- |\n| 1 | 0 | Not the goal. Go to its first successor, 5. |\n| 2 | 5 | Not the goal. Go to 4. |\n| 3 | 4 | Not the goal. Its successors are 1 and 2. Go to 1. |\n| 4 | 1 | Not the goal. It has no unvisited successors, so *backtrack* to 4. |\n| 5 | 2 | Not the goal. 4 is already visited, so go to 3. |\n| 6 | 3 | *This is the goal.* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The path is *0 → 5 → 4 → 2 → 3*, with 4 steps. BFS found a path with only 2 steps. So DFS does *not* always find the shortest path.",
+      "result": "The path is 0 → 5 → 4 → 2 → 3, with 4 steps. BFS found a path with only 2 steps. So DFS does not always find the shortest path."
+    }
+  ],
+  "conclusion": "The path is *0 → 5 → 4 → 2 → 3*, with 4 steps. BFS found a path with only 2 steps. So DFS does *not* always find the shortest path.",
+  "diagram": {
+    "kind": "graph-search",
+    "title": "Graph Search — Depth-First Search (DFS) on a Graph",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Depth-First Search (DFS) on a Graph.",
+    "barData": [
+      {
+        "label": "1",
+        "value": 5
+      },
+      {
+        "label": "2",
+        "value": 4
+      },
+      {
+        "label": "3",
+        "value": 1
+      },
+      {
+        "label": "4",
+        "value": 4
+      },
+      {
+        "label": "5",
+        "value": 4
+      },
+      {
+        "label": "6",
+        "value": 3
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+      "alt": "Animated Breadth-First Search traversing a tree level by level",
+      "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+      "type": "gif",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "pcKY4hjDrxk",
+    "title": "5.1 Graph Traversals — BFS & DFS",
+    "source": "Abdul Bari",
+    "url": "https://www.youtube.com/watch?v=pcKY4hjDrxk",
+    "teaches": "Walks through FIFO queue operations in BFS and LIFO stack/recursion in DFS step by step on graphs and trees."
+  },
+  "workedExample": {
+    "title": "DFS with Explicit LIFO Stack on a Branching Tree (S to G)",
+    "given": "Tree edges: S → {A, B}, A → {C, D}, B → {E, G}, D → {F}. Goal = G. Visit children left-to-right.",
+    "required": "Show the LIFO stack trace, visit order, and returned path.",
+    "steps": [
+      {
+        "label": "Step 1: Pop S",
+        "detail": "Push children right-to-left (B then A) so A is on top. Stack (top left) = [A, B]."
+      },
+      {
+        "label": "Step 2: Pop A",
+        "detail": "Push D then C → Stack = [C, D, B]."
+      },
+      {
+        "label": "Step 3: Pop C",
+        "detail": "C is a leaf (dead end) → backtrack. Stack = [D, B]."
+      },
+      {
+        "label": "Step 4: Pop D",
+        "detail": "Push F → Stack = [F, B]."
+      },
+      {
+        "label": "Step 5: Pop F",
+        "detail": "F is a leaf → backtrack all the way to B. Stack = [B]."
+      },
+      {
+        "label": "Step 6: Pop B",
+        "detail": "Push G then E → Stack = [E, G]."
+      },
+      {
+        "label": "Step 7: Pop E, then Pop G",
+        "detail": "E is a leaf; next pop is G (Goal!). Path = S → B → G."
+      }
+    ],
+    "finalAnswer": "Visit order: S → A → C → D → F → B → E → G. Solution path: S → B → G.",
+    "explanation": "Notice DFS explored the entire deeper left subtree before finding the shallower goal G at depth 2—showing why DFS is not optimal when an even shallower goal lies on the right."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Pushing children left-to-right onto a stack and then accidentally popping the rightmost child first instead of reversing push order.",
+      "Assuming DFS always finds the shortest path—it returns the first goal branch it hits, regardless of depth.",
+      "Forgetting that tree-search DFS can loop forever in graphs with cycles unless a visited/explored set is maintained."
+    ],
+    "examTips": [
+      "Explicitly label which end of your stack array is the TOP (e.g., 'Top = left') so the examiner immediately follows your pops and pushes.",
+      "Memorize the complexity contrast: BFS Time/Space = O(b^d)/O(b^d); DFS Time/Space = O(b^m)/O(bm)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on uninformed search and look for Use DFS on the same graph as BFS example 2. Is the path as short as the BFS path?",
+    "approachSummary": "Push the start node onto the stack. Pop the top node; if not the goal, push its unvisited children (in reverse alphabetical order so the alphabetically first child sits on top of the stack). Repeat until the goal is found or the stack empties."
+  },
+  "practice": [
+    {
+      "id": "unit-1-dfs-graph-q1",
+      "difficulty": "beginner",
+      "question": "To visit children A then B in left-to-right order using a LIFO stack, in what order should they be pushed?",
+      "options": [
+        "Push A first, then B",
+        "Push B first, then A",
+        "Push only A",
+        "Order does not matter"
+      ],
+      "answerIndex": 1,
+      "hint": "Last-In is First-Out.",
+      "explanation": "Pushing B first and A second puts A on top of the stack, so A is popped before B."
+    },
+    {
+      "id": "unit-1-dfs-graph-q2",
+      "difficulty": "intermediate",
+      "question": "What is the worst-case space complexity of standard Depth-First Tree Search with branching factor b and maximum depth m?",
+      "options": [
+        "O(b^m)",
+        "O(b^d)",
+        "O(bm)",
+        "O(1)"
+      ],
+      "answerIndex": 2,
+      "hint": "DFS only keeps the current root-to-leaf path plus unexpanded siblings at each level.",
+      "explanation": "At each of the m levels, at most b siblings wait on the stack, yielding O(bm) linear space."
+    },
+    {
+      "id": "unit-1-dfs-graph-q3",
+      "difficulty": "exam-level",
+      "question": "Suppose a tree has a goal at depth 2 on the right branch and an infinite branch on the left. What happens with tree-search DFS?",
+      "options": [
+        "It finds the goal at depth 2",
+        "It descends the infinite left branch forever and never terminates (incomplete)",
+        "It switches automatically to BFS",
+        "It runs out of memory before depth 10"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about completeness of DFS in infinite state spaces.",
+      "explanation": "Without a depth limit, DFS plunges indefinitely down the infinite left branch and never backtracks to reach the goal on the right."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "dfs-space",
+      "name": "DFS Time & Space Complexity",
+      "latex": "T_{\\text{DFS}} = O(b^m), \\qquad S_{\\text{DFS}} = O(b \\cdot m)",
+      "meaning": "DFS keeps only one root-to-leaf path plus unexpanded siblings in memory, giving linear space O(bm) instead of exponential O(b^d)."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Depth-Limited Search (DLS) on a Tree",
+      "path": "/problems/unit-01/depth-limited",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "DFS Traversal on the BFS Reference Tree",
+      "path": "/problems/unit-01/dfs-tree-2",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-bfs-graph",
+      "slug": "bfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Graph",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-graph"
+    },
+    {
+      "id": "unit-1-bfs-tree",
+      "slug": "bfs-tree",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-tree"
+    },
+    {
+      "id": "unit-1-depth-limited",
+      "slug": "depth-limited",
+      "unitSlug": "unit-01",
+      "title": "Depth-Limited Search (DLS) on a Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/depth-limited"
+    },
+    {
+      "id": "unit-1-dfs-tree-2",
+      "slug": "dfs-tree-2",
+      "unitSlug": "unit-01",
+      "title": "DFS Traversal on the BFS Reference Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/dfs-tree-2"
+    }
+  ]
+}

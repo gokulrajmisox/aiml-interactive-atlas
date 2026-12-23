@@ -1,0 +1,257 @@
+{
+  "id": "unit-4-svm-two-points",
+  "slug": "svm-two-points",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 26,
+  "title": "Maximum-Margin SVM Hyperplane from Two Support Vectors",
+  "originalTitle": "The maximum margin hyperplane",
+  "topicSlug": "support-vector-machines",
+  "topicTitle": "Support Vector Machines",
+  "lessonPath": "/learn/unit-4/support-vector-machines",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 13,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Construct the maximum-margin hyperplane wᵀx + b = 0 directly from support vectors",
+      "Compute the exact geometric margin 2 / ‖w‖ using the canonical margin constraints yᵢ(wᵀxᵢ + b) = 1",
+      "Classify new test points using sign(wᵀx + b) and understand slack variables ξᵢ in soft-margin SVM"
+    ],
+    "prerequisites": [
+      "Vectors, dot products, Euclidean norm ‖w‖",
+      "Linear discriminants"
+    ],
+    "realWorldRelevance": "SVMs excel in high-dimensional classification tasks (bioinformatics, text categorization, image descriptors) and motivate kernel methods."
+  },
+  "statement": {
+    "fullMarkdown": "There are two support vectors: (3, 3) in class +1 and (1, 1) in class −1. Find the maximum margin hyperplane and the margin. Then classify (4, 2) and (4, 1).",
+    "given": "There are two support vectors: (3, 3) in class +1 and (1, 1) in class −1. Then classify (4, 2) and (4, 1).",
+    "find": "Find the maximum margin hyperplane and the margin.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A hard-margin Support Vector Machine finds the separating hyperplane wᵀx + b = 0 that maximizes the geometric street width (margin = 2 / ‖w‖) between the closest points of opposite classes (support vectors), by minimizing (1/2)‖w‖² subject to yᵢ(wᵀxᵢ + b) ≥ 1.",
+    "terminology": [
+      {
+        "term": "Support Vectors",
+        "meaning": "The training points closest to the boundary satisfying yᵢ(wᵀxᵢ + b) = 1; moving any other point leaves the hyperplane unchanged!"
+      },
+      {
+        "term": "Margin (2 / ‖w‖)",
+        "meaning": "Total perpendicular distance between the +1 gutter (wᵀx+b = +1) and −1 gutter (wᵀx+b = −1)."
+      },
+      {
+        "term": "Soft-Margin Penalty (C)",
+        "meaning": "Balances wide margin against slack violations ξᵢ when data are not linearly separable."
+      }
+    ],
+    "intuition": "Imagine widening a road between two neighbourhoods as much as possible without hitting any house—only the houses touching the curb (support vectors) determine where the centerline sits!",
+    "howItWorks": "For two opposing support vectors x₊ and x₋: 1) Direction of w is proportional to (x₊ − x₋). 2) Midpoint m = (x₊ + x₋)/2 lies on wᵀx + b = 0. 3) Scale (w, b) so wᵀx₊ + b = +1 and wᵀx₋ + b = −1. 4) Margin = 2 / ‖w‖ (= ‖x₊ − x₋‖).",
+    "whyUsed": "Maximizing margin directly minimizes generalization bound risk; dual form unlocks non-linear boundaries via the kernel trick.",
+    "whenToApply": "Maximum-margin hyperplane derivation and support-vector margin problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "1. The vector w has the *same direction* as the line that joins the two points.\n2. Every support vector satisfies y(wᵀx + b) = 1. So f(x) = +1 at (3, 3) and f(x) = −1 at (1, 1).\n3. Margin = 2 ÷ ‖w‖.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Execute Step 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "Why is the margin 2 ÷ ‖w‖? The distance of a point from the hyperplane is |f(x)| ÷ ‖w‖. The support vectors have |f(x)| = 1, so each one is 1 ÷ ‖w‖ away. There is one on each side, so the margin is 2 ÷ ‖w‖.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "1. The line from (1, 1) to (3, 3) has the direction (1, 1). So let w = (a, a).\n2. At (3, 3): 3a + 3a + b = +1, so 6a + b = 1.\n3. At (1, 1): a + a + b = −1, so 2a + b = −1.\n4. Subtract: 4a = 2, so a = 0.5.\n5. Then b = −1 − 2 × 0.5 = −2.\n6. The hyperplane is 0.5x₁ + 0.5x₂ − 2 = 0. This is the same as x₁ + x₂ = 4.\n7. The length of w is √(0.5² + 0.5²) = 0.707. Margin = 2 ÷ 0.707 = 2.83.\n8. For (4, 2): f = 2 + 1 − 2 = 1. This is more than 0.\n9. For (4, 1): f = 2 + 0.5 − 2 = 0.5. This is more than 0.\n\nThe margin is the distance between the two points: √(2² + 2²) = √8 = 2.83. No wider road fits between them.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The hyperplane is *x₁ + x₂ = 4*, with w = (0.5, 0.5) and b = −2. The margin is *2.83*. Both new points are in class *+1*.",
+      "result": "The hyperplane is x₁ + x₂ = 4, with w = (0.5, 0.5) and b = −2. The margin is 2.83. Both new points are in class +1."
+    }
+  ],
+  "conclusion": "The hyperplane is *x₁ + x₂ = 4*, with w = (0.5, 0.5) and b = −2. The margin is *2.83*. Both new points are in class *+1*.",
+  "diagram": {
+    "kind": "svm-margin",
+    "title": "Plot — Maximum-Margin SVM Hyperplane from Two Support Vectors",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Maximum-Margin SVM Hyperplane from Two Support Vectors.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+      "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+      "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+      "type": "diagram",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "efR1C6CvhmE",
+    "title": "Support Vector Machines Part 1: Main Ideas",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+    "teaches": "Explains maximum-margin hyperplanes, support vectors, and soft-margin slack penalties."
+  },
+  "workedExample": {
+    "title": "Maximum-Margin Hyperplane for Support Vectors (4, 0) [+1] and (0, 0) [−1]",
+    "given": "x₊ = (4, 0) in class +1, x₋ = (0, 0) in class −1.",
+    "required": "Find canonical (w, b), the margin 2 / ‖w‖, and classify (3, 5).",
+    "steps": [
+      {
+        "label": "Step 1: Direction & midpoint",
+        "detail": "x₊ − x₋ = (4, 0), so w = (k, 0). Midpoint = (2, 0), so boundary is x₁ = 2."
+      },
+      {
+        "label": "Step 2: Apply canonical constraints",
+        "detail": "wᵀx₊ + b = 4k + b = +1 and wᵀx₋ + b = 0 + b = −1 ⇒ b = −1, 4k = 2 ⇒ k = 0.5. Thus w = (0.5, 0), b = −1."
+      },
+      {
+        "label": "Step 3: Margin",
+        "detail": "‖w‖ = 0.5 ⇒ Margin = 2 / 0.5 = 4.0 (matches distance between (4,0) and (0,0)!)."
+      },
+      {
+        "label": "Step 4: Classify (3, 5)",
+        "detail": "0.5(3) + 0(5) − 1 = +0.5 > 0 ⇒ Class +1."
+      }
+    ],
+    "finalAnswer": "0.5x₁ − 1 = 0 (equivalently x₁ = 2), Margin = 4.0, point (3, 5) → Class +1.",
+    "explanation": "Checking canonical constraints: at (4,0) value is +1; at (0,0) value is −1; margin 2/‖w‖ equals exact point separation 4."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to rescale (w, b) so the support vectors satisfy wᵀx + b = ±1 before computing Margin = 2 / ‖w‖!",
+      "Thinking non-support-vector points far from the boundary shift the SVM hyperplane—removing them has ZERO effect!"
+    ],
+    "examTips": [
+      "For two support vectors, the total margin ALWAYS equals the Euclidean distance ‖x₊ − x₋‖—use that as an instant sanity check for 2 / ‖w‖!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on support vector machines and look for Find the maximum margin hyperplane and the margin.",
+    "approachSummary": "For two opposing support vectors x₊ and x₋: 1) Direction of w is proportional to (x₊ − x₋). 2) Midpoint m = (x₊ + x₋)/2 lies on wᵀx + b = 0. 3) Scale (w, b) so wᵀx₊ + b = +1 and wᵀx₋ + b = −1. 4) Margin = 2 / ‖w‖ (= ‖x₊ − x₋‖)."
+  },
+  "practice": [
+    {
+      "id": "unit-4-svm-two-points-q1",
+      "difficulty": "beginner",
+      "question": "A canonical SVM hyperplane has w = (3, 4) and b = −2. What is the total geometric margin 2 / ‖w‖?",
+      "options": [
+        "2 / 7",
+        "2 / 5 = 0.4",
+        "5 / 2 = 2.5",
+        "2 / 25"
+      ],
+      "answerIndex": 1,
+      "hint": "‖w‖ = √(3² + 4²) = 5.",
+      "explanation": "‖w‖ = 5, so Margin = 2 / ‖w‖ = 2 / 5 = 0.4."
+    },
+    {
+      "id": "unit-4-svm-two-points-q2",
+      "difficulty": "intermediate",
+      "question": "In Soft-Margin SVM, what happens when you make the penalty parameter C very LARGE?",
+      "options": [
+        "The margin becomes wider and more misclassifications are allowed",
+        "Misclassifications are heavily penalized, shrinking the margin and risking overfitting",
+        "All support vectors disappear",
+        "The model becomes Naive Bayes"
+      ],
+      "answerIndex": 1,
+      "hint": "Look at (1/2)‖w‖² + C Σ ξᵢ as C → ∞.",
+      "explanation": "Large C strongly punishes any slack ξᵢ > 0, forcing tighter separation (approaching hard-margin SVM) with narrower margin."
+    },
+    {
+      "id": "unit-4-svm-two-points-q3",
+      "difficulty": "exam-level",
+      "question": "Two support vectors are x₊ = (2, 4) and x₋ = (2, 0). What is the exact total margin?",
+      "options": [
+        "2",
+        "4",
+        "√8",
+        "1"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute the distance between x₊ and x₋.",
+      "explanation": "The hyperplane is horizontal midway at x₂ = 2 (canonical w = (0, 0.5), b = −1); Margin = 2 / 0.5 = 4 = ‖(2,4) − (2,0)‖."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "svm-margin",
+      "name": "SVM Maximum Margin Width",
+      "latex": "\\text{Margin} = \\frac{2}{\\lVert \\mathbf{w} \\rVert} = \\frac{2}{\\sqrt{\\sum_{j=1}^{d} w_j^2}}",
+      "meaning": "Total perpendicular separation between the +1 and −1 support-vector gutters; maximizing margin minimizes ‖w‖."
+    },
+    {
+      "id": "svm-hard",
+      "name": "Hard-Margin SVM Primal Problem",
+      "latex": "\\min_{\\mathbf{w}, b}\\; \\frac{1}{2}\\lVert \\mathbf{w} \\rVert^2 \\quad \\text{subject to} \\quad y_i(\\mathbf{w}^T \\mathbf{x}_i + b) \\ge 1 \\;\\; \\forall i",
+      "meaning": "Convex quadratic program guaranteeing a unique global maximum-margin hyperplane for linearly separable data."
+    },
+    {
+      "id": "svm-soft",
+      "name": "Soft-Margin SVM with Slack Variables",
+      "latex": "\\min_{\\mathbf{w}, b, \\boldsymbol{\\xi}}\\; \\frac{1}{2}\\lVert \\mathbf{w} \\rVert^2 + C \\sum_{i=1}^{m} \\xi_i \\quad \\text{s.t.} \\quad y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1 - \\xi_i, \\; \\xi_i \\ge 0",
+      "meaning": "Handles noisy, overlapping classes gracefully by trading margin width against controlled violations."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Logistic Regression Sigmoid Probability & Cross-Entropy Loss",
+      "path": "/problems/unit-04/study-sigmoid",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Completing Subtree Splits & Prediction on Play Tennis",
+      "path": "/problems/unit-04/tennis-branches",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    },
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    }
+  ]
+}

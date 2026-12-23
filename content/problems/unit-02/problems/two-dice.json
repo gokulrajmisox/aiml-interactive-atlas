@@ -1,0 +1,275 @@
+{
+  "id": "unit-2-two-dice",
+  "slug": "two-dice",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 28,
+  "title": "Conditional Probability with Two Fair Dice",
+  "originalTitle": "two dice",
+  "topicSlug": "probability-bayes-rule",
+  "topicTitle": "Probability and Bayes' Rule",
+  "lessonPath": "/learn/unit-2/probability-bayes-rule",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute conditional probability P(A | B) = P(A ∩ B) / P(B) and apply Bayes' rule to invert conditioning",
+      "Compute the normalizing denominator P(E) via the Law of Total Probability",
+      "Avoid the base-rate fallacy when diagnosing rare diseases or filtering spam"
+    ],
+    "prerequisites": [
+      "Basic fractions and probability axioms (0 ≤ P ≤ 1, probabilities sum to 1)"
+    ],
+    "realWorldRelevance": "Bayes' rule powers medical screening diagnostics, email spam filters, sensor fusion in self-driving cars, and A/B test inference."
+  },
+  "statement": {
+    "fullMarkdown": "We roll two fair dice.\n\n1. What is the probability that the total is 11?\n2. The first die shows 5. Now what is the probability that the total is 11?",
+    "given": "We roll two fair dice. 1. 2. The first die shows 5.",
+    "find": "What is the probability that the total is 11? Now what is the probability that the total is 11?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Bayes' rule updates a prior belief P(H) about a hypothesis H after observing evidence E by weighting it with the likelihood P(E | H) and normalizing by the total probability of the evidence P(E).",
+    "terminology": [
+      {
+        "term": "Prior P(H)",
+        "meaning": "Probability of the hypothesis BEFORE seeing the evidence (base rate)."
+      },
+      {
+        "term": "Likelihood P(E | H)",
+        "meaning": "Probability of observing evidence E assuming hypothesis H is true."
+      },
+      {
+        "term": "Evidence / Marginal P(E)",
+        "meaning": "Total probability of E across all hypotheses: P(E|H)P(H) + P(E|¬H)P(¬H)."
+      },
+      {
+        "term": "Posterior P(H | E)",
+        "meaning": "Updated probability of H AFTER observing evidence E."
+      }
+    ],
+    "intuition": "Posterior is proportional to Prior × Likelihood. Even a strong symptom (70% likelihood) leaves a rare disease (1 in 50,000 prior) unlikely because false alarms from healthy people vastly outnumber true cases!",
+    "howItWorks": "1) Identify hypothesis H and evidence E cleanly. 2) Extract P(H), P(¬H), P(E | H), and P(E | ¬H). 3) Compute numerator = P(E | H)·P(H) and alternative = P(E | ¬H)·P(¬H). 4) Divide numerator by (numerator + alternative).",
+    "whyUsed": "In the real world we know causal probabilities P(symptom | disease), but we need diagnostic probabilities P(disease | symptom)—Bayes' rule flips the arrow!",
+    "whenToApply": "Use for medical diagnosis, spam filtering, conditional dice/urn problems, and posterior updating."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Count the outcomes. Two dice have 6 × 6 = 36 outcomes, and each has probability 1/36. For part 2, use the formula for conditional probability:\n\n\n:::math\nP(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}\n:::",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Prior probability",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Two outcomes give a total of 11: (5, 6) and (6, 5). P(Total = 11) = 2/36 = 1/18.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "The evidence",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "P(Die 1 = 5) = 6/36 = 1/6.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Both together",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Only (5, 6) has a first die of 5 and a total of 11. P(Total = 11 ∩ Die 1 = 5) = 1/36.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Conditional probability",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "P(Total = 11 | Die 1 = 5) = (1/36) ÷ (1/6) = 6/36 = 1/6.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The prior probability is *1/18*. The conditional probability is *1/6*. The evidence made a total of 11 three times as likely.",
+      "result": "The prior probability is 1/18. The conditional probability is 1/6. The evidence made a total of 11 three times as likely."
+    }
+  ],
+  "conclusion": "The prior probability is *1/18*. The conditional probability is *1/6*. The evidence made a total of 11 three times as likely.",
+  "diagram": {
+    "kind": "bayes-tree",
+    "title": "Dice — Conditional Probability with Two Fair Dice",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Conditional Probability with Two Fair Dice.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "type": "diagram",
+      "license": "CC BY 2.5"
+    }
+  },
+  "video": {
+    "id": "HZGCoVF3YvM",
+    "title": "Bayes Theorem, the Geometry of Changing Beliefs",
+    "source": "3Blue1Brown",
+    "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+    "teaches": "Builds geometric intuition for updating prior probabilities into posteriors as new evidence arrives."
+  },
+  "workedExample": {
+    "title": "Medical Test Screening with 1% Disease Prevalence",
+    "given": "1% of patients have Disease D: P(D) = 0.01. A test is 90% sensitive: P(+ | D) = 0.90, and has a 5% false-positive rate: P(+ | ¬D) = 0.05.",
+    "required": "A patient tests positive (+). Find P(D | +).",
+    "steps": [
+      {
+        "label": "Step 1: True-positive joint probability",
+        "detail": "P(+, D) = P(+ | D) · P(D) = 0.90 × 0.01 = 0.0090."
+      },
+      {
+        "label": "Step 2: False-positive joint probability",
+        "detail": "P(+, ¬D) = P(+ | ¬D) · P(¬D) = 0.05 × 0.99 = 0.0495."
+      },
+      {
+        "label": "Step 3: Total evidence probability P(+)",
+        "detail": "P(+) = 0.0090 + 0.0495 = 0.0585."
+      },
+      {
+        "label": "Step 4: Posterior P(D | +)",
+        "detail": "P(D | +) = 0.0090 / 0.0585 ≈ 0.1538 (15.4%)."
+      }
+    ],
+    "finalAnswer": "P(D | +) ≈ 0.154 (15.4%).",
+    "explanation": "Despite a 90%-accurate test, the 1% prior means false positives outnumber true positives roughly 5.5 to 1—highlighting why base rates matter."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Confusing P(E | H) with P(H | E) (the prosecutor's / inverse fallacy)!",
+      "Forgetting the false-positive term P(E | ¬H) · P(¬H) in the denominator P(E).",
+      "Using P(¬D) = 1 − P(+ | D) instead of 1 − P(D)."
+    ],
+    "examTips": [
+      "Write both unnormalized terms side-by-side: True case = P(H)P(E|H) and False case = P(¬H)P(E|¬H), then divide True / (True + False). This automatically guarantees probabilities sum to 1!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on probability and bayes' rule and look for What is the probability that the total is 11? Now what is the probability that the total is 11?",
+    "approachSummary": "1) Identify hypothesis H and evidence E cleanly. 2) Extract P(H), P(¬H), P(E | H), and P(E | ¬H). 3) Compute numerator = P(E | H)·P(H) and alternative = P(E | ¬H)·P(¬H). 4) Divide numerator by (numerator + alternative)."
+  },
+  "practice": [
+    {
+      "id": "unit-2-two-dice-q1",
+      "difficulty": "beginner",
+      "question": "We roll a fair 6-sided die and are told the number is EVEN ({2, 4, 6}). What is P(roll = 6 | even)?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answerIndex": 1,
+      "hint": "Restrict the sample space to the 3 equally likely even outcomes.",
+      "explanation": "Out of the 3 even outcomes {2, 4, 6}, exactly 1 is a 6, so P(6 | even) = 1/3."
+    },
+    {
+      "id": "unit-2-two-dice-q2",
+      "difficulty": "intermediate",
+      "question": "20% of emails are spam. Word 'win' appears in 60% of spam and 10% of non-spam. What is P(spam | 'win')?",
+      "options": [
+        "0.60",
+        "0.50",
+        "0.60 × 0.20 / (0.12 + 0.08) = 0.60",
+        "0.12"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute spam term = 0.20 × 0.60 and ham term = 0.80 × 0.10.",
+      "explanation": "Numerator = 0.12; non-spam term = 0.80 × 0.10 = 0.08; total = 0.20; posterior = 0.12 / 0.20 = 0.60."
+    },
+    {
+      "id": "unit-2-two-dice-q3",
+      "difficulty": "exam-level",
+      "question": "If P(A | B) = P(A), what does this imply about events A and B?",
+      "options": [
+        "A and B are mutually exclusive",
+        "A and B are statistically independent",
+        "P(B) = 0",
+        "A is a subset of B"
+      ],
+      "answerIndex": 1,
+      "hint": "Knowing B occurred did not change the probability of A at all.",
+      "explanation": "P(A | B) = P(A) is the definition of statistical independence (equivalent to P(A ∩ B) = P(A)P(B))."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "cond-prob",
+      "name": "Conditional Probability & Product Rule",
+      "latex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}, \\qquad P(A \\cap B) = P(A \\mid B)\\,P(B)",
+      "meaning": "Restricts the sample space exclusively to outcomes where B occurred and measures the share in which A also occurs."
+    },
+    {
+      "id": "bayes-rule",
+      "name": "Bayes' Rule",
+      "latex": "P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)} = \\frac{P(E \\mid H)\\,P(H)}{P(E \\mid H)\\,P(H) + P(E \\mid \\neg H)\\,P(\\neg H)}",
+      "meaning": "Inverts causal likelihood P(effect | cause) into diagnostic belief P(cause | effect) while respecting base rates."
+    },
+    {
+      "id": "total-prob",
+      "name": "Law of Total Probability",
+      "latex": "P(E) = \\sum_{i} P(E \\mid H_i)\\,P(H_i)",
+      "meaning": "Computes the overall probability of an event by summing over all hidden causal cases."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Resolution Refutation in FOL: Proving Animal(Tom)",
+      "path": "/problems/unit-02/tom-resolution",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Classic FOL Resolution Proof: Colonel West is a Criminal",
+      "path": "/problems/unit-02/west-criminal",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-discount-email",
+      "slug": "discount-email",
+      "unitSlug": "unit-02",
+      "title": "Bayesian Spam Filtering: 'Discount' Keyword Posterior",
+      "difficulty": "beginner",
+      "topicTitle": "Probability and Bayes' Rule",
+      "path": "/problems/unit-02/discount-email"
+    },
+    {
+      "id": "unit-2-meningitis",
+      "slug": "meningitis",
+      "unitSlug": "unit-02",
+      "title": "Bayes' Rule Diagnostic Update: Meningitis & Stiff Neck",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability and Bayes' Rule",
+      "path": "/problems/unit-02/meningitis"
+    },
+    {
+      "id": "unit-2-offer-email",
+      "slug": "offer-email",
+      "unitSlug": "unit-02",
+      "title": "Bayes' Rule with Base Rates: 'Offer' Email Classification",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability and Bayes' Rule",
+      "path": "/problems/unit-02/offer-email"
+    },
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    }
+  ]
+}

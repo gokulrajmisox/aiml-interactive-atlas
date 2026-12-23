@@ -1,0 +1,276 @@
+{
+  "id": "unit-5-elbow-seven",
+  "slug": "elbow-seven",
+  "unit": 5,
+  "unitSlug": "unit-05",
+  "unitTitle": "Ensemble techniques and unsupervised learning",
+  "order": 8,
+  "title": "WCSS Elbow Method Analysis on 7 2D Points",
+  "originalTitle": "WCSS for each value of K",
+  "topicSlug": "k-means",
+  "topicTitle": "K-Means Clustering",
+  "lessonPath": "/learn/unit-5/k-means",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Alternate K-Means Assignment (nearest centroid) and Update (cluster mean) steps cleanly until convergence",
+      "Compute WCSS (Within-Cluster Sum of Squares) and select K using the Elbow plot",
+      "Evaluate cluster cohesion vs separation using the Silhouette Score s(i) = (b − a) / max(a, b)"
+    ],
+    "prerequisites": [
+      "Euclidean distance",
+      "Arithmetic mean"
+    ],
+    "realWorldRelevance": "K-Means drives customer segmentation, image color quantization, document topic grouping, and embedding index partitioning (FAISS)."
+  },
+  "statement": {
+    "fullMarkdown": "For the seven points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5), the table shows the smallest WCSS for each K. Which K should we choose?\n\n| K | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| *WCSS* | 37.07 | 8.53 | 2.50 | 1.29 | 0.67 |",
+    "given": "For the seven points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5), the table shows the smallest WCSS for each K. 1 3 5 --- --- --- 37.07 2.50 0.67 |",
+    "find": "Which K should we choose?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "K-Means partitions N points into K clusters minimizing Within-Cluster Sum of Squares E = Σₖ Σ_{x ∈ Cₖ} ‖x − μₖ‖². It repeats two steps until assignments stop changing: (1) assign each point to its closest centroid, (2) move each centroid to the mean of its assigned points.",
+    "terminology": [
+      {
+        "term": "Centroid (μₖ)",
+        "meaning": "Coordinate-wise arithmetic mean of all points currently in cluster k."
+      },
+      {
+        "term": "WCSS (Inertia / E)",
+        "meaning": "Sum of squared distances from every point to its own cluster centroid; strictly non-increasing each iteration."
+      },
+      {
+        "term": "Elbow Method",
+        "meaning": "Plot WCSS vs K and choose the 'bend' where adding another cluster stops yielding sharp drops."
+      },
+      {
+        "term": "Silhouette Score s(i)",
+        "meaning": "(b(i) − a(i)) / max(a(i), b(i)) ∈ [−1, +1]; near +1 means tight and well-separated."
+      }
+    ],
+    "intuition": "Drop K flags on a map; every town walks to its nearest flag, then each flag moves to the exact geographic center of its towns. Repeat until nobody switches flags!",
+    "howItWorks": "1) Compute distance from every point to every centroid. 2) Assign nearest cluster. 3) Recompute cluster means. 4) Stop when assignments match the previous round. 5) Compute final WCSS = Σ(x − μ)².",
+    "whyUsed": "Simple, fast O(NKTd), and guaranteed to converge in finite iterations.",
+    "whenToApply": "1D/2D K-Means traces, WCSS elbow selection, and Silhouette score problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Find how much the WCSS falls each time K increases by 1. Choose the K where the curve *bends*: after it, the WCSS falls only a little.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "From K = 1 to 2, it falls by 37.07 − 8.53 = 28.54.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "From K = 2 to 3, it falls by 8.53 − 2.50 = 6.03.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "From K = 3 to 4, it falls by 2.50 − 1.29 = 1.21.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The first fall is much larger than the others.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Choose *K = 2*. The lowest WCSS is not useful, because the WCSS is 0 when every point is its own cluster.",
+      "result": "Choose K = 2. The lowest WCSS is not useful, because the WCSS is 0 when every point is its own cluster."
+    }
+  ],
+  "conclusion": "Choose *K = 2*. The lowest WCSS is not useful, because the WCSS is 0 when every point is its own cluster.",
+  "diagram": {
+    "kind": "kmeans-plot",
+    "title": "Plot — WCSS Elbow Method Analysis on 7 2D Points",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in WCSS Elbow Method Analysis on 7 2D Points.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+      "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+      "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+      "type": "gif",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "4b5d3muPQmA",
+    "title": "StatQuest: K-means Clustering",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=4b5d3muPQmA",
+    "teaches": "Steps through centroid assignment, centroid update, WCSS tracking, and the elbow method."
+  },
+  "workedExample": {
+    "title": "1D K-Means on [1, 2, 8, 10] with K = 2 and Silhouette Check",
+    "given": "Points {1, 2, 8, 10}, initial centroids c₁ = 1, c₂ = 2.",
+    "required": "Run K-Means to convergence, compute WCSS, and find Silhouette score of point 2.",
+    "steps": [
+      {
+        "label": "Round 1: Assign to c₁=1, c₂=2",
+        "detail": "1 → C₁; 2, 8, 10 → C₂. New centroids: c₁ = 1, c₂ = (2+8+10)/3 = 6.67."
+      },
+      {
+        "label": "Round 2: Re-assign to c₁=1, c₂=6.67",
+        "detail": "1, 2 → C₁ (|2−1|=1 < |2−6.67|=4.67); 8, 10 → C₂. New centroids: c₁ = 1.5, c₂ = 9.0."
+      },
+      {
+        "label": "Round 3: Convergence & WCSS",
+        "detail": "Assignments unchanged! WCSS = (1−1.5)² + (2−1.5)² + (8−9)² + (10−9)² = 0.25 + 0.25 + 1 + 1 = 2.50."
+      },
+      {
+        "label": "Step 4: Silhouette of point 2",
+        "detail": "Intra-cluster a(2) = |2 − 1| = 1.0. Nearest-other-cluster b(2) = (|2−8| + |2−10|)/2 = (6+8)/2 = 7.0. s(2) = (7 − 1)/max(1, 7) = 6/7 ≈ 0.857."
+      }
+    ],
+    "finalAnswer": "Clusters {1, 2} (c₁=1.5) and {8, 10} (c₂=9), WCSS = 2.50, s(2) = 0.857.",
+    "explanation": "Even with poorly placed starting centroids (1 and 2 right next to each other!), K-Means migrated to the clean natural split in 2 rounds."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Stopping after only 1 iteration without checking whether the new centroids cause any point to switch clusters!",
+      "Including point i itself (distance 0) when averaging a(i) in Silhouette score—a(i) averages over OTHER points in the same cluster ONLY!",
+      "Thinking WCSS can pick K by simply minimizing WCSS (WCSS always hits 0 at K = N, which is useless!)."
+    ],
+    "examTips": [
+      "In 1D/2D distance comparisons, you can compare squared distances to pick the nearest centroid without taking square roots—only take roots if asked for actual distances!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on k-means clustering and look for Which K should we choose?",
+    "approachSummary": "1) Compute distance from every point to every centroid. 2) Assign nearest cluster. 3) Recompute cluster means. 4) Stop when assignments match the previous round. 5) Compute final WCSS = Σ(x − μ)²."
+  },
+  "practice": [
+    {
+      "id": "unit-5-elbow-seven-q1",
+      "difficulty": "beginner",
+      "question": "In K-Means, why can we NOT just choose the K that gives the absolute smallest WCSS?",
+      "options": [
+        "WCSS increases with K",
+        "WCSS decreases monotonically to 0 when K = N (every point is its own trivial cluster)",
+        "WCSS is negative for K > 3",
+        "WCSS does not depend on K"
+      ],
+      "answerIndex": 1,
+      "hint": "What is the distance from each point to itself when K = N?",
+      "explanation": "Setting K = N puts a centroid on every point, trivially giving WCSS = 0 with zero clustering insight—hence the Elbow or Silhouette method is needed."
+    },
+    {
+      "id": "unit-5-elbow-seven-q2",
+      "difficulty": "intermediate",
+      "question": "A point has average intra-cluster distance a = 2 and average distance to the nearest other cluster b = 8. What is its Silhouette score?",
+      "options": [
+        "0.25",
+        "0.60",
+        "0.75",
+        "1.00"
+      ],
+      "answerIndex": 2,
+      "hint": "s = (b − a) / max(a, b).",
+      "explanation": "(8 − 2) / max(2, 8) = 6 / 8 = 0.75 (well-clustered!)."
+    },
+    {
+      "id": "unit-5-elbow-seven-q3",
+      "difficulty": "exam-level",
+      "question": "What does a NEGATIVE Silhouette score s(i) < 0 indicate about point i?",
+      "options": [
+        "The cluster is perfectly pure",
+        "Point i is closer on average to a neighbouring cluster than to its own cluster (likely misassigned)",
+        "b(i) is larger than a(i)",
+        "K is too large"
+      ],
+      "answerIndex": 1,
+      "hint": "Check when b − a < 0.",
+      "explanation": "s(i) < 0 happens precisely when a(i) > b(i), meaning point i fits better in the neighbouring cluster."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "kmeans-wcss",
+      "name": "K-Means WCSS (Within-Cluster Sum of Squares)",
+      "latex": "E = \\text{WCSS} = \\sum_{k=1}^{K} \\sum_{x \\in C_k} \\lVert x - \\mu_k \\rVert^2, \\qquad \\mu_k = \\frac{1}{\\lvert C_k \\rvert}\\sum_{x \\in C_k} x",
+      "meaning": "Measures total squared compactness around centroids; strictly decreases or holds constant every K-Means round."
+    },
+    {
+      "id": "silhouette",
+      "name": "Silhouette Score",
+      "latex": "s(i) = \\frac{b(i) - a(i)}{\\max\\!\\left(a(i),\\, b(i)\\right)} \\in [-1, +1]",
+      "meaning": "Near +1 = tight & well-separated; ~0 = boundary point; < 0 = likely assigned to the wrong cluster."
+    },
+    {
+      "id": "distance-metrics",
+      "name": "Euclidean, Manhattan & Hamming Distance",
+      "latex": "d_2(\\mathbf{x}, \\mathbf{y}) = \\sqrt{\\sum_{i=1}^{d}(x_i - y_i)^2}, \\quad d_1(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\lvert x_i - y_i \\rvert, \\quad d_H(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\mathbb{1}[x_i \\ne y_i]",
+      "meaning": "Core similarity measures for KNN, K-Means, and categorical comparison."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Euclidean, Manhattan and Hamming Distance Metrics",
+      "path": "/problems/unit-05/distances",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Choosing Optimal K via the Elbow Curve (1D Dataset)",
+      "path": "/problems/unit-05/elbow-six",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-05"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-5-elbow-six",
+      "slug": "elbow-six",
+      "unitSlug": "unit-05",
+      "title": "Choosing Optimal K via the Elbow Curve (1D Dataset)",
+      "difficulty": "beginner",
+      "topicTitle": "K-Means Clustering",
+      "path": "/problems/unit-05/elbow-six"
+    },
+    {
+      "id": "unit-5-seven-points",
+      "slug": "seven-points",
+      "unitSlug": "unit-05",
+      "title": "2D K-Means Clustering Until Centroid Convergence (7 Points)",
+      "difficulty": "exam-level",
+      "topicTitle": "K-Means Clustering",
+      "path": "/problems/unit-05/seven-points"
+    },
+    {
+      "id": "unit-5-silhouette",
+      "slug": "silhouette",
+      "unitSlug": "unit-05",
+      "title": "Computing Silhouette Score s(i) = (b − a) / max(a, b)",
+      "difficulty": "intermediate",
+      "topicTitle": "K-Means Clustering",
+      "path": "/problems/unit-05/silhouette"
+    },
+    {
+      "id": "unit-5-six-numbers",
+      "slug": "six-numbers",
+      "unitSlug": "unit-05",
+      "title": "1D K-Means Clustering & Final WCSS on Six Numbers",
+      "difficulty": "beginner",
+      "topicTitle": "K-Means Clustering",
+      "path": "/problems/unit-05/six-numbers"
+    }
+  ]
+}

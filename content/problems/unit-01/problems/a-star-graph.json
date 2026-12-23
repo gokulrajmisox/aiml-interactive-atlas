@@ -1,0 +1,279 @@
+{
+  "id": "unit-1-a-star-graph",
+  "slug": "a-star-graph",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 1,
+  "title": "A* Search from S to G (Step-by-Step Open List)",
+  "originalTitle": "A* search from S to G",
+  "topicSlug": "informed-search",
+  "topicTitle": "Informed Search",
+  "lessonPath": "/learn/unit-1/informed-search",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 14,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Run A* search step by step computing f(n) = g(n) + h(n) for every frontier candidate",
+      "Verify admissibility (h(n) ≤ h*(n)) and consistency (h(n) ≤ c(n, a, n') + h(n'))",
+      "Explain why an inadmissible heuristic can cause A* to miss the optimal path"
+    ],
+    "prerequisites": [
+      "Uniform-Cost Search",
+      "Greedy Best-First Search",
+      "Priority queues"
+    ],
+    "realWorldRelevance": "A* is the industry-standard pathfinding algorithm across autonomous robotics, GPS route planning, network routing, and game engines."
+  },
+  "statement": {
+    "fullMarkdown": "Find the shortest path from S to G with A\\*. The numbers on the edges are costs. The value h is written next to each node.",
+    "given": "The numbers on the edges are costs. The value h is written next to each node.",
+    "find": "Find the shortest path from S to G with A*.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A* Search evaluates each node using f(n) = g(n) + h(n), combining exact cost spent so far g(n) with estimated remaining cost h(n). It expands the lowest-f node and stops only when the goal is popped from the open list.",
+    "terminology": [
+      {
+        "term": "f(n) = g(n) + h(n)",
+        "meaning": "Estimated total cost of the cheapest solution passing through node n."
+      },
+      {
+        "term": "Admissible Heuristic",
+        "meaning": "Never overestimates the true minimum remaining cost: 0 ≤ h(n) ≤ h*(n) for all n."
+      },
+      {
+        "term": "Consistent (Monotonic) Heuristic",
+        "meaning": "Satisfies triangle inequality h(n) ≤ c(n, n') + h(n'), implying f never decreases along a path."
+      },
+      {
+        "term": "Closed / Explored Set",
+        "meaning": "Nodes already expanded; with a consistent heuristic, a closed node never needs re-expansion."
+      }
+    ],
+    "intuition": "UCS is cautious (only trusts past cost g); Greedy is impulsive (only trusts future guess h). A* balances both so it heads straight toward the goal yet backs off whenever a tempting path turns expensive.",
+    "howItWorks": "Initialize Open with Start at f = 0 + h(Start). Pop the minimum-f node. If it is the goal, halt and trace parents. Otherwise generate each neighbor n', compute g(n') = g(n) + c(n, n') and f(n') = g(n') + h(n'), and insert/update Open.",
+    "whyUsed": "A* is complete, provably optimal (with admissible heuristic on trees / consistent heuristic on graphs), and optimally efficient among algorithms using the same heuristic.",
+    "whenToApply": "Whenever you have positive edge weights AND an admissible heuristic estimate to the goal."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Expand the node in the open list with the lowest *f = g + h*. Here, g is the cost from S and h is the estimated cost to G. Stop when G is *removed* from the open list.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "Each entry shows f = g + h.\n\n| Step | Expand | Add to the open list | Open list now (f) |\n| --- | --- | --- | --- |\n| 1 | S | A = 4 + 8 = 12, B = 10 + 6 = 16, C = 11 + 5 = 16 | *A (12)*, B (16), C (16) |\n| 2 | A | D = 9 + 5 = 14. B through A is 12 + 6 = 18, which is worse than 16. | *D (14)*, B (16), C (16) |\n| 3 | D | F = 10 + 3 = 13, H = 25 + 6 = 31, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (31), I (33) |\n| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (31), I (33) |\n| 5 | B | D through B costs 10 + 15 = 25, which is worse than 9. | *C (16)*, G (23), H (31), I (33) |\n| 6 | C | E = 31 + 3 = 34. D through C costs 19 and F through C costs 13. Both are worse. | *G (23)*, H (31), I (33), E (34) |\n| 7 | G | Goal reached | |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "At step 4, G is added to the open list. But A\\* does not stop, because B and C have a lower f and may lead to a cheaper path.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The shortest path is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.\n\nThe class notes use h(H) = 7. The real cost from H to G is 1 + 5 = 6, so this page uses h(H) = 6, which does not overestimate. The path is the same with both values.",
+      "result": "The shortest path is S → A → D → F → G. Its cost is 4 + 5 + 1 + 13 = 23."
+    }
+  ],
+  "conclusion": "The shortest path is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.\n\nThe class notes use h(H) = 7. The real cost from H to G is 1 + 5 = 6, so this page uses h(H) = 6, which does not overestimate. The path is the same with both values.",
+  "diagram": {
+    "kind": "graph-search-weighted",
+    "title": "Graph Search — A* Search from S to G (Step-by-Step Open List)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in A* Search from S to G (Step-by-Step Open List).",
+    "barData": [
+      {
+        "label": "1",
+        "value": 12
+      },
+      {
+        "label": "2",
+        "value": 14
+      },
+      {
+        "label": "3",
+        "value": 13
+      },
+      {
+        "label": "4",
+        "value": 16
+      },
+      {
+        "label": "5",
+        "value": 16
+      },
+      {
+        "label": "6",
+        "value": 23
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+      "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+      "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+      "type": "gif",
+      "license": "CC BY 3.0"
+    }
+  },
+  "video": {
+    "id": "ySN5Wnu88nE",
+    "title": "A* (A Star) Search Algorithm",
+    "source": "Computerphile",
+    "url": "https://www.youtube.com/watch?v=ySN5Wnu88nE",
+    "teaches": "Demonstrates how f(n) = g(n) + h(n) combines actual path cost with an admissible heuristic to find shortest paths."
+  },
+  "workedExample": {
+    "title": "A* Search on a 5-Node Weighted Graph (S to G)",
+    "given": "Edges: S→A (1), S→B (4), A→B (2), A→C (5), B→G (3), C→G (1). Heuristics: h(S)=5, h(A)=4, h(B)=2, h(C)=1, h(G)=0.",
+    "required": "Trace Open list with f = g + h and find the optimal path from S to G.",
+    "steps": [
+      {
+        "label": "Step 1: Expand S (g=0, f=5)",
+        "detail": "Generate A: g=1, f=1+4=5; B: g=4, f=4+2=6. Open = [A(5), B(6)]."
+      },
+      {
+        "label": "Step 2: Expand A (g=1, f=5)",
+        "detail": "Route to B via A has g=1+2=3 < 4 → update B: f=3+2=5! Generate C: g=1+5=6, f=6+1=7. Open = [B(5), C(7)]."
+      },
+      {
+        "label": "Step 3: Expand B (g=3, f=5)",
+        "detail": "Generate G: g=3+3=6, f=6+0=6. Open = [G(6), C(7)]."
+      },
+      {
+        "label": "Step 4: Pop G (g=6, f=6)",
+        "detail": "G has the lowest f=6 < C(7) → stop! Reconstruct path: S → A → B → G."
+      }
+    ],
+    "finalAnswer": "Optimal path: S → A → B → G with exact cost 1 + 2 + 3 = 6.",
+    "explanation": "Verify admissibility: h(S)=5≤6, h(A)=4≤5, h(B)=2≤3, h(C)=1≤1, h(G)=0. Every heuristic is ≤ true remaining cost, so A* is guaranteed optimal."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Stopping A* the instant G is added to the open list instead of when G is POPPED—if another node has smaller f, a cheaper path to G may still exist!",
+      "Adding h(parent) into g(child): remember g(child) = g(parent) + edge_cost ONLY; heuristics never accumulate.",
+      "Forgetting to check admissibility when the problem tests an inflated heuristic value h(n) > h*(n)."
+    ],
+    "examTips": [
+      "Write every frontier entry explicitly as 'Node: g + h = f' (e.g., 'D: 9 + 6 = 15')—this eliminates 90% of exam arithmetic slips.",
+      "Check consistency quickly: on every edge u → v, confirm h(u) − h(v) ≤ cost(u, v)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on informed search and look for Find the shortest path from S to G with A*.",
+    "approachSummary": "Initialize Open with Start at f = 0 + h(Start). Pop the minimum-f node. If it is the goal, halt and trace parents. Otherwise generate each neighbor n', compute g(n') = g(n) + c(n, n') and f(n') = g(n') + h(n'), and insert/update Open."
+  },
+  "practice": [
+    {
+      "id": "unit-1-a-star-graph-q1",
+      "difficulty": "beginner",
+      "question": "Node D is reached with path cost g(D) = 7 and has heuristic estimate h(D) = 5. What is f(D) in A*?",
+      "options": [
+        "2",
+        "5",
+        "7",
+        "12"
+      ],
+      "answerIndex": 3,
+      "hint": "A* uses f(n) = g(n) + h(n).",
+      "explanation": "f(D) = g(D) + h(D) = 7 + 5 = 12."
+    },
+    {
+      "id": "unit-1-a-star-graph-q2",
+      "difficulty": "intermediate",
+      "question": "Node X is 6 units away from the goal along the true shortest path. Which heuristic value h(X) makes the heuristic INADMISSIBLE?",
+      "options": [
+        "h(X) = 0",
+        "h(X) = 4",
+        "h(X) = 6",
+        "h(X) = 8"
+      ],
+      "answerIndex": 3,
+      "hint": "Admissible means never overestimating: h(X) ≤ h*(X).",
+      "explanation": "Since h*(X) = 6, h(X) = 8 > 6 overestimates the true remaining cost and violates admissibility."
+    },
+    {
+      "id": "unit-1-a-star-graph-q3",
+      "difficulty": "exam-level",
+      "question": "Edge A → B has cost 3, with h(A) = 8 and h(B) = 4. Is this edge consistent?",
+      "options": [
+        "Yes, because 8 ≤ 3 + 4",
+        "No, because h(A) = 8 > c(A, B) + h(B) = 3 + 4 = 7",
+        "Yes, because h(A) > h(B)",
+        "Cannot tell without knowing the start node"
+      ],
+      "answerIndex": 1,
+      "hint": "Check the consistency condition h(u) ≤ c(u, v) + h(v).",
+      "explanation": "Consistency requires h(A) ≤ c(A, B) + h(B). Here 8 > 3 + 4 = 7, so the heuristic drops too steeply across edge A → B and is inconsistent."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "astar-eval",
+      "name": "A* Evaluation Function & Admissibility",
+      "latex": "f(n) = g(n) + h(n), \\qquad 0 \\le h(n) \\le h^*(n)",
+      "meaning": "Estimates total cheapest path cost passing through n; admissibility guarantees A* tree search always finds the optimal path."
+    },
+    {
+      "id": "consistent-heuristic",
+      "name": "Consistent Heuristic Triangle Inequality",
+      "latex": "h(n) \\le c(n, a, n') + h(n') \\implies f(n') \\ge f(n)",
+      "meaning": "Ensures f-values never decrease along any path, guaranteeing A* graph search with a closed set is optimal without re-expanding closed nodes."
+    }
+  ],
+  "navigation": {
+    "prev": null,
+    "next": {
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "path": "/problems/unit-01/a-star-romania",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-a-star-romania",
+      "slug": "a-star-romania",
+      "unitSlug": "unit-01",
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-romania"
+    },
+    {
+      "id": "unit-1-greedy-admissible",
+      "slug": "greedy-admissible",
+      "unitSlug": "unit-01",
+      "title": "Greedy Search vs A* with Inadmissible Heuristics",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/greedy-admissible"
+    },
+    {
+      "id": "unit-1-greedy",
+      "slug": "greedy",
+      "unitSlug": "unit-01",
+      "title": "Greedy Best-First Search from P to S",
+      "difficulty": "beginner",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/greedy"
+    },
+    {
+      "id": "unit-1-puzzle-heuristics",
+      "slug": "puzzle-heuristics",
+      "unitSlug": "unit-01",
+      "title": "8-Puzzle Heuristics: Misplaced Tiles (h₁) vs Manhattan (h₂)",
+      "difficulty": "intermediate",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/puzzle-heuristics"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "unit-4-bayes-one-weight",
+  "slug": "bayes-one-weight",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 1,
+  "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+  "originalTitle": "The Bayesian line and the least squares line",
+  "topicSlug": "bayesian-linear-regression",
+  "topicTitle": "Bayesian Linear Regression",
+  "lessonPath": "/learn/unit-4/bayesian-linear-regression",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 13,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute the exact Gaussian posterior mean μ and variance Σ for weights in Bayesian Linear Regression",
+      "Prove why the Bayesian posterior mean equals the Ridge estimate with λ = σ² / σ_w²",
+      "Compute predictive uncertainty xᵀΣx + σ² that widens automatically far from training data"
+    ],
+    "prerequisites": [
+      "Bayes' rule",
+      "Gaussian distribution",
+      "Ridge regression"
+    ],
+    "realWorldRelevance": "Bayesian regression provides calibrated error bars essential in clinical dosage modeling, active learning, and Bayesian optimization."
+  },
+  "statement": {
+    "fullMarkdown": "Use the model y = wx, with noise variance σ² = 1 and the prior w ~ N(0, 1). The data points are (1, 2) and (2, 3). Find the posterior of w, and predict y for x = 3.",
+    "given": "The data points are (1, 2) and (2, 3).",
+    "find": "Use the model y = wx, with noise variance σ² = 1 and the prior w ~ N(0, 1). Find the posterior of w, and predict y for x = 3.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Bayesian Linear Regression places a Gaussian prior w ~ N(0, σ_w² I) on weights and combines it with Gaussian noise likelihood y | x, w ~ N(xᵀw, σ²) via Bayes' rule, producing a full posterior distribution w | D ~ N(μ, Σ) rather than a single point estimate.",
+    "terminology": [
+      {
+        "term": "Posterior Variance (Σ)",
+        "meaning": "((1/σ²)XᵀX + (1/σ_w²)I)⁻¹ — shrinks as more data arrives."
+      },
+      {
+        "term": "Posterior Mean (μ)",
+        "meaning": "(1/σ²)Σ Xᵀy — shrinks the OLS estimate toward the prior mean 0."
+      },
+      {
+        "term": "Predictive Variance",
+        "meaning": "xᵀΣx (parameter uncertainty) + σ² (irreducible observation noise)."
+      }
+    ],
+    "intuition": "With only 1 or 2 data points, OLS overreacts wildly; the Gaussian prior acts like gentle skepticism pulling the slope partway back toward zero AND telling you how uncertain the line still is!",
+    "howItWorks": "1) Compute prior precision 1/σ_w² and data precision (1/σ²)Σx². 2) Posterior precision = sum of both; invert for Σ. 3) Posterior mean μ = Σ · (1/σ²)Σxy. 4) Predictive variance at new x* = (x*)²Σ + σ².",
+    "whyUsed": "Quantifies uncertainty rigorously and connects regularisation λ = σ²/σ_w² directly to prior belief strength.",
+    "whenToApply": "Bayesian weight updating and predictive-interval questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "With one weight, the matrices become simple numbers:\n\n- Posterior variance: Σ = 1 ÷ (Σx² ÷ σ² + 1 ÷ $`\\sigma_w^2`$)\n- Posterior mean: μ = Σ × Σxy ÷ σ²\n- Prediction: mean xμ, variance x²Σ + σ²\n\nHere $`\\sigma_w^2`$ = 1 is the variance of the prior.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Σx² = 1² + 2² = 5",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "1. Σx² = 1² + 2² = 5.\n2. Σxy = 1 × 2 + 2 × 3 = 8.\n3. Posterior variance: 1 ÷ (5 + 1) = 1/6 = 0.167.\n4. Posterior mean: 8 × 1/6 = 1.33.\n5. For x = 3, the mean of the prediction is 3 × 1.33 = 4.\n6. The variance of the prediction is 3² × 1/6 + 1 = 1.5 + 1 = 2.5.\n7. The standard deviation is √2.5 = 1.58.\n\nThe posterior mean is the ridge solution with λ = σ² ÷ $`\\sigma_w^2`$ = 1: 8 ÷ (5 + 1) = 1.33.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The posterior of w has mean *1.33* and variance *0.167*. For x = 3, the prediction is *4*, with variance *2.5*. The part 1.5 comes from the weight, and the part 1 comes from the noise. Least squares gives w = 8 ÷ 5 = 1.6. The prior pulls the weight towards 0.",
+      "result": "The posterior of w has mean 1.33 and variance 0.167. For x = 3, the prediction is 4, with variance 2.5. The part 1.5 comes from the weight, and the part 1 comes from the noise. Lea"
+    }
+  ],
+  "conclusion": "The posterior of w has mean *1.33* and variance *0.167*. For x = 3, the prediction is *4*, with variance *2.5*. The part 1.5 comes from the weight, and the part 1 comes from the noise. Least squares gives w = 8 ÷ 5 = 1.6. The prior pulls the weight towards 0.",
+  "diagram": {
+    "kind": "scatter-line",
+    "title": "Plot — Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Bayesian Linear Regression Posterior vs Ordinary Least Squares.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "type": "diagram",
+      "license": "CC BY 2.5"
+    }
+  },
+  "video": {
+    "id": "HZGCoVF3YvM",
+    "title": "Bayes Theorem, the Geometry of Changing Beliefs",
+    "source": "3Blue1Brown",
+    "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+    "teaches": "Builds geometric intuition for updating prior probabilities into posteriors as new evidence arrives."
+  },
+  "workedExample": {
+    "title": "1D Bayesian Weight Update for y = wx with One Observation (2, 6)",
+    "given": "Prior w ~ N(0, 1) (σ_w² = 1), noise σ² = 1, single observation (x, y) = (2, 6).",
+    "required": "Compare OLS weight vs Bayesian posterior distribution N(μ, Σ).",
+    "steps": [
+      {
+        "label": "Step 1: OLS estimate",
+        "detail": "w_OLS = xy / x² = 12 / 4 = 3.0."
+      },
+      {
+        "label": "Step 2: Posterior variance Σ",
+        "detail": "Σ = (x²/σ² + 1/σ_w²)⁻¹ = (4/1 + 1/1)⁻¹ = 1/5 = 0.20."
+      },
+      {
+        "label": "Step 3: Posterior mean μ",
+        "detail": "μ = Σ · (xy / σ²) = 0.20 × 12 = 2.40."
+      },
+      {
+        "label": "Step 4: Predictive variance at x* = 3",
+        "detail": "Var(ŷ | x*=3) = 3²(0.20) + 1 = 1.8 + 1 = 2.80."
+      }
+    ],
+    "finalAnswer": "w | D ~ N(2.40, 0.20); notice μ = 2.40 < w_OLS = 3.0 (pulled toward prior 0 by λ = 1).",
+    "explanation": "With λ = σ²/σ_w² = 1, Ridge gives 12/(4+1) = 2.40—exact identity!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to add the irreducible noise variance σ² when computing the predictive distribution variance xᵀΣx + σ².",
+      "Forgetting to invert the posterior precision to obtain Σ."
+    ],
+    "examTips": [
+      "Remember: Precision = 1 / Variance, and Gaussian updates simply ADD precisions!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on bayesian linear regression and look for Use the model y = wx, with noise variance σ² = 1 and the prior w ~ N(0, 1). Find the posterior of w, and predict y for x",
+    "approachSummary": "1) Compute prior precision 1/σ_w² and data precision (1/σ²)Σx². 2) Posterior precision = sum of both; invert for Σ. 3) Posterior mean μ = Σ · (1/σ²)Σxy. 4) Predictive variance at new x* = (x*)²Σ + σ²."
+  },
+  "practice": [
+    {
+      "id": "unit-4-bayes-one-weight-q1",
+      "difficulty": "beginner",
+      "question": "In Bayesian linear regression with noise variance σ² = 4 and prior weight variance σ_w² = 2, what equivalent Ridge penalty λ does the posterior mean use?",
+      "options": [
+        "0.5",
+        "2",
+        "6",
+        "8"
+      ],
+      "answerIndex": 1,
+      "hint": "λ = σ² / σ_w².",
+      "explanation": "λ = 4 / 2 = 2."
+    },
+    {
+      "id": "unit-4-bayes-one-weight-q2",
+      "difficulty": "intermediate",
+      "question": "As the number of training observations n grows very large (n → ∞), what happens to the Bayesian posterior mean μ?",
+      "options": [
+        "It stays fixed at the prior 0",
+        "The data precision dominates the prior, so μ converges to the OLS estimate",
+        "Posterior variance grows to infinity",
+        "It equals σ²"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare XᵀX (grows with n) vs constant prior precision (1/σ_w²)I.",
+      "explanation": "As n → ∞, the prior influence vanishes and the posterior concentrates tightly around the OLS/MLE weight."
+    },
+    {
+      "id": "unit-4-bayes-one-weight-q3",
+      "difficulty": "exam-level",
+      "question": "Why does the predictive variance xᵀΣx + σ² grow larger when predicting far outside the training input range?",
+      "options": [
+        "Because noise σ² changes with x",
+        "Because parameter uncertainty xᵀΣx scales quadratically with ‖x‖, reflecting slope uncertainty far from observed data",
+        "Because μ changes",
+        "It actually stays constant"
+      ],
+      "answerIndex": 1,
+      "hint": "Look at the term xᵀΣx as ‖x‖ increases.",
+      "explanation": "Even small uncertainty Σ in the slope fans out proportionally to ‖x‖, making extrapolation visibly less certain."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bayes-lin-post",
+      "name": "Bayesian Linear Regression Posterior",
+      "latex": "\\boldsymbol{\\Sigma} = \\left(\\frac{1}{\\sigma^2}\\mathbf{X}^T\\mathbf{X} + \\frac{1}{\\sigma_w^2}\\mathbf{I}\\right)^{-1}, \\qquad \\boldsymbol{\\mu} = \\frac{1}{\\sigma^2}\\boldsymbol{\\Sigma}\\mathbf{X}^T\\mathbf{y}, \\qquad \\lambda = \\frac{\\sigma^2}{\\sigma_w^2}",
+      "meaning": "Gives a full Gaussian distribution N(μ, Σ) over weights; its mean μ matches Ridge regression with λ = σ²/σ_w²."
+    },
+    {
+      "id": "bayes-lin-pred",
+      "name": "Bayesian Predictive Distribution",
+      "latex": "p(\\hat{y} \\mid \\mathbf{x}) = \\mathcal{N}\\!\\left(\\mathbf{x}^T \\boldsymbol{\\mu},\\;\\; \\mathbf{x}^T \\boldsymbol{\\Sigma} \\mathbf{x} + \\sigma^2\\right)",
+      "meaning": "Produces both a point prediction AND calibrated confidence bars that automatically widen during extrapolation."
+    }
+  ],
+  "navigation": {
+    "prev": null,
+    "next": {
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "path": "/problems/unit-04/bootstrap",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    },
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    },
+    {
+      "id": "unit-4-discriminant-two-points",
+      "slug": "discriminant-two-points",
+      "unitSlug": "unit-04",
+      "title": "Linear Discriminant Boundary g(x) = x₁ + 2x₂ − 6",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-two-points"
+    }
+  ]
+}

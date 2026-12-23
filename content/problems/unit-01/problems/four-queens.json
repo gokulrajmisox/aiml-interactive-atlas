@@ -1,0 +1,240 @@
+{
+  "id": "unit-1-four-queens",
+  "slug": "four-queens",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 21,
+  "title": "4-Queens Backtracking Search Tree",
+  "originalTitle": "The search tree for 4-queens",
+  "topicSlug": "backtracking-search",
+  "topicTitle": "Backtracking Search for CSPs",
+  "lessonPath": "/learn/unit-1/backtracking-search",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Formulate N-Queens as a CSP with one variable per column (or row) to eliminate row/column duplicates automatically",
+      "Trace backtracking search vs forward checking and count total value assignments tried",
+      "Detect diagonal conflicts quickly using |r₁ − r₂| = |c₁ − c₂|"
+    ],
+    "prerequisites": [
+      "CSP formulation",
+      "Depth-first backtracking"
+    ],
+    "realWorldRelevance": "N-Queens is the standard benchmark for evaluating constraint-propagation algorithms (forward checking, MRV, conflict-directed backjumping) used in VLSI layout and scheduling."
+  },
+  "statement": {
+    "fullMarkdown": "Place 4 queens on a 4 × 4 board so that *no queen attacks another*. A queen attacks along its row, its column and its diagonals.",
+    "given": "Place 4 queens on a 4 × 4 board so that no queen attacks another. A queen attacks along its row, its column and its diagonals.",
+    "find": "Compute the required solution and verify all intermediate steps.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "The N-Queens problem places N chess queens on an N×N board so no two queens share a row, column, or diagonal. Representing queen Qᵢ as the row (or column) of the i-th queen makes the domain {1, …, N} and constraints Qᵢ ≠ Qⱼ and |Qᵢ − Qⱼ| ≠ |i − j|.",
+    "terminology": [
+      {
+        "term": "Diagonal Constraint",
+        "meaning": "Two queens at (i, Qᵢ) and (j, Qⱼ) attack diagonally iff |Qᵢ − Qⱼ| = |i − j|."
+      },
+      {
+        "term": "Forward Checking",
+        "meaning": "After assigning Qᵢ = v, immediately cross out v and its diagonal shadows from all unassigned queens' domains."
+      },
+      {
+        "term": "Domain Wipe-Out",
+        "meaning": "An unassigned variable's domain becomes empty, forcing an immediate backtrack without descending further."
+      }
+    ],
+    "intuition": "Plain backtracking discovers a dead end only when it arrives at an empty row; forward checking shines a spotlight down every queen's attack lines right away and detects dead ends steps earlier.",
+    "howItWorks": "Place Q₁ in column/row 1, prune attacked cells from remaining domains if using forward checking, move to Q₂, and backtrack immediately whenever any future queen has zero legal squares left.",
+    "whyUsed": "Visually demonstrates the dramatic pruning power of forward checking over naive backtracking.",
+    "whenToApply": "Use for 4-queens / 8-queens backtracking trees and forward-checking comparison questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Put one queen in each column, from left to right. Try the lowest safe row first. If a column has no safe row, *backtrack*.\n\n| Component | 4-queens |\n| --- | --- |\n| *Variables* | Q1, Q2, Q3 and Q4, one for each column |\n| *Domains* | {1, 2, 3, 4}, the row of the queen |\n| *Constraints* | No two queens in the same row or on the same diagonal |\n\nWrite a state as a list of rows. [2, 4] means Q1 = 2 and Q2 = 4.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Action | State | Result |\n| --- | --- | --- | --- |\n| 1 | Q1 = 1 | [1] | For Q2, rows 3 and 4 are safe |\n| 2 | Q2 = 3 | [1, 3] | Q3 has no safe row. *Backtrack.* |\n| 3 | Q2 = 4 | [1, 4] | For Q3, only row 2 is safe |\n| 4 | Q3 = 2 | [1, 4, 2] | Q4 has no safe row. *Backtrack to Q1.* |\n| 5 | Q1 = 2 | [2] | For Q2, only row 4 is safe |\n| 6 | Q2 = 4 | [2, 4] | For Q3, only row 1 is safe |\n| 7 | Q3 = 1 | [2, 4, 1] | For Q4, only row 3 is safe |\n| 8 | Q4 = 3 | [2, 4, 1, 3] | *Goal reached* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "One solution is *[2, 4, 1, 3]*. The only other solution is its mirror image, *[3, 1, 4, 2]*. For 8 queens, there are 92 solutions.",
+      "result": "One solution is [2, 4, 1, 3]. The only other solution is its mirror image, [3, 1, 4, 2]. For 8 queens, there are 92 solutions."
+    }
+  ],
+  "conclusion": "One solution is *[2, 4, 1, 3]*. The only other solution is its mirror image, *[3, 1, 4, 2]*. For 8 queens, there are 92 solutions.",
+  "diagram": {
+    "kind": "queens-board",
+    "title": "Queens Tree — 4-Queens Backtracking Search Tree",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in 4-Queens Backtracking Search Tree.",
+    "barData": [
+      {
+        "label": "Variables",
+        "value": 1
+      },
+      {
+        "label": "Domains",
+        "value": 1
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "Verifying Both Distinct Solutions of 4-Queens",
+    "given": "4×4 board with variables Q₁, Q₂, Q₃, Q₄ giving the column of the queen in rows 1, 2, 3, 4.",
+    "required": "Show why Q₁ = 1 fails immediately under forward checking and verify both solutions Q₁ = 2 and Q₁ = 3.",
+    "steps": [
+      {
+        "label": "Step 1: Try Q₁ = 1 with forward checking",
+        "detail": "Attacking column 1 & main diagonal leaves Q₂ ∈ {3, 4}, Q₃ ∈ {2, 4}, Q₄ ∈ {2, 3}."
+      },
+      {
+        "label": "Step 2: Try Q₂ = 3",
+        "detail": "Prunes col 3 and diagonals (2,4) on Q₃ and (1,3) on Q₄ → Q₃ becomes empty! Wipe-out; backtrack immediately."
+      },
+      {
+        "label": "Step 3: Try Q₂ = 4",
+        "detail": "Leaves Q₃ ∈ {2}, Q₄ ∈ {3}. Setting Q₃ = 2 attacks Q₄ = 3 diagonally → Q₄ empty! Backtrack to Q₁."
+      },
+      {
+        "label": "Step 4: Set Q₁ = 2",
+        "detail": "Forward checking forces Q₂ = 4 → Q₃ = 1 → Q₄ = 3. Valid solution (2, 4, 1, 3)! By mirror symmetry, (3, 1, 4, 2) is the second solution."
+      }
+    ],
+    "finalAnswer": "Exactly 2 solutions exist for 4-Queens: (2, 4, 1, 3) and (3, 1, 4, 2).",
+    "explanation": "Checking the diagonal test on (2, 4, 1, 3): |2−4|=2≠1, |2−1|=1≠2, |2−3|=1≠3, |4−1|=3≠1, |4−3|=1≠2, |1−3|=2≠1. Zero attacks!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Checking only same-row and same-column attacks while forgetting anti-diagonals (bottom-left to top-right).",
+      "Forgetting to restore pruned domain values when backtracking out of a failed branch."
+    ],
+    "examTips": [
+      "Keep a small domain table beside each step showing remaining values for Q₁..Q₄—domain wipe-outs jump right off the page."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on backtracking search for csps and look for Compute the required solution and verify all intermediate steps.",
+    "approachSummary": "Place Q₁ in column/row 1, prune attacked cells from remaining domains if using forward checking, move to Q₂, and backtrack immediately whenever any future queen has zero legal squares left."
+  },
+  "practice": [
+    {
+      "id": "unit-1-four-queens-q1",
+      "difficulty": "beginner",
+      "question": "Do two queens at (row 1, col 2) and (row 3, col 4) attack each other?",
+      "options": [
+        "No, different rows and columns",
+        "Yes, they lie on the same diagonal since |1−3| = |2−4| = 2",
+        "Only on an 8×8 board",
+        "Only if Q₂ is empty"
+      ],
+      "answerIndex": 1,
+      "hint": "Check |r₁ − r₂| vs |c₁ − c₂|.",
+      "explanation": "|1 − 3| = 2 and |2 − 4| = 2, so they share a diagonal and conflict."
+    },
+    {
+      "id": "unit-1-four-queens-q2",
+      "difficulty": "intermediate",
+      "question": "What triggers an immediate backtrack during Forward Checking?",
+      "options": [
+        "Two unassigned variables have the same domain",
+        "Any unassigned variable's domain becomes empty (domain wipe-out)",
+        "All variables have domain size 2",
+        "The first value fails"
+      ],
+      "answerIndex": 1,
+      "hint": "Can a complete assignment exist if one variable has 0 legal values left?",
+      "explanation": "If any unassigned variable has an empty remaining domain, no extension of the current partial assignment can succeed, so forward checking backtracks immediately."
+    },
+    {
+      "id": "unit-1-four-queens-q3",
+      "difficulty": "exam-level",
+      "question": "How many distinct solutions exist for the 3-Queens problem on a 3×3 board?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 0,
+      "hint": "Try placing a queen in row 1 (corner vs middle) and apply forward checking.",
+      "explanation": "Placing Q₁ in the center (1,2) wipes out all of row 2 immediately; placing Q₁ in a corner (1,1) forces Q₂=(2,3), which wipes out all of row 3. Thus 3-Queens has 0 solutions."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "4-Queens with Forward Checking",
+      "path": "/problems/unit-01/forward-queens",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Greedy Search vs A* with Inadmissible Heuristics",
+      "path": "/problems/unit-01/greedy-admissible",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-back-jumping",
+      "slug": "back-jumping",
+      "unitSlug": "unit-01",
+      "title": "Conflict-Directed Backjumping: Failure at SA",
+      "difficulty": "exam-level",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/back-jumping"
+    },
+    {
+      "id": "unit-1-forward-map",
+      "slug": "forward-map",
+      "unitSlug": "unit-01",
+      "title": "Forward Checking on Australia Map Colouring",
+      "difficulty": "intermediate",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/forward-map"
+    },
+    {
+      "id": "unit-1-forward-queens",
+      "slug": "forward-queens",
+      "unitSlug": "unit-01",
+      "title": "4-Queens with Forward Checking",
+      "difficulty": "exam-level",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/forward-queens"
+    },
+    {
+      "id": "unit-1-map-mrv",
+      "slug": "map-mrv",
+      "unitSlug": "unit-01",
+      "title": "Map Colouring with MRV and Degree Heuristics",
+      "difficulty": "intermediate",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/map-mrv"
+    }
+  ]
+}

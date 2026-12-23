@@ -1,0 +1,246 @@
+{
+  "id": "unit-3-updates-per-epoch",
+  "slug": "updates-per-epoch",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 24,
+  "title": "Batch vs Mini-Batch vs SGD Updates per Epoch",
+  "originalTitle": "updates per epoch",
+  "topicSlug": "gradient-descent",
+  "topicTitle": "Gradient Descent & SGD",
+  "lessonPath": "/learn/unit-3/gradient-descent",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Perform one full epoch of Stochastic Gradient Descent (updating w after EACH single example)",
+      "Compute exact parameter updates per epoch for Batch (1), Mini-Batch (N/B), and SGD (N)",
+      "Contrast noisy rapid SGD updates against smooth expensive full-batch updates"
+    ],
+    "prerequisites": [
+      "Gradient descent update rule",
+      "Squared error for a single sample"
+    ],
+    "realWorldRelevance": "Mini-batch SGD is the universal workhorse behind training deep neural networks on GPU clusters with millions of examples."
+  },
+  "statement": {
+    "fullMarkdown": "We have 1000 training examples, and the mini-batch size is 100. How many updates does each type of gradient descent make in one epoch?",
+    "given": "We have 1000 training examples, and the mini-batch size is 100.",
+    "find": "How many updates does each type of gradient descent make in one epoch?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Instead of summing gradients across all N examples before taking one step (Batch GD), Stochastic Gradient Descent updates parameters immediately after each individual training example (xᵢ, yᵢ). Mini-batch GD updates once per batch of B examples, making ⌈N / B⌉ updates per epoch.",
+    "terminology": [
+      {
+        "term": "Epoch",
+        "meaning": "One complete pass through all N training examples."
+      },
+      {
+        "term": "Batch Size (B)",
+        "meaning": "Number of examples averaged per gradient update (B=N Batch, B=1 SGD, 1<B<N Mini-Batch)."
+      },
+      {
+        "term": "Single-Sample Gradient",
+        "meaning": "For Lᵢ = (1/2)(wxᵢ − yᵢ)², ∂Lᵢ/∂w = (wxᵢ − yᵢ)xᵢ."
+      }
+    ],
+    "intuition": "Batch GD surveys all 100,000 citizens before taking one step; SGD asks one citizen and immediately steps—noisier, yet gets moving 100,000× faster!",
+    "howItWorks": "Iterate through examples 1..N sequentially: predict ŷ = w_curr · xᵢ, compute error (ŷ − yᵢ), multiply by xᵢ for gradient, update w immediately, and feed the NEW w into example i + 1!",
+    "whyUsed": "Dramatically faster per update on large datasets and noise helps escape shallow saddle points.",
+    "whenToApply": "SGD epoch traces and Batch/Mini-Batch/SGD update-count exam problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Updates in one epoch = number of examples ÷ examples for one update.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Batch: 1000 ÷ 1000 = 1.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "SGD: 1000 ÷ 1 = 1000.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Mini-batch: 1000 ÷ 100 = 10.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "In one epoch, batch gradient descent makes *1* update, SGD makes *1000* and mini-batch makes *10*.",
+      "result": "In one epoch, batch gradient descent makes 1 update, SGD makes 1000 and mini-batch makes 10."
+    }
+  ],
+  "conclusion": "In one epoch, batch gradient descent makes *1* update, SGD makes *1000* and mini-batch makes *10*.",
+  "diagram": {
+    "kind": "gd-parabola",
+    "title": "Visual Explanation — Batch vs Mini-Batch vs SGD Updates per Epoch",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Batch vs Mini-Batch vs SGD Updates per Epoch.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+      "alt": "Gradient descent steps descending contour rings toward a local minimum",
+      "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "vMh0zPT0tLI",
+    "title": "Stochastic Gradient Descent, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=vMh0zPT0tLI",
+    "teaches": "Contrasts batch, mini-batch, and single-example stochastic gradient updates per epoch."
+  },
+  "workedExample": {
+    "title": "One SGD Epoch on Two Points (1, 2) and (2, 4) for ŷ = wx",
+    "given": "Loss Lᵢ(w) = (1/2)(wxᵢ − yᵢ)² (so gradient = (wxᵢ − yᵢ)xᵢ). Start w = 0, α = 0.2.",
+    "required": "Update w sequentially across both points.",
+    "steps": [
+      {
+        "label": "Example 1: (1, 2) with w = 0",
+        "detail": "ŷ = 0, error = 0 − 2 = −2, grad = (−2)(1) = −2. w ← 0 − 0.2(−2) = 0.4."
+      },
+      {
+        "label": "Example 2: (2, 4) with NEW w = 0.4",
+        "detail": "ŷ = 0.8, error = 0.8 − 4 = −3.2, grad = (−3.2)(2) = −6.4. w ← 0.4 − 0.2(−6.4) = 1.68."
+      }
+    ],
+    "finalAnswer": "After 1 epoch (2 updates), w = 1.68 (rapidly approaching true slope w* = 2).",
+    "explanation": "Crucially, Example 2 used the ALREADY-UPDATED weight w = 0.4 rather than the original w = 0!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Using the initial w₀ for every example in an SGD epoch instead of carrying the updated w forward to the next example!",
+      "Mixing up updates per epoch: Batch GD = 1, Mini-Batch = N / B, SGD = N."
+    ],
+    "examTips": [
+      "Check the problem's loss scaling factor: (1/2)(ŷ − y)² cancels the 2 in the derivative, while (ŷ − y)² keeps the factor of 2!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on gradient descent & sgd and look for How many updates does each type of gradient descent make in one epoch?",
+    "approachSummary": "Iterate through examples 1..N sequentially: predict ŷ = w_curr · xᵢ, compute error (ŷ − yᵢ), multiply by xᵢ for gradient, update w immediately, and feed the NEW w into example i + 1!"
+  },
+  "practice": [
+    {
+      "id": "unit-3-updates-per-epoch-q1",
+      "difficulty": "beginner",
+      "question": "With N = 2,000 training examples and mini-batch size B = 50, how many parameter updates occur in 1 epoch?",
+      "options": [
+        "1",
+        "40",
+        "50",
+        "2,000"
+      ],
+      "answerIndex": 1,
+      "hint": "Updates per epoch = N / B.",
+      "explanation": "2,000 / 50 = 40 gradient updates per epoch."
+    },
+    {
+      "id": "unit-3-updates-per-epoch-q2",
+      "difficulty": "intermediate",
+      "question": "With N = 2,000 examples, how many updates happen in 3 epochs of pure SGD (B = 1)?",
+      "options": [
+        "3",
+        "2,000",
+        "6,000",
+        "120"
+      ],
+      "answerIndex": 2,
+      "hint": "Pure SGD makes N updates per epoch.",
+      "explanation": "3 epochs × 2,000 updates/epoch = 6,000 weight updates."
+    },
+    {
+      "id": "unit-3-updates-per-epoch-q3",
+      "difficulty": "exam-level",
+      "question": "Why does pure SGD often oscillate around the minimum instead of settling exactly at w* with a fixed learning rate α?",
+      "options": [
+        "Because each single example's gradient is a noisy estimate of the full dataset gradient and rarely equals zero at w*",
+        "Because SGD ignores the loss function",
+        "Because SGD uses negative learning rates",
+        "Because epochs are unordered"
+      ],
+      "answerIndex": 0,
+      "hint": "Does residual (yᵢ − ŷᵢ) equal zero for every noisy training point even at the optimal line?",
+      "explanation": "Even at the global optimum w*, individual noisy points have non-zero gradients, causing SGD to bounce unless α is decayed."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "gd-update",
+      "name": "Gradient Descent Update Rule",
+      "latex": "w \\leftarrow w - \\alpha\\,\\frac{\\partial J(w)}{\\partial w}",
+      "meaning": "Moves parameters downhill against the gradient until ∂J/∂w = 0."
+    },
+    {
+      "id": "sgd-updates",
+      "name": "Gradient Updates per Epoch",
+      "latex": "\\text{Batch}: 1, \\qquad \\text{Mini-Batch}: \\left\\lceil \\frac{N}{B} \\right\\rceil, \\qquad \\text{SGD}: N",
+      "meaning": "Quantifies how many weight updates occur during one full pass through the dataset."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+      "path": "/problems/unit-03/update-robot",
+      "difficulty": "intermediate"
+    },
+    "next": null,
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-descent-cost-one",
+      "slug": "descent-cost-one",
+      "unitSlug": "unit-03",
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "difficulty": "intermediate",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-cost-one"
+    },
+    {
+      "id": "unit-3-descent-to-3",
+      "slug": "descent-to-3",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-3"
+    },
+    {
+      "id": "unit-3-descent-to-4",
+      "slug": "descent-to-4",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-4"
+    },
+    {
+      "id": "unit-3-sgd-epoch",
+      "slug": "sgd-epoch",
+      "unitSlug": "unit-03",
+      "title": "One Full Epoch of Stochastic Gradient Descent (SGD)",
+      "difficulty": "exam-level",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/sgd-epoch"
+    }
+  ]
+}

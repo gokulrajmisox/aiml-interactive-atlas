@@ -286,12 +286,33 @@ html[data-theme="dark"] svg[aria-label="Atlas robot mascot"] {
   filter: drop-shadow(0 0 10px rgba(245, 245, 245, 0.14));
 }
 
-/* Inputs & Interactive Lab SVG strokes in dark mode */
+/* Inputs, Selects & Interactive Lab SVG strokes in dark mode */
 html[data-theme="dark"] input[type="search"],
-html[data-theme="dark"] input[type="number"] {
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] select {
   background-color: #111111;
   color: #f5f5f5;
   border-color: #303030;
+}
+
+html[data-theme="dark"] .bg-\[\#efefe9\]\/90 {
+  background-color: rgba(16, 16, 16, 0.94);
+}
+
+html[data-theme="dark"] .bg-\[\#f6ecd9\] {
+  background-color: rgba(207, 163, 85, 0.18);
+}
+
+html[data-theme="dark"] .text-\[\#8a5d10\] {
+  color: #e9c273 !important;
+}
+
+html[data-theme="dark"] .text-\[\#384c8e\] {
+  color: #8ea6f5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#a87724\] {
+  color: #e9c273 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

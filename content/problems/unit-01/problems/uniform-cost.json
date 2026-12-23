@@ -1,0 +1,269 @@
+{
+  "id": "unit-1-uniform-cost",
+  "slug": "uniform-cost",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 39,
+  "title": "Uniform-Cost Search (UCS): Sibiu to Bucharest",
+  "originalTitle": "Uniform-cost search from Sibiu",
+  "topicSlug": "uninformed-search",
+  "topicTitle": "Uninformed Search",
+  "lessonPath": "/learn/unit-1/uninformed-search",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Maintain a min-priority queue ordered strictly by cumulative path cost g(n)",
+      "Explain why UCS MUST test for the goal on POP (expansion), never on PUSH (generation)",
+      "Update frontier entries when a strictly cheaper path to an already-queued node is discovered"
+    ],
+    "prerequisites": [
+      "BFS",
+      "Weighted graphs",
+      "Priority queues / min-heaps"
+    ],
+    "realWorldRelevance": "Uniform-Cost Search is Dijkstra's algorithm framed for implicit AI state spaces—powering GPS road routing, packet routing (OSPF), and speech-recognition decoding."
+  },
+  "statement": {
+    "fullMarkdown": "Find the cheapest route from Sibiu to Bucharest. Use only the roads in the figure.",
+    "given": "Find the cheapest route from Sibiu to Bucharest.",
+    "find": "Find the cheapest route from Sibiu to Bucharest. Use only the roads in the figure.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Uniform-Cost Search (UCS) expands the frontier node with the smallest cumulative path cost g(n) from the start state, guaranteeing the minimum-cost path whenever all step costs satisfy c(s, a, s') ≥ ε > 0.",
+    "terminology": [
+      {
+        "term": "Path Cost g(n)",
+        "meaning": "Exact sum of edge weights along the path from the start state to node n."
+      },
+      {
+        "term": "Priority Queue",
+        "meaning": "Frontier sorted in ascending order of g(n)."
+      },
+      {
+        "term": "Relaxation / Cost Update",
+        "meaning": "Replacing a frontier node's cost when a cheaper path to the same state is found."
+      }
+    ],
+    "intuition": "Instead of expanding by number of hops like BFS, UCS expands contours of equal total travel cost—like an oil slick spreading slowly across expensive terrain and quickly across cheap highways.",
+    "howItWorks": "Insert (Start, g=0) into the priority queue. Repeatedly pop the lowest-g node. Only NOW check if it is the goal! If not, add it to the explored set and relax every neighbor: if unvisited, push with g + edgeCost; if already in frontier with higher g, replace it.",
+    "whyUsed": "BFS fails to find optimal paths on weighted graphs; UCS restores optimality for arbitrary positive edge weights.",
+    "whenToApply": "Use when step costs vary (distances, times, monetary costs) and no reliable heuristic h(n) is available."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Keep the cities in a *priority queue*, ordered by the path cost g(n). Expand the city with the lowest g(n). Stop when Bucharest is *removed* from the queue.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Expand | g | Priority queue after this step |\n| --- | --- | --- | --- |\n| 1 | Sibiu | 0 | Rimnicu Vilcea 80, Fagaras 99 |\n| 2 | Rimnicu Vilcea | 80 | Fagaras 99, Pitesti 80 + 97 = 177 |\n| 3 | Fagaras | 99 | Pitesti 177, Bucharest 99 + 211 = 310 |\n| 4 | Pitesti | 177 | Bucharest 177 + 101 = *278*. This replaces 310. |\n| 5 | Bucharest | 278 | Goal reached |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "The search does not stop at step 3, when Bucharest is first added. This is why it finds the cheaper path.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The cheapest route is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with cost 80 + 97 + 101 = *278*.\n\nBFS chooses Sibiu → Fagaras → Bucharest. It has fewer steps, but it costs 99 + 211 = 310.",
+      "result": "The cheapest route is Sibiu → Rimnicu Vilcea → Pitesti → Bucharest, with cost 80 + 97 + 101 = 278."
+    }
+  ],
+  "conclusion": "The cheapest route is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with cost 80 + 97 + 101 = *278*.\n\nBFS chooses Sibiu → Fagaras → Bucharest. It has fewer steps, but it costs 99 + 211 = 310.",
+  "diagram": {
+    "kind": "graph-search-weighted",
+    "title": "Graph Search — Uniform-Cost Search (UCS): Sibiu to Bucharest",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Uniform-Cost Search (UCS): Sibiu to Bucharest.",
+    "barData": [
+      {
+        "label": "1",
+        "value": 80
+      },
+      {
+        "label": "2",
+        "value": 99
+      },
+      {
+        "label": "3",
+        "value": 177
+      },
+      {
+        "label": "4",
+        "value": 177
+      },
+      {
+        "label": "5",
+        "value": 278
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+      "alt": "Animated Breadth-First Search traversing a tree level by level",
+      "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+      "type": "gif",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "GazC3A4OQTE",
+    "title": "Dijkstra's Algorithm (Uniform-Cost Search)",
+    "source": "Computerphile",
+    "url": "https://www.youtube.com/watch?v=GazC3A4OQTE",
+    "teaches": "Shows priority-queue expansion by cumulative path cost g(n) — identical to Uniform-Cost Search in AI."
+  },
+  "workedExample": {
+    "title": "Uniform-Cost Search from A to E on a Weighted Graph",
+    "given": "Directed weighted edges: A→B (2), A→C (5), B→C (1), B→D (6), C→E (3), D→E (1). Start = A, Goal = E.",
+    "required": "Trace the priority queue and find the minimum-cost path from A to E.",
+    "steps": [
+      {
+        "label": "Step 1: Pop A (g=0)",
+        "detail": "Add B(2), C(5). Queue = [B:2, C:5]. Explored = {A}."
+      },
+      {
+        "label": "Step 2: Pop B (g=2)",
+        "detail": "Path to C via B costs 2+1 = 3 < 5 → update C to 3! Add D(2+6=8). Queue = [C:3, D:8]. Explored = {A, B}."
+      },
+      {
+        "label": "Step 3: Pop C (g=3)",
+        "detail": "Add E(3+3=6). Do NOT stop yet—wait until E is popped! Queue = [E:6, D:8]. Explored = {A, B, C}."
+      },
+      {
+        "label": "Step 4: Pop E (g=6)",
+        "detail": "E is popped with lowest g=6 (less than D's 8) → Goal reached!"
+      }
+    ],
+    "finalAnswer": "Optimal path: A → B → C → E with total cost 2 + 1 + 3 = 6.",
+    "explanation": "Notice that A→C (5) was beaten by A→B→C (3) before C was expanded, and stopping only when E is popped guaranteed D→E (cost 9) could not beat 6."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Stopping as soon as the goal is generated instead of when it is popped from the priority queue—this returns a suboptimal direct edge!",
+      "Forgetting to update a node's g-value in the queue when a cheaper route to it is discovered.",
+      "Using UCS on graphs with negative edge weights (negative weights break UCS optimality)."
+    ],
+    "examTips": [
+      "Always write node costs as 'Node(g)' inside the priority queue column, sorted left-to-right from smallest g to largest.",
+      "If the goal is generated early with high cost, explicitly write a note: 'Goal generated, not popped — keep searching!' Examiners love seeing this rule checked."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on uninformed search and look for Find the cheapest route from Sibiu to Bucharest. Use only the roads in the figure.",
+    "approachSummary": "Insert (Start, g=0) into the priority queue. Repeatedly pop the lowest-g node. Only NOW check if it is the goal! If not, add it to the explored set and relax every neighbor: if unvisited, push with g + edgeCost; if already in frontier with higher g, replace it."
+  },
+  "practice": [
+    {
+      "id": "unit-1-uniform-cost-q1",
+      "difficulty": "beginner",
+      "question": "In Uniform-Cost Search, how is the next node to expand chosen from the frontier?",
+      "options": [
+        "Smallest heuristic h(n)",
+        "Smallest cumulative path cost g(n)",
+        "Deepest node first",
+        "Most recently added node"
+      ],
+      "answerIndex": 1,
+      "hint": "UCS is uninformed (no heuristic) and cares about exact cost so far.",
+      "explanation": "UCS orders its priority queue exclusively by g(n), the exact cumulative cost from the start."
+    },
+    {
+      "id": "unit-1-uniform-cost-q2",
+      "difficulty": "intermediate",
+      "question": "Edges: S→G (10), S→A (3), A→G (4). If UCS checked the goal test on generation instead of expansion, what cost would it mistakenly return?",
+      "options": [
+        "7",
+        "10",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "hint": "S generates both A(3) and G(10) on Step 1.",
+      "explanation": "Stopping on generation accepts S→G (10) immediately on Step 1, missing the optimal path S→A→G of cost 7."
+    },
+    {
+      "id": "unit-1-uniform-cost-q3",
+      "difficulty": "exam-level",
+      "question": "What condition on step costs guarantees UCS is both complete and optimal?",
+      "options": [
+        "All step costs are integers",
+        "Every step cost is strictly positive and bounded below by some ε > 0",
+        "Step costs decrease with depth",
+        "Branching factor b ≤ 2"
+      ],
+      "answerIndex": 1,
+      "hint": "What happens if there is a zero-cost cycle?",
+      "explanation": "If step costs can be 0, UCS can spin forever on zero-cost cycles. Requiring c(s, a, s') ≥ ε > 0 bounds the number of steps before exceeding C*."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "ucs-complexity",
+      "name": "Uniform-Cost Search Complexity",
+      "latex": "T_{\\text{UCS}} = S_{\\text{UCS}} = O\\!\\left(b^{1 + \\lfloor C^* / \\varepsilon \\rfloor}\\right)",
+      "meaning": "Bounds how deep UCS explores before popping the optimal goal; requires every step cost ≥ ε > 0 for completeness and optimality."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Cryptarithmetic CSP: TO + GO = OUT",
+      "path": "/problems/unit-01/to-go",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Water Jug State-Space Search (3L & 5L)",
+      "path": "/problems/unit-01/water-jug",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-bfs-graph",
+      "slug": "bfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Graph",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-graph"
+    },
+    {
+      "id": "unit-1-bfs-tree",
+      "slug": "bfs-tree",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-tree"
+    },
+    {
+      "id": "unit-1-depth-limited",
+      "slug": "depth-limited",
+      "unitSlug": "unit-01",
+      "title": "Depth-Limited Search (DLS) on a Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/depth-limited"
+    },
+    {
+      "id": "unit-1-dfs-graph",
+      "slug": "dfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Depth-First Search (DFS) on a Graph",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/dfs-graph"
+    }
+  ]
+}

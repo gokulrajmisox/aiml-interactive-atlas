@@ -1,0 +1,244 @@
+{
+  "id": "unit-2-english-to-fol",
+  "slug": "english-to-fol",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 9,
+  "title": "Translating English Sentences into First-Order Logic",
+  "originalTitle": "english to fol",
+  "topicSlug": "first-order-logic",
+  "topicTitle": "First-Order Logic",
+  "lessonPath": "/learn/unit-2/first-order-logic",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Translate English statements into First-Order Logic using predicates, constants, functions, ∀ (for all), and ∃ (there exists)",
+      "Apply the golden quantifier pairing rule: ∀ pairs with →, and ∃ pairs with ∧",
+      "Perform Universal Instantiation (UI) and Modus Ponens to prove ground facts"
+    ],
+    "prerequisites": [
+      "Propositional logic connectives"
+    ],
+    "realWorldRelevance": "First-Order Logic underpins relational databases (SQL is built on first-order tuple calculus), Prolog logic programming, and formal software specifications."
+  },
+  "statement": {
+    "fullMarkdown": "Write these sentences in first-order logic:\n\n1. Every teacher who teaches AI is an expert in Machine Learning.\n2. Some students in the class have taken both AI and Data Science courses.\n3. Every student must take at least one course.\n4. If a professor teaches a course, then the professor is an expert in that subject.",
+    "given": "Every teacher who teaches AI is an expert in Machine Learning. 2. Some students in the class have taken both AI and Data Science courses. 3. Every student must take at least one course. 4. If a professor teaches a course, then the professor is an expert in that subject.",
+    "find": "Write these sentences in first-order logic: 1.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "First-Order Logic (FOL) extends propositional logic with objects, predicates P(x), relations R(x, y), and quantifiers ∀x ('for every x') and ∃x ('there exists at least one x').",
+    "terminology": [
+      {
+        "term": "Universal Quantifier (∀x)",
+        "meaning": "Asserts a property holds for every object in the domain; almost always paired with implication (→)."
+      },
+      {
+        "term": "Existential Quantifier (∃x)",
+        "meaning": "Asserts at least one object satisfies the formula; almost always paired with conjunction (∧)."
+      },
+      {
+        "term": "Universal Instantiation (UI)",
+        "meaning": "From ∀x α(x), infer α(c) for any ground constant c (e.g., substituting x = Tom)."
+      }
+    ],
+    "intuition": "Saying 'All cats are mammals' means 'For every thing x, IF x is a cat THEN x is a mammal' (∀x Cat(x) → Mammal(x))—NOT 'everything in the universe is both a cat and a mammal'!",
+    "howItWorks": "Identify predicates and constants, match 'every/all' to ∀ with → and 'some/a/exists' to ∃ with ∧, check quantifier order carefully (∀x ∃y ≠ ∃y ∀x), and apply UI + Modus Ponens for direct proofs.",
+    "whyUsed": "Compactly expresses general laws over thousands or infinitely many objects where propositional logic would need millions of separate sentences.",
+    "whenToApply": "Use for English-to-FOL translation questions and direct natural-deduction proofs."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "1. Choose the *predicates*.\n2. Choose the *quantifier*. \"Every\" and \"all\" need ∀. \"Some\" and \"at least one\" need ∃.\n3. Use *→ with ∀* and *∧ with ∃*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Execute Step 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "*Sentence 1.* \"Every\" needs ∀. The condition is \"x is a teacher and x teaches AI\".\n\n`∀x (Teacher(x) ∧ Teaches(x, AI) → Expert(x, ML))`",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "*Sentence 2.* \"Some\" needs ∃. Join all the facts about the student with ∧.\n\n`∃x (Student(x) ∧ InClass(x) ∧ Taken(x, AI) ∧ Taken(x, DS))`",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Execute Step 4",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "*Sentence 3.* \"Every student\" needs ∀. \"At least one course\" needs ∃ inside it.\n\n`∀x (Student(x) → ∃y (Course(y) ∧ Takes(x, y)))`",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Execute Step 5",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "*Sentence 4.* The rule is about every professor x and every course y. SubjectOf(y) is a *function* that gives the subject of the course.\n\n`∀x ∀y (Professor(x) ∧ Course(y) ∧ Teaches(x, y) → Expert(x, SubjectOf(y)))`",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "| Sentence | Quantifiers | Main connective |\n| --- | --- | --- |\n| 1 | ∀x | → |\n| 2 | ∃x | ∧ |\n| 3 | ∀x ∃y | → outside, ∧ inside |\n| 4 | ∀x ∀y | → |",
+      "result": "| Sentence | Quantifiers | Main connective |"
+    }
+  ],
+  "conclusion": "| Sentence | Quantifiers | Main connective |\n| --- | --- | --- |\n| 1 | ∀x | → |\n| 2 | ∃x | ∧ |\n| 3 | ∀x ∃y | → outside, ∧ inside |\n| 4 | ∀x ∀y | → |",
+  "diagram": {
+    "kind": "resolution-tree",
+    "title": "Visual Explanation — Translating English Sentences into First-Order Logic",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Translating English Sentences into First-Order Logic.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+      "alt": "Venn diagram illustrating logical intersection A and B",
+      "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "-bwlYLuWCkU",
+    "title": "Resolution Proof System for First-Order Logic",
+    "source": "Automated Reasoning University Lecture",
+    "url": "https://www.youtube.com/watch?v=-bwlYLuWCkU",
+    "teaches": "Explains unification, Skolemization, and deriving the empty clause in first-order logic resolution proofs."
+  },
+  "workedExample": {
+    "title": "Translating Quantified Statements into FOL",
+    "given": "Sentences: (1) Every student who studies passes. (2) Some robot can solve every puzzle.",
+    "required": "Write exact FOL formulas using Student(x), Studies(x), Passes(x), Robot(r), Puzzle(p), Solves(r, p).",
+    "steps": [
+      {
+        "label": "Sentence 1 (Universal with restriction)",
+        "detail": "'Every student who studies' is a universal condition → pair ∀ with →: ∀x ((Student(x) ∧ Studies(x)) → Passes(x))."
+      },
+      {
+        "label": "Sentence 2 (Mixed quantifier order)",
+        "detail": "One specific robot works for all puzzles, so ∃r comes OUTSIDE ∀p: ∃r (Robot(r) ∧ ∀p (Puzzle(p) → Solves(r, p)))."
+      }
+    ],
+    "finalAnswer": "1) ∀x ((Student(x) ∧ Studies(x)) → Passes(x)); 2) ∃r (Robot(r) ∧ ∀p (Puzzle(p) → Solves(r, p))).",
+    "explanation": "Notice ∀ uses → while ∃ uses ∧, and placing ∃r before ∀p means ONE robot solves ALL puzzles."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Writing ∀x (Cat(x) ∧ Mammal(x)) instead of ∀x (Cat(x) → Mammal(x))—the ∧ version falsely asserts every object in the universe is a cat!",
+      "Writing ∃x (Student(x) → Smart(x)) instead of ∃x (Student(x) ∧ Smart(x))—an implication is trivially true for any non-student object!",
+      "Swapping ∀x ∃y and ∃y ∀x, which completely changes the meaning."
+    ],
+    "examTips": [
+      "Memorize the ironclad rule: '∀ goes with →' and '∃ goes with ∧'. Check every formula you write against this rule before moving on!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on first-order logic and look for Write these sentences in first-order logic: 1.",
+    "approachSummary": "Identify predicates and constants, match 'every/all' to ∀ with → and 'some/a/exists' to ∃ with ∧, check quantifier order carefully (∀x ∃y ≠ ∃y ∀x), and apply UI + Modus Ponens for direct proofs."
+  },
+  "practice": [
+    {
+      "id": "unit-2-english-to-fol-q1",
+      "difficulty": "beginner",
+      "question": "Which FOL formula correctly represents 'Some cats are black'?",
+      "options": [
+        "∃x (Cat(x) → Black(x))",
+        "∃x (Cat(x) ∧ Black(x))",
+        "∀x (Cat(x) ∧ Black(x))",
+        "∀x (Cat(x) → Black(x))"
+      ],
+      "answerIndex": 1,
+      "hint": "Existential statements pair ∃ with ∧.",
+      "explanation": "∃x (Cat(x) ∧ Black(x)) asserts there exists at least one object that is both a cat and black."
+    },
+    {
+      "id": "unit-2-english-to-fol-q2",
+      "difficulty": "intermediate",
+      "question": "From ∀x (Bird(x) → HasWings(x)) and Bird(Robin), which two steps prove HasWings(Robin)?",
+      "options": [
+        "Existential Generalization then Negation",
+        "Universal Instantiation (x = Robin) followed by Modus Ponens",
+        "De Morgan's Law then Contrapositive",
+        "Cannot be proved without Resolution"
+      ],
+      "answerIndex": 1,
+      "hint": "Substitute x = Robin first.",
+      "explanation": "UI yields Bird(Robin) → HasWings(Robin); combined with Bird(Robin), Modus Ponens derives HasWings(Robin)."
+    },
+    {
+      "id": "unit-2-english-to-fol-q3",
+      "difficulty": "exam-level",
+      "question": "What is the logical difference between (A) ∀x ∃y Loves(x, y) and (B) ∃y ∀x Loves(x, y)?",
+      "options": [
+        "They are equivalent",
+        "(A) means everyone loves someone (possibly different people); (B) means there is ONE single person loved by everyone",
+        "(B) is weaker than (A)",
+        "Neither is valid FOL"
+      ],
+      "answerIndex": 1,
+      "hint": "Check whether y is allowed to depend on x.",
+      "explanation": "In ∀x ∃y, the choice of y can vary for each x; in ∃y ∀x, one single y must work for all x simultaneously (so B entails A, not vice versa)."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Effect of Elimination Order on Factor Sizes",
+      "path": "/problems/unit-02/elimination-order",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Logical Equivalence Proof: S → T ≡ ¬S ∨ T",
+      "path": "/problems/unit-02/equivalence",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-tom-animal",
+      "slug": "tom-animal",
+      "unitSlug": "unit-02",
+      "title": "First-Order Logic Deduction: Proving Animal(Tom)",
+      "difficulty": "beginner",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/tom-animal"
+    },
+    {
+      "id": "unit-2-tom-resolution",
+      "slug": "tom-resolution",
+      "unitSlug": "unit-02",
+      "title": "Resolution Refutation in FOL: Proving Animal(Tom)",
+      "difficulty": "intermediate",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/tom-resolution"
+    },
+    {
+      "id": "unit-2-west-criminal",
+      "slug": "west-criminal",
+      "unitSlug": "unit-02",
+      "title": "Classic FOL Resolution Proof: Colonel West is a Criminal",
+      "difficulty": "exam-level",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/west-criminal"
+    },
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    }
+  ]
+}

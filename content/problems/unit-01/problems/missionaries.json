@@ -1,0 +1,269 @@
+{
+  "id": "unit-1-missionaries",
+  "slug": "missionaries",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 29,
+  "title": "Missionaries and Cannibals River Crossing",
+  "originalTitle": "missionaries",
+  "topicSlug": "problem-solving-agents",
+  "topicTitle": "Problem-Solving Agents",
+  "lessonPath": "/learn/unit-1/problem-solving-agents",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Represent a puzzle cleanly as a 5-tuple: initial state, actions, transition model, goal test, and path cost",
+      "Enforce safety/validity invariants at every transition so illegal states are pruned immediately",
+      "Track visited states to prevent infinite cycles in state-space graphs"
+    ],
+    "prerequisites": [
+      "Sets and ordered tuples",
+      "Basic graph concepts (nodes and directed edges)"
+    ],
+    "realWorldRelevance": "Automated planning, warehouse robot task sequencing, and protocol verification all compile real-world constraints into explicit state-space transition graphs."
+  },
+  "statement": {
+    "fullMarkdown": "Three missionaries and three cannibals are on the left bank of a river. One boat can carry *one or two people*. If the cannibals are ever *more than* the missionaries on a bank, the missionaries there are eaten. How can everyone cross safely?",
+    "given": "Three missionaries and three cannibals are on the left bank of a river. One boat can carry one or two people. If the cannibals are ever more than the missionaries on a bank, the missionaries there are eaten.",
+    "find": "How can everyone cross safely?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A state-space formulation abstracts a real problem into discrete states S, an initial state s₀, legal actions A(s), a transition function T(s, a) → s', a goal test G(s), and step costs c(s, a, s').",
+    "terminology": [
+      {
+        "term": "State",
+        "meaning": "A complete snapshot of all variables needed to determine future legal moves (e.g., (x, y) jug volumes or (M, C, B) river-bank counts)."
+      },
+      {
+        "term": "Operator / Action",
+        "meaning": "A rule transforming one valid state into a successor state."
+      },
+      {
+        "term": "State Space",
+        "meaning": "The directed graph of all states reachable from the initial state."
+      },
+      {
+        "term": "Invariant / Constraint",
+        "meaning": "A condition every state along a valid solution path must obey."
+      }
+    ],
+    "intuition": "Choosing the right state tuple is 80% of the work: once every detail fits into a tiny tuple like (x, y), finding a solution is simply finding a shortest path in a graph.",
+    "howItWorks": "Define the minimal state tuple, write down the initial and goal states, enumerate every legal operator with preconditions, and trace states step by step while recording the operator applied at each transition.",
+    "whyUsed": "Standardizing problems as state spaces allows general algorithms (BFS, DFS, A*) to solve completely different puzzles without rewriting the search engine.",
+    "whenToApply": "Whenever an exam asks to formulate a puzzle (water jug, river crossing, sliding tiles, robot grid) and find a valid sequence of moves."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Write each bank as *(M, C, B)*: the number of missionaries, the number of cannibals, and 1 if the boat is there or 0 if it is not.\n\n| Component | Missionaries and cannibals |\n| --- | --- |\n| *Initial state* | Left bank (3, 3, 1) |\n| *Actions* | Five boat loads: 1M, 1C, 2M, 2C, or 1M and 1C |\n| *Transition model* | The people in the boat and the boat move to the other bank |\n| *Goal test* | Is the left bank (0, 0, 0)? |\n| *Path cost* | Each crossing costs 1 |\n\nA state is allowed only if, on both banks, M ≥ C or M = 0.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Who crosses | Direction | Left bank | Right bank |\n| --- | --- | --- | --- | --- |\n| Start | | | (3, 3, 1) | (0, 0, 0) |\n| 1 | 1M, 1C | → | (2, 2, 0) | (1, 1, 1) |\n| 2 | 1M | ← | (3, 2, 1) | (0, 1, 0) |\n| 3 | 2C | → | (3, 0, 0) | (0, 3, 1) |\n| 4 | 1C | ← | (3, 1, 1) | (0, 2, 0) |\n| 5 | 2M | → | (1, 1, 0) | (2, 2, 1) |\n| 6 | 1M, 1C | ← | (2, 2, 1) | (1, 1, 0) |\n| 7 | 2M | → | (0, 2, 0) | (3, 1, 1) |\n| 8 | 1C | ← | (0, 3, 1) | (3, 0, 0) |\n| 9 | 2C | → | (0, 1, 0) | (3, 2, 1) |\n| 10 | 1C | ← | (0, 2, 1) | (3, 1, 0) |\n| 11 | 2C | → | *(0, 0, 0)* | *(3, 3, 1)* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Everyone crosses safely in *11 crossings*. No solution has fewer crossings.",
+      "result": "Everyone crosses safely in 11 crossings. No solution has fewer crossings."
+    }
+  ],
+  "conclusion": "Everyone crosses safely in *11 crossings*. No solution has fewer crossings.",
+  "diagram": {
+    "kind": "state-flow",
+    "title": "River Crossing — Missionaries and Cannibals River Crossing",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Missionaries and Cannibals River Crossing.",
+    "barData": [
+      {
+        "label": "Initial state",
+        "value": 3
+      },
+      {
+        "label": "Actions",
+        "value": 1
+      },
+      {
+        "label": "Goal test",
+        "value": 0
+      },
+      {
+        "label": "Path cost",
+        "value": 1
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+      "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+      "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+      "type": "gif",
+      "license": "CC BY 3.0"
+    }
+  },
+  "video": {
+    "id": "PNKj529yY5c",
+    "title": "2. Reasoning: Goal Trees and Problem Solving (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=PNKj529yY5c",
+    "teaches": "Explains state-space problem decomposition, goal trees, and systematic operator selection."
+  },
+  "workedExample": {
+    "title": "Water Jug Problem with a 4L and 3L Jug (Goal: 2L in 4L Jug)",
+    "given": "You have an unmarked 4-litre jug and a 3-litre jug, both initially empty: state (0, 0).",
+    "required": "Reach state (2, y) — exactly 2 litres in the 4-litre jug — in the fewest moves.",
+    "steps": [
+      {
+        "label": "Step 1: Fill 3L jug",
+        "detail": "(0, 0) → (0, 3). Fill the smaller jug completely."
+      },
+      {
+        "label": "Step 2: Pour 3L into 4L",
+        "detail": "(0, 3) → (3, 0). Transfer all 3 litres into the 4L jug."
+      },
+      {
+        "label": "Step 3: Fill 3L jug again",
+        "detail": "(3, 0) → (3, 3). Now we hold 6 litres total."
+      },
+      {
+        "label": "Step 4: Pour 3L into 4L until full",
+        "detail": "(3, 3) → (4, 2). Only 1 litre fits into the 4L jug, leaving 2 litres in the 3L jug."
+      },
+      {
+        "label": "Step 5: Empty 4L jug",
+        "detail": "(4, 2) → (0, 2). Clear the 4L jug."
+      },
+      {
+        "label": "Step 6: Pour 3L into 4L",
+        "detail": "(0, 2) → (2, 0). Goal reached: 2 litres in the 4L jug."
+      }
+    ],
+    "finalAnswer": "(0, 0) → (0, 3) → (3, 0) → (3, 3) → (4, 2) → (0, 2) → (2, 0) in 6 moves.",
+    "explanation": "Because gcd(4, 3) = 1 divides the target 2, Bezout's identity guarantees a solution exists; BFS over the state graph finds the minimum-step sequence."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to include the boat side B in river-crossing states—(M, C) alone cannot tell which direction the boat can travel next.",
+      "Re-visiting an earlier state like (0, 0) and looping without tracking a closed/visited set.",
+      "Applying a partially invalid pour (you can only fill a jug completely, empty it completely, or pour until one jug is full or empty)."
+    ],
+    "examTips": [
+      "Always write the formal 5-tuple (Initial State, Actions, Transition Model, Goal Test, Path Cost) before the trace table—it often carries 30–40% of exam marks.",
+      "Double-check that every intermediate state satisfies safety constraints (e.g., never more cannibals than missionaries when M > 0 on either bank)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on problem-solving agents and look for How can everyone cross safely?",
+    "approachSummary": "Define the minimal state tuple, write down the initial and goal states, enumerate every legal operator with preconditions, and trace states step by step while recording the operator applied at each transition."
+  },
+  "practice": [
+    {
+      "id": "unit-1-missionaries-q1",
+      "difficulty": "beginner",
+      "question": "In the (x, y) state representation of a 4L and 7L water jug problem, what state results from pouring the full 7L jug into an empty 4L jug?",
+      "options": [
+        "(4, 3)",
+        "(3, 4)",
+        "(4, 7)",
+        "(0, 4)"
+      ],
+      "answerIndex": 0,
+      "hint": "The 4L jug can hold at most 4 litres; the remainder stays in the 7L jug.",
+      "explanation": "From (0, 7), pouring into the 4L jug transfers min(7, 4 − 0) = 4 litres, leaving 7 − 4 = 3 litres in the 7L jug: state (4, 3)."
+    },
+    {
+      "id": "unit-1-missionaries-q2",
+      "difficulty": "intermediate",
+      "question": "In Missionaries and Cannibals represented as (M_left, C_left, Boat), why is state (1, 2, L) illegal?",
+      "options": [
+        "The boat cannot be on the left bank",
+        "Cannibals outnumber missionaries on the left bank (2 > 1 with M_left > 0)",
+        "Cannibals outnumber missionaries on the right bank",
+        "The total people do not add to 6"
+      ],
+      "answerIndex": 1,
+      "hint": "Check both banks: left has (1M, 2C) and right has (2M, 1C).",
+      "explanation": "Whenever at least one missionary is present on a bank, cannibals cannot outnumber missionaries. Left bank has 2C > 1M, violating safety."
+    },
+    {
+      "id": "unit-1-missionaries-q3",
+      "difficulty": "exam-level",
+      "question": "With a 6-litre jug and a 9-litre jug, can you measure exactly 5 litres?",
+      "options": [
+        "Yes, in 4 pours",
+        "Yes, in 6 pours",
+        "No, because every reachable amount is a multiple of gcd(6, 9) = 3",
+        "Only if both jugs start full"
+      ],
+      "answerIndex": 2,
+      "hint": "Check the greatest common divisor of the two capacities.",
+      "explanation": "Every fill, empty, and pour preserves divisibility by gcd(6, 9) = 3, so only 0, 3, 6, and 9 litres are reachable—never 5."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bfs-nodes",
+      "name": "Nodes Generated by BFS",
+      "latex": "N_{\\text{BFS}} = b + b^2 + b^3 + \\cdots + b^d = \\sum_{k=1}^{d} b^k = O(b^d)",
+      "meaning": "Counts total nodes generated level by level up to the goal depth d in a uniform search tree."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Minimax Algorithm on a Two-Level Game Tree",
+      "path": "/problems/unit-01/minimax",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "PEAS Formulation: Automated Taxi",
+      "path": "/problems/unit-01/peas-taxi",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-eight-puzzle",
+      "slug": "eight-puzzle",
+      "unitSlug": "unit-01",
+      "title": "8-Puzzle State-Space Solution Path",
+      "difficulty": "intermediate",
+      "topicTitle": "Problem-Solving Agents",
+      "path": "/problems/unit-01/eight-puzzle"
+    },
+    {
+      "id": "unit-1-water-jug",
+      "slug": "water-jug",
+      "unitSlug": "unit-01",
+      "title": "Water Jug State-Space Search (3L & 5L)",
+      "difficulty": "beginner",
+      "topicTitle": "Problem-Solving Agents",
+      "path": "/problems/unit-01/water-jug"
+    },
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    },
+    {
+      "id": "unit-1-a-star-romania",
+      "slug": "a-star-romania",
+      "unitSlug": "unit-01",
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-romania"
+    }
+  ]
+}

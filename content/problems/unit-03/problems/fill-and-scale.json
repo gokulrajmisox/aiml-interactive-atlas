@@ -1,0 +1,312 @@
+{
+  "id": "unit-3-fill-and-scale",
+  "slug": "fill-and-scale",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 6,
+  "title": "End-to-End Preprocessing: Impute, Normalise & Standardise",
+  "originalTitle": "fill and scale",
+  "topicSlug": "data-preprocessing",
+  "topicTitle": "Data Preprocessing & Feature Engineering",
+  "lessonPath": "/learn/unit-3/data-preprocessing",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Decide between mean vs median imputation when extreme outliers skew a feature",
+      "Perform Min-Max normalisation to [0, 1] and Z-score standardisation to mean 0, std 1",
+      "Apply One-Hot encoding for nominal categories and 1.5 × IQR fences for outlier detection"
+    ],
+    "prerequisites": [
+      "Mean, median, quartiles, and standard deviation"
+    ],
+    "realWorldRelevance": "Distance-based models (KNN, K-Means, SVM) and gradient descent converge poorly or fail completely unless raw features are properly cleaned, encoded, and scaled."
+  },
+  "statement": {
+    "fullMarkdown": "The ages in a dataset are 20, ?, 30, 40 and 50. Replace the missing value with the mean. Then normalise and standardise the values.",
+    "given": "The ages in a dataset are 20, ?, 30, 40 and 50. Then normalise and standardise the values.",
+    "find": "Replace the missing value with the mean.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Data preprocessing transforms raw messy tables into numeric feature matrices: imputing missing values (median resists outliers better than mean), one-hot encoding nominal categories into binary indicators, scaling via Min-Max x' = (x − min)/(max − min) or Z-score z = (x − μ)/σ, and flagging outliers outside [Q₁ − 1.5·IQR, Q₃ + 1.5·IQR].",
+    "terminology": [
+      {
+        "term": "Min-Max Normalisation",
+        "meaning": "Linearly maps feature values into [0, 1]; sensitive to extreme outliers."
+      },
+      {
+        "term": "Z-Score Standardisation",
+        "meaning": "Centers data at mean 0 with standard deviation 1: z = (x − μ) / σ."
+      },
+      {
+        "term": "One-Hot Encoding",
+        "meaning": "Replaces a k-category nominal column with k binary 0/1 columns so no fake ordering is implied."
+      },
+      {
+        "term": "IQR Fences",
+        "meaning": "IQR = Q₃ − Q₁; points below Q₁ − 1.5·IQR or above Q₃ + 1.5·IQR are statistical outliers."
+      }
+    ],
+    "intuition": "Encoding {Salem=1, Erode=2, Chennai=3} tricks a math model into believing Chennai > Erode and Erode = (Salem + Chennai)/2! One-hot encoding keeps cities equidistant.",
+    "howItWorks": "Always impute missing values BEFORE computing scaling parameters, sort data ascending before finding Q₁/median/Q₃, and fit scalers ONLY on training data to avoid leakage.",
+    "whyUsed": "Prevents large-unit features (like salary in rupees vs age in years) from dominating Euclidean distances and gradients.",
+    "whenToApply": "Every data-cleaning, feature-encoding, scaling, and IQR outlier problem."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "1. Fill the gap with the mean of the *known* values.\n2. Normalise with x′ = (x − min) ÷ (max − min).\n3. Standardise with z = (x − μ) ÷ σ. Here μ is the mean and σ is the standard deviation.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Missing value",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The mean is (20 + 30 + 40 + 50) ÷ 4 = 140 ÷ 4 = 35. The ages become 20, 35, 30, 40 and 50.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Normalisation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The minimum is 20 and the maximum is 50, so x′ = (x − 20) ÷ 30.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Mean",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "μ = (20 + 35 + 30 + 40 + 50) ÷ 5 = 175 ÷ 5 = 35.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Variance",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "σ² = (225 + 0 + 25 + 25 + 225) ÷ 5 = 100, so σ = √100 = 10.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Standardisation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "z = (x − 35) ÷ 10.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Age | Normalised x′ | Standardised z |\n| --- | --- | --- |\n| 20 | (20 − 20) ÷ 30 = 0 | (20 − 35) ÷ 10 = −1.5 |\n| 35 (filled in) | (35 − 20) ÷ 30 = 0.5 | (35 − 35) ÷ 10 = 0 |\n| 30 | (30 − 20) ÷ 30 = 0.333 | (30 − 35) ÷ 10 = −0.5 |\n| 40 | (40 − 20) ÷ 30 = 0.667 | (40 − 35) ÷ 10 = 0.5 |\n| 50 | (50 − 20) ÷ 30 = 1 | (50 − 35) ÷ 10 = 1.5 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 8,
+      "title": "Execute Step 8",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "The standardised values add up to −1.5 + 0 − 0.5 + 0.5 + 1.5 = 0, so their mean is 0.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 9,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The missing age is *35*. After normalisation, all values are from *0 to 1*. After standardisation, the mean is *0* and the standard deviation is *1*. Here σ divides by N. For the *sample* standard deviation, divide by N − 1.",
+      "result": "The missing age is 35. After normalisation, all values are from 0 to 1. After standardisation, the mean is 0 and the standard deviation is 1. Here σ divides by N. For the sample st"
+    }
+  ],
+  "conclusion": "The missing age is *35*. After normalisation, all values are from *0 to 1*. After standardisation, the mean is *0* and the standard deviation is *1*. Here σ divides by N. For the *sample* standard deviation, divide by N − 1.",
+  "diagram": {
+    "kind": "scaling-compare",
+    "title": "Visual Explanation — End-to-End Preprocessing: Impute, Normalise & Standardise",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in End-to-End Preprocessing: Impute, Normalise & Standardise.",
+    "barData": [
+      {
+        "label": "20",
+        "value": 20
+      },
+      {
+        "label": "35 (filled in)",
+        "value": 35
+      },
+      {
+        "label": "30",
+        "value": 30
+      },
+      {
+        "label": "40",
+        "value": 40
+      },
+      {
+        "label": "50",
+        "value": 50
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "type": "diagram",
+      "license": "CC BY 2.5"
+    }
+  },
+  "video": {
+    "id": "EuBBz3bI-aA",
+    "title": "Machine Learning Fundamentals: Bias and Variance",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+    "teaches": "Illustrates underfitting (high bias), overfitting (high variance), and balancing model complexity."
+  },
+  "workedExample": {
+    "title": "Min-Max and Z-Score Scaling of [10, 20, 30]",
+    "given": "Feature values x = [10, 20, 30].",
+    "required": "Compute Min-Max normalised values and Z-score standardised values.",
+    "steps": [
+      {
+        "label": "Step 1: Min-Max scaling",
+        "detail": "min = 10, max = 30, range = 20. x' = [(10−10)/20, (20−10)/20, (30−10)/20] = [0.0, 0.5, 1.0]."
+      },
+      {
+        "label": "Step 2: Mean and population std",
+        "detail": "μ = (10 + 20 + 30)/3 = 20. σ² = [(−10)² + 0² + 10²]/3 = 200/3 ≈ 66.67, σ = √66.67 ≈ 8.165."
+      },
+      {
+        "label": "Step 3: Z-scores",
+        "detail": "z = [(10−20)/8.165, 0, (30−20)/8.165] = [−1.225, 0.0, +1.225]."
+      }
+    ],
+    "finalAnswer": "Min-Max: [0, 0.5, 1]; Z-score: [−1.225, 0, +1.225].",
+    "explanation": "Notice the center value 20 maps to 0.5 under Min-Max and exactly 0 under Z-score standardisation."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to sort numbers in ascending order before finding the median, Q₁, and Q₃!",
+      "Using integer label encoding (1, 2, 3) on unordered nominal categories like cities or colours."
+    ],
+    "examTips": [
+      "Double-check Z-scores: the sum of all standardised z-values MUST equal 0!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on data preprocessing & feature engineering and look for Replace the missing value with the mean.",
+    "approachSummary": "Always impute missing values BEFORE computing scaling parameters, sort data ascending before finding Q₁/median/Q₃, and fit scalers ONLY on training data to avoid leakage."
+  },
+  "practice": [
+    {
+      "id": "unit-3-fill-and-scale-q1",
+      "difficulty": "beginner",
+      "question": "Dataset has min = 20 and max = 70. What is the Min-Max normalised value of x = 45?",
+      "options": [
+        "0.25",
+        "0.50",
+        "0.64",
+        "0.75"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute (x − min) / (max − min).",
+      "explanation": "(45 − 20) / (70 − 20) = 25 / 50 = 0.50."
+    },
+    {
+      "id": "unit-3-fill-and-scale-q2",
+      "difficulty": "intermediate",
+      "question": "A feature has Q₁ = 20 and Q₃ = 40. Using the 1.5 × IQR rule, what is the upper outlier fence?",
+      "options": [
+        "50",
+        "60",
+        "70",
+        "80"
+      ],
+      "answerIndex": 2,
+      "hint": "IQR = Q₃ − Q₁ = 20; upper fence = Q₃ + 1.5 × IQR.",
+      "explanation": "IQR = 40 − 20 = 20, so upper fence = 40 + 1.5(20) = 40 + 30 = 70."
+    },
+    {
+      "id": "unit-3-fill-and-scale-q3",
+      "difficulty": "exam-level",
+      "question": "Why must a StandardScaler's mean μ and std σ be fitted ONLY on the training split and then applied to the test split?",
+      "options": [
+        "To save CPU time",
+        "Because computing μ and σ using test data causes data leakage, yielding overly optimistic test metrics",
+        "Test sets cannot have negative z-scores",
+        "StandardScaler only accepts 80% of rows"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about what information is legally available before deployment.",
+      "explanation": "Using test-set statistics during preprocessing leaks future distribution information into training, invalidating generalization evaluation."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "minmax-scale",
+      "name": "Min-Max Normalisation",
+      "latex": "x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}} \\in [0, 1]",
+      "meaning": "Rescales any bounded numerical feature strictly into [0, 1]."
+    },
+    {
+      "id": "zscore-scale",
+      "name": "Z-Score Standardisation",
+      "latex": "z = \\frac{x - \\mu}{\\sigma}",
+      "meaning": "Centers feature values at mean 0 with unit variance 1; more robust to outliers than Min-Max."
+    },
+    {
+      "id": "iqr-fences",
+      "name": "Interquartile Range (IQR) Outlier Fences",
+      "latex": "\\text{IQR} = Q_3 - Q_1, \\qquad \\text{Fences} = \\left[Q_1 - 1.5\\,\\text{IQR},\\; Q_3 + 1.5\\,\\text{IQR}\\right]",
+      "meaning": "Non-parametric outlier test unaffected by the outlier's own extreme magnitude."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Interpreting Lift > 1 vs Lift < 1 in Market Baskets",
+      "path": "/problems/unit-03/eight-baskets",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Min-Max Normalisation vs Z-Score Standardisation",
+      "path": "/problems/unit-03/five-ages",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-five-ages",
+      "slug": "five-ages",
+      "unitSlug": "unit-03",
+      "title": "Min-Max Normalisation vs Z-Score Standardisation",
+      "difficulty": "beginner",
+      "topicTitle": "Data Preprocessing & Feature Engineering",
+      "path": "/problems/unit-03/five-ages"
+    },
+    {
+      "id": "unit-3-glucose-median",
+      "slug": "glucose-median",
+      "unitSlug": "unit-03",
+      "title": "Missing-Value Imputation: Mean vs Median under Outliers",
+      "difficulty": "beginner",
+      "topicTitle": "Data Preprocessing & Feature Engineering",
+      "path": "/problems/unit-03/glucose-median"
+    },
+    {
+      "id": "unit-3-iqr-outlier",
+      "slug": "iqr-outlier",
+      "unitSlug": "unit-03",
+      "title": "Outlier Detection Using Quartiles and 1.5 × IQR Fences",
+      "difficulty": "intermediate",
+      "topicTitle": "Data Preprocessing & Feature Engineering",
+      "path": "/problems/unit-03/iqr-outlier"
+    },
+    {
+      "id": "unit-3-one-hot-cities",
+      "slug": "one-hot-cities",
+      "unitSlug": "unit-03",
+      "title": "Categorical Encoding: One-Hot vs Ordinal Trap",
+      "difficulty": "beginner",
+      "topicTitle": "Data Preprocessing & Feature Engineering",
+      "path": "/problems/unit-03/one-hot-cities"
+    }
+  ]
+}

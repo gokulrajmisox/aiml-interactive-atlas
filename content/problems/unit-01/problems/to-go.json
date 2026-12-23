@@ -1,0 +1,237 @@
+{
+  "id": "unit-1-to-go",
+  "slug": "to-go",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 38,
+  "title": "Cryptarithmetic CSP: TO + GO = OUT",
+  "originalTitle": "to go",
+  "topicSlug": "constraint-satisfaction",
+  "topicTitle": "Constraint Satisfaction Problems",
+  "lessonPath": "/learn/unit-1/constraint-satisfaction",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Convert column-by-column letter addition into exact carry equations (c₁, c₂, c₃, …)",
+      "Enforce the AllDifferent constraint (each letter maps to a distinct digit 0–9) and non-zero leading-digit constraints",
+      "Exploit carry bounds (e.g., sum of two digits + carry ≤ 19 ⇒ leading carry = 1) to prune the search space dramatically"
+    ],
+    "prerequisites": [
+      "CSP formulation",
+      "Column addition with carries"
+    ],
+    "realWorldRelevance": "Cryptarithmetic benchmarks constraint solvers that combine arithmetic linear equations with global AllDifferent propagation."
+  },
+  "statement": {
+    "fullMarkdown": "TO + GO = OUT. Find the digit for each letter.",
+    "given": "TO + GO = OUT.",
+    "find": "Find the digit for each letter.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A cryptarithmetic puzzle assigns a unique decimal digit 0–9 to each distinct letter so that a written arithmetic sum holds, with leading letters forbidden from taking 0. Introducing auxiliary carry variables c₁, c₂, … decomposes the global sum into simple column constraints.",
+    "terminology": [
+      {
+        "term": "AllDifferent Constraint",
+        "meaning": "No two distinct letters may share the same digit."
+      },
+      {
+        "term": "Leading-Digit Rule",
+        "meaning": "The leftmost letter of any multi-digit word cannot be 0."
+      },
+      {
+        "term": "Carry Variable (cₖ)",
+        "meaning": "Overflow from column k into column k+1; for adding two words, every carry cₖ ∈ {0, 1}."
+      }
+    ],
+    "intuition": "Adding two 1-digit numbers plus at most 1 carry can never reach 20—so any extra leftmost digit in the answer (like M in MONEY or O in OUT) MUST be 1!",
+    "howItWorks": "1) List all unique letters and leading-digit ≠ 0 rules. 2) Write one equation per column from right (units) to left with carries c₁, c₂, …. 3) Fix forced leftmost carry digits first, deduce tightly constrained columns, and backtrack only over tiny remaining candidate sets. 4) Verify full arithmetic sum and digit uniqueness.",
+    "whyUsed": "Classic university AI exam question testing constraint deduction, auxiliary variables, and careful verification.",
+    "whenToApply": "Use for SEND+MORE=MONEY, TO+GO=OUT, CROSS+ROADS=DANGER, BASE+BALL=GAMES, EAT+THAT=APPLE, and SOME+TIME=SPENT."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "21 + 81 = 102",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "21 + 81 = 102.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "*T = 2, O = 1, G = 8 and U = 0*.",
+      "result": "T = 2, O = 1, G = 8 and U = 0."
+    }
+  ],
+  "conclusion": "*T = 2, O = 1, G = 8 and U = 0*.",
+  "diagram": {
+    "kind": "cryptarithmetic",
+    "title": "Letter Puzzle — Cryptarithmetic CSP: TO + GO = OUT",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Cryptarithmetic CSP: TO + GO = OUT.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "Cryptarithmetic: TWO + TWO = FOUR",
+    "given": "TWO + TWO = FOUR with all letters distinct and T ≠ 0, F ≠ 0.",
+    "required": "Deduce one valid digit assignment using column carry equations.",
+    "steps": [
+      {
+        "label": "Step 1: Leading digit F",
+        "detail": "Sum of two 3-digit numbers is at most 999 + 999 = 1998, so carry c₃ = F = 1."
+      },
+      {
+        "label": "Step 2: Write column equations",
+        "detail": "Units: 2O = R + 10c₁. Tens: 2W + c₁ = U + 10c₂. Hundreds: 2T + c₂ = O + 10(1)."
+      },
+      {
+        "label": "Step 3: Deduce O and T",
+        "detail": "Since 2T + c₂ ≥ 10, T ≥ 5. Try T = 7, c₂ = 0 → O = 2(7) − 10 = 4. Then units: 2(4) = 8 → R = 8, c₁ = 0."
+      },
+      {
+        "label": "Step 4: Solve tens column",
+        "detail": "2W + 0 = U (with c₂ = 0, so W ≤ 4 and unused digits {0, 2, 3, 5, 6, 9}). Try W = 3 → U = 6! Check all digits: F=1, W=3, O=4, U=6, T=7, R=8 (all distinct!)."
+      },
+      {
+        "label": "Step 5: Verify sum",
+        "detail": "734 + 734 = 1468 = FOUR. Exact match!"
+      }
+    ],
+    "finalAnswer": "T=7, W=3, O=4, F=1, U=6, R=8 (734 + 734 = 1468).",
+    "explanation": "Fixing F = 1 immediately eliminated half the search space and constrained T ≥ 5."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Assigning the same digit to two different letters (violating AllDifferent).",
+      "Letting a leading letter equal 0.",
+      "Forgetting to verify the entire multi-digit sum at the end after filling in individual columns."
+    ],
+    "examTips": [
+      "ALWAYS inspect the leftmost carry column first—when the result has one more letter than the addends, its leading letter is forced to be 1.",
+      "Keep a crossed-out digit bank `0 1 2 3 4 5 6 7 8 9` in the margin as you assign letters so you never reuse a digit."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on constraint satisfaction problems and look for Find the digit for each letter.",
+    "approachSummary": "1) List all unique letters and leading-digit ≠ 0 rules. 2) Write one equation per column from right (units) to left with carries c₁, c₂, …. 3) Fix forced leftmost carry digits first, deduce tightly constrained columns, and backtrack only over tiny remaining candidate sets. 4) Verify full arithmetic sum and digit uniqueness."
+  },
+  "practice": [
+    {
+      "id": "unit-1-to-go-q1",
+      "difficulty": "beginner",
+      "question": "In SEND + MORE = MONEY, why must M = 1?",
+      "options": [
+        "M is the middle letter of the alphabet",
+        "The sum of two 4-digit numbers is strictly less than 20,000, and leading digit M ≠ 0, forcing M = 1",
+        "Because S = 9 forces M = 1 only when O = 0",
+        "M can be 1 or 2"
+      ],
+      "answerIndex": 1,
+      "hint": "What is the maximum possible sum of two 4-digit numbers?",
+      "explanation": "9999 + 9999 = 19,998, so the ten-thousands digit (carry c₄) can only be 0 or 1; since M is a leading digit, M ≠ 0 ⇒ M = 1."
+    },
+    {
+      "id": "unit-1-to-go-q2",
+      "difficulty": "intermediate",
+      "question": "In column addition A + A = B (mod 10) with incoming carry c = 1, can B be even?",
+      "options": [
+        "Yes, always even",
+        "No, 2A + 1 is always odd, so B must be odd",
+        "Only when A = 0",
+        "Depends on the next column"
+      ],
+      "answerIndex": 1,
+      "hint": "Check parity of 2A + 1.",
+      "explanation": "2A is always even, so 2A + 1 is always odd—its units digit B must belong to {1, 3, 5, 7, 9}."
+    },
+    {
+      "id": "unit-1-to-go-q3",
+      "difficulty": "exam-level",
+      "question": "In SEND + MORE = MONEY, once M = 1 and O = 0 are fixed, what does the hundreds column E + 0 + c₂ = N + 10c₃ tell us about c₂ and relationship between E and N?",
+      "options": [
+        "E = N",
+        "Since E ≠ N, c₂ must be 1, giving N = E + 1 (and c₃ = 0 since E ≤ 8)",
+        "c₃ must be 1",
+        "E must be 9"
+      ],
+      "answerIndex": 1,
+      "hint": "If c₂ = 0, then E + 0 = N violates AllDifferent!",
+      "explanation": "If c₂ were 0 then E = N (illegal). Hence c₂ = 1, giving E + 1 = N (since E = 9 would force N = 0 = O, illegal), so N = E + 1 and c₃ = 0."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "University Timetable Scheduling as a CSP",
+      "path": "/problems/unit-01/timetable",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Uniform-Cost Search (UCS): Sibiu to Bucharest",
+      "path": "/problems/unit-01/uniform-cost",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-ac3-chain",
+      "slug": "ac3-chain",
+      "unitSlug": "unit-01",
+      "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/ac3-chain"
+    },
+    {
+      "id": "unit-1-arc-greater",
+      "slug": "arc-greater",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Inequality Constraint (X > Y)",
+      "difficulty": "beginner",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-greater"
+    },
+    {
+      "id": "unit-1-arc-square",
+      "slug": "arc-square",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Functional Constraint (Y = X²)",
+      "difficulty": "intermediate",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-square"
+    },
+    {
+      "id": "unit-1-base-ball",
+      "slug": "base-ball",
+      "unitSlug": "unit-01",
+      "title": "Cryptarithmetic CSP: BASE + BALL = GAMES",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/base-ball"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "unit-2-fever-network",
+  "slug": "fever-network",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 12,
+  "title": "Causal Chain Inference: Weather → Sickness → Fever",
+  "originalTitle": "Weather, sickness and fever",
+  "topicSlug": "bayesian-networks",
+  "topicTitle": "Bayesian Networks",
+  "lessonPath": "/learn/unit-2/bayesian-networks",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Factor a full joint probability into a product of local CPTs using the Bayesian Network chain rule",
+      "Calculate parameter savings of sparse Bayesian networks (O(n·2^k)) over full joint tables (2^n − 1)",
+      "Perform causal, diagnostic, and explaining-away reasoning on the Burglary–Alarm and Fever networks"
+    ],
+    "prerequisites": [
+      "Conditional probability and Bayes' rule",
+      "Directed Acyclic Graphs (DAGs)"
+    ],
+    "realWorldRelevance": "Bayesian networks power medical triage engines, spacecraft fault diagnosis, credit-risk modeling, and gene-regulatory inference."
+  },
+  "statement": {
+    "fullMarkdown": "The network is W → S → F: the weather influences sickness, and sickness influences fever. W = 1 means bad weather. The weather is good (W = 0). What is the probability of a fever?\n\n| W | P(S = 1 | W) |\n| --- | --- |\n| 1 | 0.4 |\n| 0 | 0.1 |\n\n| S | P(F = 1 | S) |\n| --- | --- |\n| 1 | 0.8 |\n| 0 | 0.05 |",
+    "given": "The network is W → S → F: the weather influences sickness, and sickness influences fever. W = 1 means bad weather. The weather is good (W = 0). P(S = 1 --- 1 0.1 S S) --- 0.8 0",
+    "find": "What is the probability of a fever?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A Bayesian network is a Directed Acyclic Graph (DAG) where each node Xᵢ stores a Conditional Probability Table P(Xᵢ | Parents(Xᵢ)). Every node is conditionally independent of its non-descendants given its parents, factoring the joint distribution as P(x₁, …, xₙ) = ∏ P(xᵢ | parents(Xᵢ)).",
+    "terminology": [
+      {
+        "term": "CPT (Conditional Probability Table)",
+        "meaning": "Local table giving P(Xᵢ = true | parent assignments); needs 2^k entries for k binary parents."
+      },
+      {
+        "term": "Causal Reasoning",
+        "meaning": "Predicting downstream effects from known causes (top-down, e.g., P(j | b))."
+      },
+      {
+        "term": "Diagnostic Reasoning",
+        "meaning": "Inferring hidden causes from observed effects (bottom-up via Bayes' rule, e.g., P(b | a))."
+      },
+      {
+        "term": "Explaining Away",
+        "meaning": "Observing one cause of a common effect (Earthquake) lowers the probability of a competing cause (Burglary)."
+      }
+    ],
+    "intuition": "Instead of memorizing 2³⁰ ≈ 1 billion joint numbers for 30 variables, a Bayesian network records only direct cause-and-effect arrows, shrinking 1 billion numbers down to a few hundred!",
+    "howItWorks": "For joint probability, multiply one CPT lookup per node using its exact parent values. For marginal/conditional queries, sum over hidden variables and normalize by α so P(true) + P(false) = 1.",
+    "whyUsed": "Encodes conditional independence explicitly, making probabilistic reasoning tractable and transparent.",
+    "whenToApply": "Use for joint probability queries, parameter-count comparisons, and causal/diagnostic/explaining-away inference."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "We do not know if the person is sick. So *add both cases*, S = 1 and S = 0:\n\n\n:::math\nP(F = 1 \\mid W = 0) = \\sum_{s} P(s \\mid W = 0) \\, P(F = 1 \\mid s)\n:::",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Sick: P(S = 1 | W = 0) = 0.1. So 0.1 × 0.8 = 0.08.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Not sick: P(S = 0 | W = 0) = 1 − 0.1 = 0.9. So 0.9 × 0.05 = 0.045.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Add the two cases: 0.08 + 0.045 = 0.125.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Execute Step 5",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "The figure also needs the prior P(W = 1) = 0.3 when the weather is not observed.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "P(F = 1 | W = 0) = *0.125*, or 12.5%.",
+      "result": "P(F = 1 | W = 0) = 0.125, or 12.5%."
+    }
+  ],
+  "conclusion": "P(F = 1 | W = 0) = *0.125*, or 12.5%.",
+  "diagram": {
+    "kind": "bayes-net",
+    "title": "Bayes Net — Causal Chain Inference: Weather → Sickness → Fever",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Causal Chain Inference: Weather → Sickness → Fever.",
+    "barData": [
+      {
+        "label": "1",
+        "value": 0.4
+      },
+      {
+        "label": "0",
+        "value": 0.1
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+      "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+      "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "fA7zP6EcVdw",
+    "title": "Bayesian Networks — Overview (Stanford CS221)",
+    "source": "Stanford Online · CS221 Artificial Intelligence",
+    "url": "https://www.youtube.com/watch?v=fA7zP6EcVdw",
+    "teaches": "Introduces directed graphical models, conditional probability tables (CPTs), and joint distribution factorization."
+  },
+  "workedExample": {
+    "title": "Joint Probability in the Rain–Sprinkler–WetGrass Network",
+    "given": "DAG: R → W and S → W (R and S independent). P(r) = 0.2, P(s) = 0.4, P(w | r, s) = 0.99, P(w | r, ¬s) = 0.80, P(w | ¬r, s) = 0.90, P(w | ¬r, ¬s) = 0.01.",
+    "required": "Compute P(r, ¬s, w) and compare parameter counts vs the full joint distribution.",
+    "steps": [
+      {
+        "label": "Step 1: Write factored joint formula",
+        "detail": "P(r, ¬s, w) = P(r) · P(¬s) · P(w | r, ¬s)."
+      },
+      {
+        "label": "Step 2: Substitute CPT entries",
+        "detail": "P(r) = 0.2, P(¬s) = 1 − 0.4 = 0.6, P(w | r, ¬s) = 0.80."
+      },
+      {
+        "label": "Step 3: Multiply",
+        "detail": "0.2 × 0.6 × 0.80 = 0.096."
+      },
+      {
+        "label": "Step 4: Count parameters",
+        "detail": "BN needs 1 (R) + 1 (S) + 4 (W) = 6 independent numbers vs 2³ − 1 = 7 for the full joint."
+      }
+    ],
+    "finalAnswer": "P(r, ¬s, w) = 0.096; BN requires 6 parameters.",
+    "explanation": "Every single node contributes exactly one factor conditioned strictly on its direct parents."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Using P(a) instead of 1 − P(a) when a variable is negated (¬a) in a joint product!",
+      "Forgetting that a binary node with k binary parents needs 2^k independent parameters (not 2^(k+1), because P(false) = 1 − P(true)).",
+      "Assuming Burglary and Earthquake remain independent AFTER Alarm is observed (observing a common child couples them—explaining away!)."
+    ],
+    "examTips": [
+      "Before multiplying numbers, write out the symbolic product ∏ P(Xᵢ | Parents(Xᵢ)) and verify you have exactly ONE factor per node in the DAG."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on bayesian networks and look for What is the probability of a fever?",
+    "approachSummary": "For joint probability, multiply one CPT lookup per node using its exact parent values. For marginal/conditional queries, sum over hidden variables and normalize by α so P(true) + P(false) = 1."
+  },
+  "practice": [
+    {
+      "id": "unit-2-fever-network-q1",
+      "difficulty": "beginner",
+      "question": "How many independent probabilities must be stored in the CPT of a binary node that has 3 binary parents?",
+      "options": [
+        "3",
+        "6",
+        "8",
+        "16"
+      ],
+      "answerIndex": 2,
+      "hint": "A binary variable needs 1 probability per combination of parent values: 2^k.",
+      "explanation": "With k = 3 binary parents there are 2³ = 8 parent configurations, each requiring one P(true | parents) entry."
+    },
+    {
+      "id": "unit-2-fever-network-q2",
+      "difficulty": "intermediate",
+      "question": "In the Burglary–Earthquake–Alarm network, both Burglary and Earthquake can trigger Alarm. If Alarm sounds and we then learn an Earthquake occurred, what happens to P(Burglary | Alarm, Earthquake)?",
+      "options": [
+        "It stays unchanged because B and E are independent",
+        "It increases",
+        "It decreases sharply (explaining away)",
+        "It becomes 0"
+      ],
+      "answerIndex": 2,
+      "hint": "The earthquake already explains why the alarm rang.",
+      "explanation": "Observing the common effect (Alarm) makes competing causes conditionally dependent; confirming Earthquake 'explains away' the alarm, dropping P(Burglary)."
+    },
+    {
+      "id": "unit-2-fever-network-q3",
+      "difficulty": "exam-level",
+      "question": "A Bayesian network has 20 binary variables, and every node has at most 3 parents. What is the maximum number of CPT numbers needed, versus 2²⁰ − 1 ≈ 1,048,575 for the full joint?",
+      "options": [
+        "At most 60",
+        "At most 160",
+        "At most 320",
+        "At most 1,024"
+      ],
+      "answerIndex": 1,
+      "hint": "Each of the 20 nodes needs at most 2³ = 8 numbers.",
+      "explanation": "20 × 2³ = 20 × 8 = 160 parameters—a >6,500× compression over the full joint table!"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bn-joint",
+      "name": "Bayesian Network Joint Distribution",
+      "latex": "P(x_1, x_2, \\ldots, x_n) = \\prod_{i=1}^{n} P\\!\\left(x_i \\mid \\text{Parents}(X_i)\\right)",
+      "meaning": "Factors any full joint assignment into a compact product of local CPT lookups, cutting parameters from 2ⁿ − 1 to O(n·2ᵏ)."
+    },
+    {
+      "id": "bayes-rule",
+      "name": "Bayes' Rule",
+      "latex": "P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)} = \\frac{P(E \\mid H)\\,P(H)}{P(E \\mid H)\\,P(H) + P(E \\mid \\neg H)\\,P(\\neg H)}",
+      "meaning": "Inverts causal likelihood P(effect | cause) into diagnostic belief P(cause | effect) while respecting base rates."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Monte Carlo Sampling: Estimating π from Random Points",
+      "path": "/problems/unit-02/estimate-pi",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Gibbs Sampling (MCMC) Using Markov Blanket Updates",
+      "path": "/problems/unit-02/gibbs",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    },
+    {
+      "id": "unit-2-joint-probability",
+      "slug": "joint-probability",
+      "unitSlug": "unit-02",
+      "title": "Exact Joint Probability via Bayesian Network Chain Rule",
+      "difficulty": "intermediate",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/joint-probability"
+    },
+    {
+      "id": "unit-2-network-size",
+      "slug": "network-size",
+      "unitSlug": "unit-02",
+      "title": "Parameter Compression: Bayesian Network vs Full Joint",
+      "difficulty": "beginner",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/network-size"
+    },
+    {
+      "id": "unit-2-contingency",
+      "slug": "contingency",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Classification: Contingency P → (P ∧ Q)",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/contingency"
+    }
+  ]
+}

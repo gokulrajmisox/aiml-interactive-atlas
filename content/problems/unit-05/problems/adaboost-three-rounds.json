@@ -1,0 +1,265 @@
+{
+  "id": "unit-5-adaboost-three-rounds",
+  "slug": "adaboost-three-rounds",
+  "unit": 5,
+  "unitSlug": "unit-05",
+  "unitTitle": "Ensemble techniques and unsupervised learning",
+  "order": 2,
+  "title": "Three Complete Rounds of AdaBoost with Decision Stumps",
+  "originalTitle": "adaboost three rounds",
+  "topicSlug": "boosting",
+  "topicTitle": "Boosting",
+  "lessonPath": "/learn/unit-5/boosting",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 16,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute weighted error ε, error ratio β = ε / (1 − ε), and learner vote weight α = ln(1 / β) (or ½ ln((1−ε)/ε))",
+      "Update sample weights after each round: shrink correctly classified weights by β (or e⁻ᵅ), boost misclassified weights, and renormalize so weights sum to 1",
+      "Combine weak stumps across rounds via weighted sign voting H(x) = sign(Σ voteₜ · hₜ(x))"
+    ],
+    "prerequisites": [
+      "Natural logarithm ln",
+      "Weighted sums and normalization"
+    ],
+    "realWorldRelevance": "Boosting (AdaBoost, Gradient Boosting, XGBoost, LightGBM) powers Viola-Jones real-time face detection and dominates structured tabular ML benchmarks."
+  },
+  "statement": {
+    "fullMarkdown": "There are ten examples, x = 0 to 9, in two classes. No single split can separate them. Run three rounds of AdaBoost with decision stumps. Then find the class of x = 4.\n\n| x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| *Class* | + | + | + | − | − | − | + | + | + | − |",
+    "given": "There are ten examples, x = 0 to 9, in two classes. No single split can separate them. Run three rounds of AdaBoost with decision stumps. Then find the class of x = 4. 0 2 4 6 8 --- --- --- --- --- + + − + +",
+    "find": "Compute the required solution and verify all intermediate steps.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "AdaBoost trains weak learners (typically 1-split decision stumps) sequentially. Each round computes weighted error ε = Σ_{wrong} wᵢ, assigns higher vote weight to accurate learners (β = ε/(1−ε), vote = ln(1/β)), increases the relative weight of misclassified examples so the next stump focuses on hard cases, and renormalizes weights to sum to 1.",
+    "terminology": [
+      {
+        "term": "Weighted Error (ε)",
+        "meaning": "Sum of weights of misclassified examples; must satisfy ε < 0.5."
+      },
+      {
+        "term": "Beta (β = ε / (1 − ε))",
+        "meaning": "Shrinkage factor in (0, 1) multiplying correctly classified sample weights."
+      },
+      {
+        "term": "Learner Vote (ln(1/β))",
+        "meaning": "Amount of say in final ensemble; grows large as ε → 0, equals 0 at random guess ε = 0.5."
+      }
+    ],
+    "intuition": "Like a smart tutor before an exam: after every mock test, spend MORE study time on the questions you got wrong and give more trust to stronger tutors!",
+    "howItWorks": "1) Start all N weights at 1/N. 2) Find stump error ε = Σ_{wrong} wᵢ. 3) Compute β = ε / (1 − ε) and vote = ln(1 / β). 4) Multiply correct examples' weights by β (keeping wrong weights unchanged), then divide all weights by their sum Z so Σ w_new = 1. 5) After T rounds, sum votes for +1 vs −1.",
+    "whyUsed": "Converts barely-better-than-random weak learners into a strong low-bias classifier.",
+    "whenToApply": "AdaBoost vote sizes, single-round weight update, and multi-round stump boosting problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "In each round, choose the stump with the *smallest weighted error*. Find ε, β and the vote. Then change the weights, and normalise. At the end, add the votes for each class.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Round 1",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Each weight is 0.1. The best stump predicts + if x is less than 2.5. It is wrong for 6, 7 and 8.\n   - ε = 0.1 + 0.1 + 0.1 = 0.3\n   - β = 0.3 ÷ 0.7 = 0.429\n   - Vote = ln(1 ÷ 0.429) = 0.847\n   - New weights: 0.071 for a correct example and 0.167 for a wrong one",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Round 2",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The best stump predicts + if x is less than 8.5. It is wrong for 3, 4 and 5.\n   - ε = 3 × 0.0714 = 0.214\n   - β = 0.214 ÷ 0.786 = 0.273\n   - Vote = ln(1 ÷ 0.273) = 1.299",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Round 3",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The best stump predicts + if x is more than 5.5. It is wrong for 0, 1, 2 and 9.\n   - ε = 0.182\n   - β = 0.182 ÷ 0.818 = 0.222\n   - Vote = ln(1 ÷ 0.222) = 1.504",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final vote for x = 4",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Stump 1 says −, stump 2 says + and stump 3 says −.\n   - Total for +: 1.299\n   - Total for −: 0.847 + 1.504 = 2.351",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The answer for x = 4 is *−*, which is correct. Each stump makes at least three mistakes, but the three together make *no mistakes*.",
+      "result": "The answer for x = 4 is −, which is correct. Each stump makes at least three mistakes, but the three together make no mistakes."
+    }
+  ],
+  "conclusion": "The answer for x = 4 is *−*, which is correct. Each stump makes at least three mistakes, but the three together make *no mistakes*.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Boost — Three Complete Rounds of AdaBoost with Decision Stumps",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Three Complete Rounds of AdaBoost with Decision Stumps.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+      "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+      "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "LsK-xG1cLYA",
+    "title": "AdaBoost, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=LsK-xG1cLYA",
+    "teaches": "Derives stump weighted error, learner amount-of-say vote weights, and sample reweighting across rounds."
+  },
+  "workedExample": {
+    "title": "AdaBoost Round 1 with 5 Examples and 1 Error",
+    "given": "N = 5 examples, initial weights wᵢ = 0.20 each. First stump misclassifies 1 example (4 correct).",
+    "required": "Compute ε, β, learner vote ln(1/β), and normalized new weights.",
+    "steps": [
+      {
+        "label": "Step 1: Weighted error ε",
+        "detail": "ε = 0.20 (1 wrong example)."
+      },
+      {
+        "label": "Step 2: β and vote weight",
+        "detail": "β = 0.20 / (1 − 0.20) = 0.25. Vote = ln(1 / 0.25) = ln(4) ≈ 1.386."
+      },
+      {
+        "label": "Step 3: Unnormalized updated weights",
+        "detail": "4 correct examples: 0.20 × 0.25 = 0.05 each (subtotal 0.20). 1 wrong example stays 0.20. Total Z = 0.20 + 0.20 = 0.40."
+      },
+      {
+        "label": "Step 4: Normalize by Z = 0.40",
+        "detail": "Correct examples: 0.05 / 0.40 = 0.125 each (4 × 0.125 = 0.50). Wrong example: 0.20 / 0.40 = 0.50!"
+      }
+    ],
+    "finalAnswer": "ε = 0.20, β = 0.25, vote = 1.386; new weights: 0.125 (correct), 0.500 (misclassified).",
+    "explanation": "Notice the remarkable AdaBoost invariant: AFTER renormalization, total weight of correctly classified points ALWAYS equals 0.50, and total weight of misclassified points ALWAYS equals 0.50!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to renormalize weights so Σ wᵢ = 1 before the next round!",
+      "Multiplying misclassified examples by β < 1 instead of correctly classified examples—misclassified examples must get LARGER weight, not smaller!"
+    ],
+    "examTips": [
+      "Golden AdaBoost sanity check: after every round's normalization, sum(correct weights) MUST equal 0.50 AND sum(wrong weights) MUST equal 0.50!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on boosting and look for Compute the required solution and verify all intermediate steps.",
+    "approachSummary": "1) Start all N weights at 1/N. 2) Find stump error ε = Σ_{wrong} wᵢ. 3) Compute β = ε / (1 − ε) and vote = ln(1 / β). 4) Multiply correct examples' weights by β (keeping wrong weights unchanged), then divide all weights by their sum Z so Σ w_new = 1. 5) After T rounds, sum votes for +1 vs −1."
+  },
+  "practice": [
+    {
+      "id": "unit-5-adaboost-three-rounds-q1",
+      "difficulty": "beginner",
+      "question": "If a weak learner has weighted error ε = 0.50 (random guessing), what is its AdaBoost vote weight ln((1 − ε)/ε)?",
+      "options": [
+        "1.0",
+        "0.5",
+        "0.0 (zero say)",
+        "∞"
+      ],
+      "answerIndex": 2,
+      "hint": "Compute ln(0.5 / 0.5) = ln(1).",
+      "explanation": "ln(1) = 0: a 50/50 random guesser gets zero weight in the ensemble."
+    },
+    {
+      "id": "unit-5-adaboost-three-rounds-q2",
+      "difficulty": "intermediate",
+      "question": "A stump has ε = 0.20. After Round 1 weight update and normalization, what is the TOTAL combined weight of all misclassified examples?",
+      "options": [
+        "0.20",
+        "0.40",
+        "0.50",
+        "0.80"
+      ],
+      "answerIndex": 2,
+      "hint": "Remember the AdaBoost 50/50 split invariant!",
+      "explanation": "Correct total scales to (1−ε)·β = ε, matching wrong total ε, so dividing by Z = 2ε ALWAYS makes both groups sum to 0.50!"
+    },
+    {
+      "id": "unit-5-adaboost-three-rounds-q3",
+      "difficulty": "exam-level",
+      "question": "Why does Bagging reduce variance whereas Boosting primarily reduces bias?",
+      "options": [
+        "Bagging averages deep independent trees in parallel; Boosting sequentially fits shallow stumps to fix remaining errors of the ensemble",
+        "Boosting uses larger bootstrap samples",
+        "Bagging uses decision stumps only",
+        "Boosting never overfits"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare parallel variance-averaging of complex trees vs sequential error-correcting of weak stumps.",
+      "explanation": "Bagging averages high-variance learners to cancel variance; Boosting iteratively repairs systematic mistakes of high-bias weak learners."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "adaboost-vote",
+      "name": "AdaBoost Beta & Learner Vote Weight",
+      "latex": "\\varepsilon_t = \\sum_{i:\\, h_t(x_i) \\ne y_i} w_i, \\qquad \\beta_t = \\frac{\\varepsilon_t}{1 - \\varepsilon_t}, \\qquad \\text{vote}_t = \\ln\\!\\left(\\frac{1}{\\beta_t}\\right) = \\ln\\!\\left(\\frac{1 - \\varepsilon_t}{\\varepsilon_t}\\right)",
+      "meaning": "Gives high-accuracy stumps large voting power and random guessers (ε = 0.5) zero voting power."
+    },
+    {
+      "id": "adaboost-reweight",
+      "name": "AdaBoost Weight Update & Renormalisation",
+      "latex": "w_i^{(t+1)} = \\frac{1}{Z_t} \\begin{cases} w_i^{(t)} \\cdot \\beta_t & \\text{if } h_t(x_i) = y_i \\text{ (correct)} \\\\ w_i^{(t)} & \\text{if } h_t(x_i) \\ne y_i \\text{ (misclassified)} \\end{cases}",
+      "meaning": "Focuses the next weak learner on hard misclassified examples so correct and wrong groups each carry exact total weight 0.50."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+      "path": "/problems/unit-05/adaboost-first-update",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Bootstrap Sampling: Repeated vs Out-of-Bag Rows (6 Examples)",
+      "path": "/problems/unit-05/bootstrap-six",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-05"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-5-adaboost-first-update",
+      "slug": "adaboost-first-update",
+      "unitSlug": "unit-05",
+      "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+      "difficulty": "exam-level",
+      "topicTitle": "Boosting",
+      "path": "/problems/unit-05/adaboost-first-update"
+    },
+    {
+      "id": "unit-5-vote-sizes",
+      "slug": "vote-sizes",
+      "unitSlug": "unit-05",
+      "title": "AdaBoost Learner Weight α / ln(1/β) Across Error Rates",
+      "difficulty": "intermediate",
+      "topicTitle": "Boosting",
+      "path": "/problems/unit-05/vote-sizes"
+    },
+    {
+      "id": "unit-5-bootstrap-six",
+      "slug": "bootstrap-six",
+      "unitSlug": "unit-05",
+      "title": "Bootstrap Sampling: Repeated vs Out-of-Bag Rows (6 Examples)",
+      "difficulty": "beginner",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/bootstrap-six"
+    },
+    {
+      "id": "unit-5-classify-3-3",
+      "slug": "classify-3-3",
+      "unitSlug": "unit-05",
+      "title": "KNN Classification Sensitivity to K = 3 vs K = 5",
+      "difficulty": "intermediate",
+      "topicTitle": "K-Nearest Neighbours",
+      "path": "/problems/unit-05/classify-3-3"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": "unit-4-spam-200",
+  "slug": "spam-200",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 23,
+  "title": "Complete 5-Metric Classification Audit on 200 Emails",
+  "originalTitle": "The five metrics",
+  "topicSlug": "evaluation-metrics",
+  "topicTitle": "Evaluation Metrics",
+  "lessonPath": "/learn/unit-4/evaluation-metrics",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Read a 2×2 confusion matrix (TP, FP, TN, FN) without flipping precision and recall denominators",
+      "Compute Accuracy, Precision, Recall (Sensitivity), Specificity, and F1-score accurately",
+      "Explain why Accuracy fails dramatically under class imbalance (fraud, rare disease, spam)"
+    ],
+    "prerequisites": [
+      "Fractions and percentages"
+    ],
+    "realWorldRelevance": "In cancer screening, fraud detection, and spam filtering, choosing the right precision/recall tradeoff prevents fatal missed diagnoses or flooded inboxes."
+  },
+  "statement": {
+    "fullMarkdown": "We test a spam filter on 200 emails. 60 are spam and 140 are normal. Find the accuracy, precision, recall, specificity and F1-score.\n\n| | Predicted spam | Predicted normal | Total |\n| --- | --- | --- | --- |\n| *Actual spam* | TP = 40 | FN = 20 | 60 |\n| *Actual normal* | FP = 10 | TN = 130 | 140 |",
+    "given": "We test a spam filter on 200 emails. 60 are spam and 140 are normal. Predicted spam Total --- --- TP = 40 60 Actual normal TN = 130",
+    "find": "Find the accuracy, precision, recall, specificity and F1-score.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A confusion matrix cross-tabulates actual vs predicted classes into TP, FP, TN, and FN. Accuracy = (TP+TN)/N; Precision = TP/(TP+FP) measures purity of positive predictions; Recall = TP/(TP+FN) measures coverage of actual positives; Specificity = TN/(TN+FP); F1 = 2·P·R/(P+R) is their harmonic mean.",
+    "terminology": [
+      {
+        "term": "Precision",
+        "meaning": "Of all items predicted Positive, how many truly are Positive? TP / (TP + FP)."
+      },
+      {
+        "term": "Recall (Sensitivity / TPR)",
+        "meaning": "Of all truly Positive items, how many did we catch? TP / (TP + FN)."
+      },
+      {
+        "term": "Specificity (TNR)",
+        "meaning": "Of all truly Negative items, how many did we correctly clear? TN / (TN + FP)."
+      },
+      {
+        "term": "F1-Score",
+        "meaning": "Harmonic mean 2PR / (P + R), which punishes extreme imbalance between precision and recall."
+      }
+    ],
+    "intuition": "Precision asks 'When the alarm rings, was it real?' Recall asks 'When a burglar broke in, did the alarm ring?' Accuracy is fooled when 99% of days have no burglar—a broken silent alarm gets 99% accuracy with 0% recall!",
+    "howItWorks": "Label TP, FP, TN, FN directly on the 2×2 grid first, sum rows and columns to verify totals, then substitute into the five formulas.",
+    "whyUsed": "Exposes hidden model failure modes on imbalanced classes and quantifies false-positive vs false-negative costs.",
+    "whenToApply": "Every confusion matrix, fraud/spam accuracy trap, and medical diagnostic evaluation question."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "- Accuracy = (TP + TN) ÷ all\n- Precision = TP ÷ (TP + FP)\n- Recall = TP ÷ (TP + FN)\n- Specificity = TN ÷ (TN + FP)\n- F1 = 2 × precision × recall ÷ (precision + recall)",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Accuracy = (40 + 130) ÷ 200 = 0.85.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Precision = 40 ÷ (40 + 10) = 0.80.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Recall = 40 ÷ (40 + 20) = 0.67.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Specificity = 130 ÷ (130 + 10) = 0.93.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Step 6 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "F1-score = 2 × (0.80 × 0.67) ÷ (0.80 + 0.67) = 0.73.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Accuracy = *0.85*, precision = *0.80*, recall = *0.67*, specificity = *0.93* and F1-score = *0.73*. When the filter says \"spam\", it is right 80% of the time. But it finds only 67% of the spam.",
+      "result": "Accuracy = 0.85, precision = 0.80, recall = 0.67, specificity = 0.93 and F1-score = 0.73. When the filter says \"spam\", it is right 80% of the time. But it finds only 67% of the spa"
+    }
+  ],
+  "conclusion": "Accuracy = *0.85*, precision = *0.80*, recall = *0.67*, specificity = *0.93* and F1-score = *0.73*. When the filter says \"spam\", it is right 80% of the time. But it finds only 67% of the spam.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Bars — Complete 5-Metric Classification Audit on 200 Emails",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Complete 5-Metric Classification Audit on 200 Emails.",
+    "barData": [
+      {
+        "label": "Actual spam",
+        "value": 60
+      },
+      {
+        "label": "Actual normal",
+        "value": 140
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/roc-auc-curve.png",
+      "alt": "ROC curve plotting true positive rate against false positive rate across thresholds",
+      "caption": "ROC curves visualize the precision/recall and sensitivity/specificity tradeoff across every decision threshold.",
+      "type": "diagram",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "Kdsp6soqA7o",
+    "title": "Machine Learning Fundamentals: The Confusion Matrix",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+    "teaches": "Breaks down TP, FP, TN, FN and shows why accuracy alone misleads on imbalanced datasets."
+  },
+  "workedExample": {
+    "title": "Evaluating a Disease Detector on 100 Patients",
+    "given": "TP = 18, FN = 2 (20 sick total), FP = 6, TN = 74 (80 healthy total).",
+    "required": "Compute Accuracy, Precision, Recall, Specificity, and F1-score.",
+    "steps": [
+      {
+        "label": "Step 1: Accuracy",
+        "detail": "(TP + TN) / 100 = (18 + 74) / 100 = 92% (0.92)."
+      },
+      {
+        "label": "Step 2: Precision",
+        "detail": "TP / (TP + FP) = 18 / (18 + 6) = 18 / 24 = 0.75 (75%)."
+      },
+      {
+        "label": "Step 3: Recall (Sensitivity)",
+        "detail": "TP / (TP + FN) = 18 / (18 + 2) = 18 / 20 = 0.90 (90%)."
+      },
+      {
+        "label": "Step 4: Specificity",
+        "detail": "TN / (TN + FP) = 74 / (74 + 6) = 74 / 80 = 0.925 (92.5%)."
+      },
+      {
+        "label": "Step 5: F1-Score",
+        "detail": "F1 = 2 × (0.75 × 0.90) / (0.75 + 0.90) = 1.35 / 1.65 ≈ 0.818 (81.8%)."
+      }
+    ],
+    "finalAnswer": "Acc = 92%, Prec = 75%, Rec = 90%, Spec = 92.5%, F1 = 81.8%.",
+    "explanation": "Notice F1 (81.8%) sits closer to the smaller of Precision and Recall than their simple average (82.5%)."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Swapping FP and FN by misreading whether rows or columns represent Actual vs Predicted—ALWAYS read the table headers first!",
+      "Computing the arithmetic average (P + R) / 2 instead of the harmonic mean 2PR / (P + R) for F1-score."
+    ],
+    "examTips": [
+      "Memory hook: Precision has FP in the denominator (Predicted positives); Recall has FN in the denominator (Real/Actual positives)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on evaluation metrics and look for Find the accuracy, precision, recall, specificity and F1-score.",
+    "approachSummary": "Label TP, FP, TN, FN directly on the 2×2 grid first, sum rows and columns to verify totals, then substitute into the five formulas."
+  },
+  "practice": [
+    {
+      "id": "unit-4-spam-200-q1",
+      "difficulty": "beginner",
+      "question": "A classifier has Precision = 0.80 and Recall = 0.80. What is its F1-score?",
+      "options": [
+        "0.64",
+        "0.80",
+        "0.90",
+        "1.60"
+      ],
+      "answerIndex": 1,
+      "hint": "Use F1 = 2PR / (P + R).",
+      "explanation": "2 × 0.8 × 0.8 / (0.8 + 0.8) = 1.28 / 1.60 = 0.80."
+    },
+    {
+      "id": "unit-4-spam-200-q2",
+      "difficulty": "intermediate",
+      "question": "Out of 500 transactions, 5 are fraud and 495 are legitimate. A dummy model predicts 'legitimate' for ALL 500. What are its Accuracy and Fraud Recall?",
+      "options": [
+        "Accuracy 99%, Recall 99%",
+        "Accuracy 99%, Recall 0%",
+        "Accuracy 1%, Recall 0%",
+        "Accuracy 50%, Recall 50%"
+      ],
+      "answerIndex": 1,
+      "hint": "TP = 0, FN = 5, TN = 495, FP = 0.",
+      "explanation": "Accuracy = 495/500 = 99%, yet TP = 0 so Fraud Recall = 0/(0+5) = 0%—the model misses every single fraud!"
+    },
+    {
+      "id": "unit-4-spam-200-q3",
+      "difficulty": "exam-level",
+      "question": "If Precision = 1.0 and Recall = 0.02, what is the F1-score (rounded to 3 decimals)?",
+      "options": [
+        "0.510",
+        "0.039",
+        "0.020",
+        "0.200"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute 2(1)(0.02) / (1 + 0.02).",
+      "explanation": "F1 = 0.04 / 1.02 ≈ 0.0392—showing why the harmonic mean brutally penalizes near-zero recall even with 100% precision."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "accuracy-prec-rec",
+      "name": "Accuracy, Precision, Recall & Specificity",
+      "latex": "\\text{Acc} = \\frac{TP+TN}{N}, \\quad P = \\frac{TP}{TP+FP}, \\quad R = \\frac{TP}{TP+FN}, \\quad \\text{Spec} = \\frac{TN}{TN+FP}",
+      "meaning": "Dissects classifier performance into positive purity (Precision), positive catch rate (Recall), and negative clearance (Specificity)."
+    },
+    {
+      "id": "f1-score",
+      "name": "F1-Score",
+      "latex": "F_1 = 2 \\times \\frac{\\text{Precision} \\times \\text{Recall}}{\\text{Precision} + \\text{Recall}} = \\frac{2\\,TP}{2\\,TP + FP + FN}",
+      "meaning": "Harmonic mean of Precision and Recall; stays high ONLY when BOTH Precision and Recall are high."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Multi-Class Softmax Probabilities from Raw Logits",
+      "path": "/problems/unit-04/softmax",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Random Forest Ensemble Aggregation (Spam & Regression)",
+      "path": "/problems/unit-04/spam-votes",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    },
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "unit-3-normal-marks",
+  "slug": "normal-marks",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 16,
+  "title": "Gaussian 68–95–99.7 Empirical Rule on Exam Marks",
+  "originalTitle": "The normal distribution of the marks",
+  "topicSlug": "probability-statistics-ml",
+  "topicTitle": "Probability & Statistics for ML",
+  "lessonPath": "/learn/unit-3/probability-statistics-ml",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute mean, variance, standard deviation, covariance, and Pearson correlation r cleanly",
+      "Apply the Gaussian 68–95–99.7 empirical rule for μ ± kσ intervals",
+      "Interpret correlation sign and magnitude (−1 ≤ r ≤ +1) without confusing correlation with causation"
+    ],
+    "prerequisites": [
+      "Summation notation and square roots"
+    ],
+    "realWorldRelevance": "Exploratory statistics, feature-correlation screening, PCA covariance matrices, and confidence intervals all rely directly on these foundational quantities."
+  },
+  "statement": {
+    "fullMarkdown": "The marks of a class follow a normal distribution with mean μ = 60 and standard deviation σ = 10. Between which marks are about 95% of the students?",
+    "given": "The marks of a class follow a normal distribution with mean μ = 60 and standard deviation σ = 10.",
+    "find": "Between which marks are about 95% of the students?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Variance σ² = (1/N)Σ(xᵢ − μ)² measures spread around the mean; covariance Cov(X, Y) measures joint linear co-variation; Pearson correlation r = Cov(X, Y)/(σₓσᵧ) normalizes covariance into [−1, +1]; a Normal distribution N(μ, σ²) concentrates ~68% within μ ± σ, ~95% within μ ± 2σ, and ~99.7% within μ ± 3σ.",
+    "terminology": [
+      {
+        "term": "Standard Deviation (σ)",
+        "meaning": "Square root of variance, expressed in the original data units."
+      },
+      {
+        "term": "Covariance",
+        "meaning": "Average product of deviations (xᵢ − x̄)(yᵢ − ȳ); positive when both rise together."
+      },
+      {
+        "term": "Pearson Correlation (r)",
+        "meaning": "Scale-free linear strength between −1 (perfect negative) and +1 (perfect positive)."
+      }
+    ],
+    "intuition": "Covariance tells you the direction two features move together, but its size changes if you convert metres to centimetres; dividing by σₓσᵧ cancels units so r always sits cleanly on [−1, 1].",
+    "howItWorks": "Compute means x̄ and ȳ first, build a deviation table of (x − x̄), (y − ȳ), squares, and products, sum each column, and substitute into σ, Cov, and r.",
+    "whyUsed": "Forms the mathematical backbone of linear regression slopes, Gaussian Naive Bayes, PCA, and anomaly detection.",
+    "whenToApply": "Descriptive statistics, covariance/correlation tables, and normal-curve interval questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "In a normal distribution, about 95% of the values are within *two standard deviations* of the mean.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Lower mark: 60 − 2 × 10 = 40.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Upper mark: 60 + 2 × 10 = 80.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "About 95% of the students score *between 40 and 80*.",
+      "result": "About 95% of the students score between 40 and 80."
+    }
+  ],
+  "conclusion": "About 95% of the students score *between 40 and 80*.",
+  "diagram": {
+    "kind": "normal-curve",
+    "title": "Plot — Gaussian 68–95–99.7 Empirical Rule on Exam Marks",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Gaussian 68–95–99.7 Empirical Rule on Exam Marks.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "type": "diagram",
+      "license": "CC BY 2.5"
+    }
+  },
+  "video": {
+    "id": "Dn6b9fCIUpM",
+    "title": "Maximum Likelihood for the Normal Distribution, Step-by-Step",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=Dn6b9fCIUpM",
+    "teaches": "Derives the closed-form MLE mean and variance for Gaussian data using log-likelihood derivatives."
+  },
+  "workedExample": {
+    "title": "Covariance and Correlation of (1, 2), (2, 4), (3, 6)",
+    "given": "x = [1, 2, 3], y = [2, 4, 6].",
+    "required": "Compute x̄, ȳ, population covariance, and Pearson correlation r.",
+    "steps": [
+      {
+        "label": "Step 1: Means",
+        "detail": "x̄ = 2, ȳ = 4."
+      },
+      {
+        "label": "Step 2: Deviations and products",
+        "detail": "(x−x̄) = [−1, 0, +1]; (y−ȳ) = [−2, 0, +2]. Products = [2, 0, 2], sum = 4."
+      },
+      {
+        "label": "Step 3: Variances",
+        "detail": "Σ(x−x̄)² = 2, Σ(y−ȳ)² = 8."
+      },
+      {
+        "label": "Step 4: Correlation r",
+        "detail": "r = 4 / √(2 × 8) = 4 / √16 = 4 / 4 = +1.00 (perfect linear correlation)."
+      }
+    ],
+    "finalAnswer": "Cov_pop = 4/3 ≈ 1.33, Pearson r = +1.00.",
+    "explanation": "Notice that in r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)² Σ(y−ȳ)²], the 1/N (or 1/(N−1)) factors cancel out completely!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to take the square root of variance when asked for standard deviation.",
+      "Getting |r| > 1 (mathematically impossible—immediately signals an arithmetic error!)."
+    ],
+    "examTips": [
+      "Remember the 68–95–99.7 rule: ±1σ ≈ 68%, ±2σ ≈ 95%, ±3σ ≈ 99.7%."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on probability & statistics for ml and look for Between which marks are about 95% of the students?",
+    "approachSummary": "Compute means x̄ and ȳ first, build a deviation table of (x − x̄), (y − ȳ), squares, and products, sum each column, and substitute into σ, Cov, and r."
+  },
+  "practice": [
+    {
+      "id": "unit-3-normal-marks-q1",
+      "difficulty": "beginner",
+      "question": "Exam scores follow N(μ = 70, σ = 5). About 95% of students score between which two values?",
+      "options": [
+        "65 and 75",
+        "60 and 80",
+        "55 and 85",
+        "68 and 72"
+      ],
+      "answerIndex": 1,
+      "hint": "95% corresponds to μ ± 2σ.",
+      "explanation": "70 − 2(5) = 60 and 70 + 2(5) = 80."
+    },
+    {
+      "id": "unit-3-normal-marks-q2",
+      "difficulty": "intermediate",
+      "question": "If every value in a dataset increases by +10, what happens to the Mean and Variance?",
+      "options": [
+        "Both increase by +10",
+        "Mean increases by +10; Variance stays unchanged",
+        "Mean stays unchanged; Variance increases by 100",
+        "Both stay unchanged"
+      ],
+      "answerIndex": 1,
+      "hint": "Adding a constant shifts all points together without changing how spread out they are.",
+      "explanation": "(xᵢ + 10) − (μ + 10) = xᵢ − μ, so deviations and variance are completely invariant to constant shifts."
+    },
+    {
+      "id": "unit-3-normal-marks-q3",
+      "difficulty": "exam-level",
+      "question": "If Σ(xᵢ − x̄)(yᵢ − ȳ) = −12, Σ(xᵢ − x̄)² = 16, and Σ(yᵢ − ȳ)² = 25, what is Pearson r?",
+      "options": [
+        "−0.60",
+        "+0.60",
+        "−0.75",
+        "−0.48"
+      ],
+      "answerIndex": 0,
+      "hint": "r = −12 / √(16 × 25).",
+      "explanation": "√(16 × 25) = 4 × 5 = 20, so r = −12 / 20 = −0.60."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "mean-var",
+      "name": "Mean, Variance & Standard Deviation",
+      "latex": "\\mu = \\frac{1}{N}\\sum_{i=1}^{N} x_i, \\qquad \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N} (x_i - \\mu)^2, \\qquad \\sigma = \\sqrt{\\sigma^2}",
+      "meaning": "Measures the central location (μ) and average squared spread (σ²) of a distribution."
+    },
+    {
+      "id": "cov-corr",
+      "name": "Covariance & Pearson Correlation (r)",
+      "latex": "\\text{Cov}(X, Y) = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\bar{x})(y_i - \\bar{y}), \\qquad r = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum (x_i - \\bar{x})^2 \\sum (y_i - \\bar{y})^2}}",
+      "meaning": "Quantifies linear co-movement; notice OLS R² equals r² in simple 1D linear regression!"
+    },
+    {
+      "id": "gaussian-pdf",
+      "name": "Gaussian (Normal) Probability Density",
+      "latex": "p(x \\mid \\mu, \\sigma^2) = \\frac{1}{\\sqrt{2\\pi}\\,\\sigma}\\,\\exp\\!\\left(-\\frac{(x - \\mu)^2}{2\\sigma^2}\\right)",
+      "meaning": "Bell-shaped continuous density central to MLE, Gaussian Naive Bayes, Bayesian Regression, and GMM/EM."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Mean, Variance and Standard Deviation Step by Step",
+      "path": "/problems/unit-03/mean-variance",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Categorical Encoding: One-Hot vs Ordinal Trap",
+      "path": "/problems/unit-03/one-hot-cities",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    },
+    {
+      "id": "unit-3-gaussian-mle",
+      "slug": "gaussian-mle",
+      "unitSlug": "unit-03",
+      "title": "Fitting a 1D Gaussian Distribution via MLE",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/gaussian-mle"
+    },
+    {
+      "id": "unit-3-hours-marks",
+      "slug": "hours-marks",
+      "unitSlug": "unit-03",
+      "title": "Sample Covariance and Pearson Correlation Coefficient (r)",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/hours-marks"
+    },
+    {
+      "id": "unit-3-mean-variance",
+      "slug": "mean-variance",
+      "unitSlug": "unit-03",
+      "title": "Mean, Variance and Standard Deviation Step by Step",
+      "difficulty": "beginner",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/mean-variance"
+    }
+  ]
+}

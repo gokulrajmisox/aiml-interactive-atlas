@@ -1,0 +1,274 @@
+{
+  "id": "unit-3-descent-to-3",
+  "slug": "descent-to-3",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 3,
+  "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+  "originalTitle": "Three steps on J(w) = (w − 3)²",
+  "topicSlug": "gradient-descent",
+  "topicTitle": "Gradient Descent & SGD",
+  "lessonPath": "/learn/unit-3/gradient-descent",
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute the exact derivative dJ/dw and apply w ← w − α · (dJ/dw) across iterations",
+      "Track how the step size shrinks automatically as w approaches the flat minimum (dJ/dw → 0)",
+      "Explain why convergence occurs where the gradient is zero, NOT necessarily where cost J(w) = 0"
+    ],
+    "prerequisites": [
+      "Power-rule derivatives: d/dw (w − c)² = 2(w − c)"
+    ],
+    "realWorldRelevance": "Gradient descent (and its adaptive variants Adam/RMSProp) is the optimization engine training virtually every modern machine learning and deep learning model."
+  },
+  "statement": {
+    "fullMarkdown": "Minimise *J(w) = (w − 3)²* by gradient descent. Start from w = 0 with α = 0.1, and do three steps.",
+    "given": "Start from w = 0 with α = 0.1, and do three steps.",
+    "find": "Minimise J(w) = (w − 3)² by gradient descent.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Gradient Descent iteratively minimizes a differentiable cost function J(w) by moving opposite to the gradient: w_{t+1} = w_t − α ∇J(w_t), where α > 0 is the learning rate.",
+    "terminology": [
+      {
+        "term": "Gradient (∂J/∂w)",
+        "meaning": "Slope pointing steeply UPHILL; subtracting it moves DOWNHILL."
+      },
+      {
+        "term": "Learning Rate (α)",
+        "meaning": "Step-size multiplier; too small is slow, too large overshoots and diverges."
+      },
+      {
+        "term": "Stationary Point",
+        "meaning": "Point where gradient = 0; for convex bowls like (w − 3)² + 1, this is the unique global minimum."
+      }
+    ],
+    "intuition": "Imagine standing blindfolded on a foggy valley slope: feel which way the ground tilts under your feet (gradient) and take a step downhill proportional to the steepness!",
+    "howItWorks": "1) Differentiate J(w) cleanly. 2) At each step t, plug current w into gradient g, update w_new = w − α·g, and evaluate J(w_new) in a 5-column trace table.",
+    "whyUsed": "Scales effortlessly to millions or billions of parameters where closed-form matrix inversion is impossible.",
+    "whenToApply": "Every iterative optimization trace on quadratic or regression loss functions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Use the update rule w ← w − α × gradient. Here α is the learning rate.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Execute Step 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "The gradient is the derivative of the cost. The derivative of (w − 3)² is 2(w − 3). So the update rule is:\n\nw ← w − 0.1 × 2(w − 3)",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Start at w = 0. The cost is J(0) = (0 − 3)² = 9.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "In each step, find the gradient, change w, and find the new cost.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | w | Gradient 2(w − 3) | New w = w − 0.1 × gradient | New cost J(w) |\n| --- | --- | --- | --- | --- |\n| 1 | 0 | 2 × (0 − 3) = −6 | 0 + 0.6 = 0.6 | 5.76 |\n| 2 | 0.6 | 2 × (0.6 − 3) = −4.8 | 0.6 + 0.48 = 1.08 | 3.69 |\n| 3 | 1.08 | 2 × (1.08 − 3) = −3.84 | 1.08 + 0.384 = 1.464 | 2.36 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "After three steps, *w = 1.464*, and the cost has fallen from 9 to *2.36*. The section on the learning rate has a figure with this cost function.",
+      "result": "After three steps, w = 1.464, and the cost has fallen from 9 to 2.36. The section on the learning rate has a figure with this cost function."
+    }
+  ],
+  "conclusion": "After three steps, *w = 1.464*, and the cost has fallen from 9 to *2.36*. The section on the learning rate has a figure with this cost function.",
+  "diagram": {
+    "kind": "gd-parabola",
+    "title": "Plot — Three Gradient Descent Steps on J(w) = (w − 3)²",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Three Gradient Descent Steps on J(w) = (w − 3)².",
+    "barData": [
+      {
+        "label": "1",
+        "value": 5.76
+      },
+      {
+        "label": "2",
+        "value": 3.69
+      },
+      {
+        "label": "3",
+        "value": 2.36
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+      "alt": "Gradient descent steps descending contour rings toward a local minimum",
+      "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "sDv4f4s2SB8",
+    "title": "Gradient Descent, Step-by-Step",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+    "teaches": "Computes derivative slopes, step sizes, and parameter updates numerically across iterations."
+  },
+  "workedExample": {
+    "title": "Two Steps of Gradient Descent on J(w) = (w − 5)² + 2",
+    "given": "J(w) = (w − 5)² + 2, start w₀ = 1, learning rate α = 0.25.",
+    "required": "Compute w₁, w₂ and their costs J(w₁), J(w₂).",
+    "steps": [
+      {
+        "label": "Step 0: Derivative & initial cost",
+        "detail": "J'(w) = 2(w − 5). At w₀ = 1: J(1) = (−4)² + 2 = 18."
+      },
+      {
+        "label": "Step 1: First update",
+        "detail": "g₀ = 2(1 − 5) = −8. w₁ = 1 − 0.25(−8) = 1 + 2 = 3. J(3) = (3 − 5)² + 2 = 6."
+      },
+      {
+        "label": "Step 2: Second update",
+        "detail": "g₁ = 2(3 − 5) = −4. w₂ = 3 − 0.25(−4) = 3 + 1 = 4. J(4) = (4 − 5)² + 2 = 3."
+      }
+    ],
+    "finalAnswer": "After 2 steps: w₂ = 4 with J(4) = 3 (approaching w* = 5, minimum cost J* = 2).",
+    "explanation": "With α = 0.25, each step halves the remaining distance to w* = 5 (from 4 → 2 → 1)."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Adding α · gradient instead of SUBTRACTING it (moves uphill and blows up!).",
+      "Forgetting the chain-rule factor of 2 in d/dw (w − 3)² = 2(w − 3).",
+      "Thinking training stops when J(w) = 0—when J(w) = (w − 3)² + 1, the lowest possible cost is 1, where gradient = 0."
+    ],
+    "examTips": [
+      "Check every step: if α is reasonable, J(w_new) MUST be strictly less than J(w_old)!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on gradient descent & sgd and look for Minimise J(w) = (w − 3)² by gradient descent.",
+    "approachSummary": "1) Differentiate J(w) cleanly. 2) At each step t, plug current w into gradient g, update w_new = w − α·g, and evaluate J(w_new) in a 5-column trace table."
+  },
+  "practice": [
+    {
+      "id": "unit-3-descent-to-3-q1",
+      "difficulty": "beginner",
+      "question": "For J(w) = (w − 4)² at w = 1, the gradient is −6. Which direction does gradient descent move w?",
+      "options": [
+        "Left (decrease w)",
+        "Right (increase w toward 4)",
+        "Stays at 1",
+        "Jumps to −4"
+      ],
+      "answerIndex": 1,
+      "hint": "Subtracting a negative gradient ADDS a positive step.",
+      "explanation": "w_new = 1 − α(−6) = 1 + 6α > 1, moving right toward the minimum at 4."
+    },
+    {
+      "id": "unit-3-descent-to-3-q2",
+      "difficulty": "intermediate",
+      "question": "For J(w) = (w − 3)², what happens if we start at w = 0 with a huge learning rate α = 1.2?",
+      "options": [
+        "Converges smoothly to 3",
+        "Overshoots to w = 7.2, then oscillates with growing amplitude (diverges!)",
+        "Stops at w = 3 in one step",
+        "Moves to w = 0"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute w₁ = 0 − 1.2 × 2(0 − 3) = +7.2, whose distance from 3 is 4.2 > 3!",
+      "explanation": "Because |1 − 2α| = |1 − 2.4| = 1.4 > 1, every step amplifies the error by 1.4× and diverges!"
+    },
+    {
+      "id": "unit-3-descent-to-3-q3",
+      "difficulty": "exam-level",
+      "question": "For J(w) = (w − 3)², which exact learning rate α reaches w = 3 in a SINGLE step from any starting w₀?",
+      "options": [
+        "α = 0.1",
+        "α = 0.5",
+        "α = 1.0",
+        "α = 2.0"
+      ],
+      "answerIndex": 1,
+      "hint": "Set w₀ − α · 2(w₀ − 3) = 3.",
+      "explanation": "When α = 0.5, w₁ = w₀ − 0.5 · 2(w₀ − 3) = w₀ − (w₀ − 3) = 3 in one exact step (= 1 / curvature)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "gd-update",
+      "name": "Gradient Descent Update Rule",
+      "latex": "w \\leftarrow w - \\alpha\\,\\frac{\\partial J(w)}{\\partial w}",
+      "meaning": "Moves parameters downhill against the gradient until ∂J/∂w = 0."
+    },
+    {
+      "id": "mse-loss",
+      "name": "Mean Squared Error (MSE)",
+      "latex": "\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2, \\qquad \\text{SSE} = \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2",
+      "meaning": "Average squared residual; smooth, differentiable, and penalizes large errors quadratically."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "path": "/problems/unit-03/descent-cost-one",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+      "path": "/problems/unit-03/descent-to-4",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-descent-cost-one",
+      "slug": "descent-cost-one",
+      "unitSlug": "unit-03",
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "difficulty": "intermediate",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-cost-one"
+    },
+    {
+      "id": "unit-3-descent-to-4",
+      "slug": "descent-to-4",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-4"
+    },
+    {
+      "id": "unit-3-sgd-epoch",
+      "slug": "sgd-epoch",
+      "unitSlug": "unit-03",
+      "title": "One Full Epoch of Stochastic Gradient Descent (SGD)",
+      "difficulty": "exam-level",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/sgd-epoch"
+    },
+    {
+      "id": "unit-3-updates-per-epoch",
+      "slug": "updates-per-epoch",
+      "unitSlug": "unit-03",
+      "title": "Batch vs Mini-Batch vs SGD Updates per Epoch",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/updates-per-epoch"
+    }
+  ]
+}

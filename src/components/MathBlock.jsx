@@ -6,7 +6,7 @@ import katex from "katex";
  * Preserves exact original formulas with crisp alignment, subtle borders,
  * optional label + verbal reading caption, and responsive overflow scrolling.
  */
-export function DisplayMath({ latex, label, reading, accent = "#b84a27" }) {
+export function DisplayMath({ latex, label = "", reading = "", accent = "#b84a27" }) {
   const html = useMemo(() => {
     const clean = String(latex || "").trim();
     if (!clean) return "";

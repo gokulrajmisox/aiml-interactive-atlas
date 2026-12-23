@@ -1,0 +1,260 @@
+{
+  "id": "unit-5-majority-of-three",
+  "slug": "majority-of-three",
+  "unit": 5,
+  "unitSlug": "unit-05",
+  "unitTitle": "Ensemble techniques and unsupervised learning",
+  "order": 13,
+  "title": "Condorcet Ensemble Gain: Majority Vote of 3 Independent Learners",
+  "originalTitle": "majority of three",
+  "topicSlug": "ensemble-learning",
+  "topicTitle": "Ensemble Learning",
+  "lessonPath": "/learn/unit-5/ensemble-learning",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Prove why a majority vote of independent >50%-accurate classifiers outperforms any single learner (Condorcet Jury Theorem)",
+      "Compute variance reduction Var(ȳ) = σ² / L for L independent learners (and see why correlation limits gains)",
+      "Apply Sum, Median, Min, Max, Product, Weighted-Sum combining rules and construct Stacking meta-features"
+    ],
+    "prerequisites": [
+      "Binomial probability",
+      "Variance of averages"
+    ],
+    "realWorldRelevance": "Ensemble combinations (bagging, stacking, blending) consistently win Kaggle competitions and stabilize mission-critical ML systems."
+  },
+  "statement": {
+    "fullMarkdown": "Three independent classifiers are each correct with probability 0.7. What is the probability that the majority vote is correct?",
+    "given": "Three independent classifiers are each correct with probability 0.7.",
+    "find": "What is the probability that the majority vote is correct?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Ensemble learning combines L diverse base models to reduce variance (bagging/averaging), reduce bias (boosting), or learn optimal meta-combinations (stacking). For L independent learners each of variance σ², the simple average has variance σ² / L; for 3 independent classifiers with accuracy p, majority-vote accuracy is p³ + 3p²(1 − p).",
+    "terminology": [
+      {
+        "term": "Bagging",
+        "meaning": "Parallel independent models trained on bootstrap samples; primarily reduces VARIANCE."
+      },
+      {
+        "term": "Stacking",
+        "meaning": "Trains a level-2 meta-model whose input features are the out-of-fold predictions of diverse level-1 base models."
+      },
+      {
+        "term": "Combining Rules",
+        "meaning": "Fixed algebra over class scores: Sum (average), Median (outlier-resistant), Min (pessimistic), Max (optimistic), Product (sensitive to zeros)."
+      }
+    ],
+    "intuition": "Three independent doctors each right 70% of the time agree correctly 78.4% of the time—crowd wisdom works ONLY when members make independent mistakes!",
+    "howItWorks": "For majority probability, sum binomial terms with k > L/2. For combining rules, apply each operation column-by-column per class and pick the argmax class. For stacking, assemble [pred₁, pred₂, …, pred_L] as the meta-input row paired with true label y.",
+    "whyUsed": "Boosts accuracy and stability beyond what any single model family can achieve alone.",
+    "whenToApply": "Majority voting probability, variance reduction, combining rules tables, bootstrap, and stacking problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "The majority is correct if *all three* are correct, or if *exactly two* are correct. Add these two probabilities. The classifiers are independent, so multiply inside each case.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "All three are correct: 0.7 × 0.7 × 0.7 = 0.343.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Exactly two are correct. One classifier is wrong, and it can be any of the three: 3 × 0.7² × 0.3 = 0.441.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Add them: 0.343 + 0.441 = 0.784.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The majority is correct with probability *0.784*, which is better than 0.7. With 11 classifiers, the value is 0.922. With 21 classifiers, it is 0.974.",
+      "result": "The majority is correct with probability 0.784, which is better than 0.7. With 11 classifiers, the value is 0.922. With 21 classifiers, it is 0.974."
+    }
+  ],
+  "conclusion": "The majority is correct with probability *0.784*, which is better than 0.7. With 11 classifiers, the value is 0.922. With 21 classifiers, it is 0.974.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Voters — Condorcet Ensemble Gain: Majority Vote of 3 Independent Learners",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Condorcet Ensemble Gain: Majority Vote of 3 Independent Learners.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+      "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+      "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "J4Wdy0Wc_xQ",
+    "title": "StatQuest: Random Forests Part 1 — Building & Evaluating",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+    "teaches": "Demonstrates bootstrap sampling, out-of-bag (OOB) error estimation, and majority-vote aggregation."
+  },
+  "workedExample": {
+    "title": "Majority Vote of 3 Independent Classifiers with p = 0.80",
+    "given": "Three independent classifiers each have individual accuracy p = 0.80.",
+    "required": "Find the probability that the majority vote (≥ 2 of 3 correct) is correct.",
+    "steps": [
+      {
+        "label": "Step 1: All 3 correct",
+        "detail": "P(3 right) = 0.8³ = 0.512."
+      },
+      {
+        "label": "Step 2: Exactly 2 correct",
+        "detail": "P(2 right) = C(3,2) × 0.8² × 0.2 = 3 × 0.64 × 0.2 = 0.384."
+      },
+      {
+        "label": "Step 3: Total majority accuracy",
+        "detail": "0.512 + 0.384 = 0.896 (89.6% — nearly +10% gain over 80%!)."
+      }
+    ],
+    "finalAnswer": "89.6% ensemble accuracy vs 80% individual accuracy.",
+    "explanation": "Warning: if p < 0.5 (worse than random), majority voting actually makes accuracy WORSE!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting the binomial coefficient 3 in 'exactly 2 of 3 correct' (there are 3 distinct pairs: {1,2}, {1,3}, {2,3})!",
+      "Training a stacking meta-model on in-sample predictions of overfit base learners instead of out-of-fold CV predictions (causes severe leakage!)."
+    ],
+    "examTips": [
+      "For the Product combining rule, spot any 0.0 score immediately—a single 0 wipes that class's product straight to 0!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on ensemble learning and look for What is the probability that the majority vote is correct?",
+    "approachSummary": "For majority probability, sum binomial terms with k > L/2. For combining rules, apply each operation column-by-column per class and pick the argmax class. For stacking, assemble [pred₁, pred₂, …, pred_L] as the meta-input row paired with true label y."
+  },
+  "practice": [
+    {
+      "id": "unit-5-majority-of-three-q1",
+      "difficulty": "beginner",
+      "question": "Each of 25 independent regression models has prediction variance 0.50. What is the variance of their simple average?",
+      "options": [
+        "0.50",
+        "0.10",
+        "0.02",
+        "12.5"
+      ],
+      "answerIndex": 2,
+      "hint": "Var(average) = σ² / L.",
+      "explanation": "0.50 / 25 = 0.02 (a 25× variance reduction!)."
+    },
+    {
+      "id": "unit-5-majority-of-three-q2",
+      "difficulty": "intermediate",
+      "question": "Three classifiers output scores for Class A: [0.9, 0.8, 0.0]. What do the Sum rule and Product rule give for Class A?",
+      "options": [
+        "Sum = 1.7, Product = 0.72",
+        "Sum = 1.7, Product = 0.0",
+        "Sum = 0.8, Product = 0.0",
+        "Sum = 0.9, Product = 0.72"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiply 0.9 × 0.8 × 0.0.",
+      "explanation": "Sum = 0.9 + 0.8 + 0.0 = 1.7, while Product = 0.0 (one veto zeroes out the product rule)."
+    },
+    {
+      "id": "unit-5-majority-of-three-q3",
+      "difficulty": "exam-level",
+      "question": "Why must level-1 base predictions for a Stacking meta-model be generated via out-of-fold cross-validation?",
+      "options": [
+        "To reduce CPU time",
+        "Because in-sample predictions make overfit base models look artificially perfect, causing the meta-model to trust the most overfit base learner",
+        "Stacking only works with K-Means",
+        "Because meta-models cannot accept 0/1 inputs"
+      ],
+      "answerIndex": 1,
+      "hint": "Imagine a depth-50 decision tree getting 100% training accuracy alongside a regularized logistic model at 88%.",
+      "explanation": "Out-of-fold predictions reflect true generalization behavior so the meta-model learns honest blending weights."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "ensemble-var",
+      "name": "Variance of L Independent Learners",
+      "latex": "\\mathbb{E}[\\bar{y}] = \\mathbb{E}[d_j], \\qquad \\mathrm{Var}(\\bar{y}) = \\frac{1}{L}\\,\\mathrm{Var}(d_j)",
+      "meaning": "Averaging L independent identically distributed predictors preserves bias while dividing variance by L."
+    },
+    {
+      "id": "ensemble-corr-var",
+      "name": "Variance of Correlated Ensemble Average",
+      "latex": "\\mathrm{Var}(\\bar{y}) = \\frac{1}{L^2}\\left[\\sum_{j=1}^{L} \\mathrm{Var}(d_j) + 2\\sum_{j < i} \\mathrm{Cov}(d_i, d_j)\\right] = \\rho\\,\\sigma^2 + \\frac{1 - \\rho}{L}\\,\\sigma^2",
+      "meaning": "Shows why diversity matters: the ρσ² floor cannot be averaged away by merely adding more correlated trees!"
+    },
+    {
+      "id": "majority-three",
+      "name": "Majority Vote Accuracy of 3 Independent Classifiers",
+      "latex": "P(\\text{majority right}) = p^3 + \\binom{3}{2}\\,p^2(1 - p) = 3p^2 - 2p^3",
+      "meaning": "Whenever p > 0.5, majority voting strictly improves accuracy (e.g., 0.70 → 0.784)."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "KNN Regression Prediction by Neighbour Averaging",
+      "path": "/problems/unit-05/knn-regression",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "2D K-Means Clustering Until Centroid Convergence (7 Points)",
+      "path": "/problems/unit-05/seven-points",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-05"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-5-bootstrap-six",
+      "slug": "bootstrap-six",
+      "unitSlug": "unit-05",
+      "title": "Bootstrap Sampling: Repeated vs Out-of-Bag Rows (6 Examples)",
+      "difficulty": "beginner",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/bootstrap-six"
+    },
+    {
+      "id": "unit-5-combining-rules",
+      "slug": "combining-rules",
+      "unitSlug": "unit-05",
+      "title": "Combining Classifier Scores: Sum, Median, Min, Max, Product & Weighted",
+      "difficulty": "exam-level",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/combining-rules"
+    },
+    {
+      "id": "unit-5-stacking-row",
+      "slug": "stacking-row",
+      "unitSlug": "unit-05",
+      "title": "Stacking Meta-Learner Training Row Construction",
+      "difficulty": "beginner",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/stacking-row"
+    },
+    {
+      "id": "unit-5-variance-of-average",
+      "slug": "variance-of-average",
+      "unitSlug": "unit-05",
+      "title": "Variance Reduction of Averaging L Independent Learners",
+      "difficulty": "beginner",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/variance-of-average"
+    }
+  ]
+}

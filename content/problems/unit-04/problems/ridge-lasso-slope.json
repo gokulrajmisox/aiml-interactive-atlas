@@ -1,0 +1,285 @@
+{
+  "id": "unit-4-ridge-lasso-slope",
+  "slug": "ridge-lasso-slope",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 19,
+  "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+  "originalTitle": "The slope for different values of λ",
+  "topicSlug": "regularisation",
+  "topicTitle": "Regularisation: Ridge & Lasso",
+  "lessonPath": "/learn/unit-4/regularisation",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 12,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute Ridge (L2) and Lasso (L1) regularized slopes across penalty strengths λ",
+      "Explain why Lasso soft-thresholding drives weak slopes to EXACT zero (feature selection) while Ridge shrinks proportionally",
+      "Connect λ to the bias-variance tradeoff (larger λ increases bias while reducing variance)"
+    ],
+    "prerequisites": [
+      "Ordinary Least Squares",
+      "Derivatives and absolute value"
+    ],
+    "realWorldRelevance": "Ridge and Lasso prevent overfitting in high-dimensional genomics, finance, and text models where thousands of features compete to fit noisy data."
+  },
+  "statement": {
+    "fullMarkdown": "For the experience and salary data, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. Find the slope with ridge and with lasso for λ = 0, 2, 10 and 12.",
+    "given": "For the experience and salary data, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10.",
+    "find": "Find the slope with ridge and with lasso for λ = 0, 2, 10 and 12.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Ridge regression adds an L2 squared penalty λ Σ wⱼ² to SSE, yielding smooth shrinkage (for centered 1D: w_ridge = S_xy / (S_xx + λ)). Lasso adds an L1 absolute penalty λ Σ |wⱼ|, yielding soft-thresholding that sets small weights to exact 0 whenever |S_xy| ≤ λ/2 (or λ depending on 1/2 factor).",
+    "terminology": [
+      {
+        "term": "Ridge (L2)",
+        "meaning": "Shrinks all weights smoothly toward 0 without eliminating them; keeps XᵀX + λI always invertible."
+      },
+      {
+        "term": "Lasso (L1)",
+        "meaning": "Produces sparse models by snapping small coefficients exactly to zero (automatic feature selection)."
+      },
+      {
+        "term": "Regularisation Parameter (λ ≥ 0)",
+        "meaning": "Controls penalty strength: λ = 0 recovers OLS; λ → ∞ forces w → 0."
+      }
+    ],
+    "intuition": "Geometrically, the L2 constraint is a smooth circle (tangents almost never land on an axis), while the L1 constraint is a sharp diamond whose corners sit RIGHT ON the axes (wⱼ = 0)!",
+    "howItWorks": "Verify the exact cost convention (with or without 1/2 on SSE), compute Ridge slope S_xy/(S_xx + λ), compute Lasso soft-thresholded slope max(0, |S_xy| − λ/2)/S_xx (with sign), and compare across λ values.",
+    "whyUsed": "Trades a small amount of bias for a major reduction in variance, stabilizing weights under collinearity.",
+    "whenToApply": "Regularisation calculation tables and L1 vs L2 conceptual comparison questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "For one feature, the slopes are:\n\n- Least squares: w₁ = 6 ÷ 10\n- Ridge: w₁ = 6 ÷ (10 + λ)\n- Lasso: w₁ = (6 − λ/2) ÷ 10, and 0 if this is negative",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Execute Step 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "Use the centred data, so that only the slope w is left. The error part of the cost has the derivative −2 × 6 + 2 × 10w.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Ridge",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "adds λw², with the derivative 2λw. Set the total to zero: −12 + 20w + 2λw = 0. So w = 6 ÷ (10 + λ).",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Lasso",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "adds λ|w|. For w > 0, its derivative is λ. Set the total to zero: −12 + 20w + λ = 0. So w = (6 − λ/2) ÷ 10.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "If the lasso result is negative, the best slope is 0.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| λ | Ridge slope | Lasso slope |\n| --- | --- | --- |\n| 0 | 6 ÷ 10 = 0.6 | 6 ÷ 10 = 0.6 |\n| 2 | 6 ÷ 12 = 0.5 | (6 − 1) ÷ 10 = 0.5 |\n| 10 | 6 ÷ 20 = 0.3 | (6 − 5) ÷ 10 = 0.1 |\n| 12 | 6 ÷ 22 = 0.27 | (6 − 6) ÷ 10 = 0 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Ridge divides by a larger number, so the slope becomes *smaller but never 0*. Lasso subtracts, so the slope becomes *exactly 0* at λ = 12.",
+      "result": "Ridge divides by a larger number, so the slope becomes smaller but never 0. Lasso subtracts, so the slope becomes exactly 0 at λ = 12."
+    }
+  ],
+  "conclusion": "Ridge divides by a larger number, so the slope becomes *smaller but never 0*. Lasso subtracts, so the slope becomes *exactly 0* at λ = 12.",
+  "diagram": {
+    "kind": "ridge-lasso",
+    "title": "Plot — Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ.",
+    "barData": [
+      {
+        "label": "0",
+        "value": 6
+      },
+      {
+        "label": "2",
+        "value": 6
+      },
+      {
+        "label": "10",
+        "value": 6
+      },
+      {
+        "label": "12",
+        "value": 6
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+      "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+      "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+      "type": "diagram",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "Xm2C_gTAl8c",
+    "title": "Ridge vs Lasso Regression, Visualized",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",
+    "teaches": "Shows geometrically why L1 (Lasso) shrinks weak slopes to exact zero while L2 (Ridge) shrinks smoothly."
+  },
+  "workedExample": {
+    "title": "Ridge vs Lasso Slope for S_xy = 8, S_xx = 10 at λ = 0, 6, 20",
+    "given": "Centered data with S_xy = 8, S_xx = 10. Ridge cost = SSE + λw² (so w_ridge = S_xy/(S_xx + λ)); Lasso cost = SSE + λ|w| (so w_lasso = max(0, S_xy − λ/2) / S_xx).",
+    "required": "Compute w_ridge and w_lasso for λ = 0, 6, and 20.",
+    "steps": [
+      {
+        "label": "At λ = 0 (OLS)",
+        "detail": "w_ridge = 8/10 = 0.80; w_lasso = 8/10 = 0.80."
+      },
+      {
+        "label": "At λ = 6",
+        "detail": "w_ridge = 8/(10 + 6) = 0.50; w_lasso = (8 − 3)/10 = 0.50."
+      },
+      {
+        "label": "At λ = 20",
+        "detail": "w_ridge = 8/(10 + 20) = 0.267 (still non-zero!); w_lasso = max(0, 8 − 10)/10 = 0.00 (exact zero!)."
+      }
+    ],
+    "finalAnswer": "At λ = 20, Ridge shrinks w to 0.267 while Lasso zeroes it out completely (0.00).",
+    "explanation": "Notice we NEVER penalize the intercept w₀—only feature slopes w₁..w_d."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Penalizing the intercept w₀ (penalizing w₀ just biases the baseline mean downward!).",
+      "Forgetting to standardize features before applying Ridge/Lasso—different feature scales distort the penalty unfairly."
+    ],
+    "examTips": [
+      "Check λ = 0 first: both Ridge and Lasso MUST equal the plain OLS slope at λ = 0."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on regularisation: ridge & lasso and look for Find the slope with ridge and with lasso for λ = 0, 2, 10 and 12.",
+    "approachSummary": "Verify the exact cost convention (with or without 1/2 on SSE), compute Ridge slope S_xy/(S_xx + λ), compute Lasso soft-thresholded slope max(0, |S_xy| − λ/2)/S_xx (with sign), and compare across λ values."
+  },
+  "practice": [
+    {
+      "id": "unit-4-ridge-lasso-slope-q1",
+      "difficulty": "beginner",
+      "question": "Which regularisation method can shrink irrelevant feature weights to EXACT zero for automatic feature selection?",
+      "options": [
+        "Ridge (L2)",
+        "Lasso (L1)",
+        "Ordinary Least Squares",
+        "Unregularized Gradient Descent"
+      ],
+      "answerIndex": 1,
+      "hint": "Think of the diamond-shaped L1 constraint region with sharp corners on the axes.",
+      "explanation": "Lasso (L1) uses |wⱼ|, whose corner at wⱼ = 0 snaps weak coefficients to exact zero."
+    },
+    {
+      "id": "unit-4-ridge-lasso-slope-q2",
+      "difficulty": "intermediate",
+      "question": "What happens to Ridge regression as λ → 0 and as λ → ∞?",
+      "options": [
+        "λ → 0 gives w → 0; λ → ∞ gives OLS",
+        "λ → 0 recovers OLS; λ → ∞ shrinks all slopes toward 0 (high bias, low variance)",
+        "Both limits give OLS",
+        "Ridge diverges at λ = 0"
+      ],
+      "answerIndex": 1,
+      "hint": "Look at w_ridge = S_xy / (S_xx + λ).",
+      "explanation": "At λ = 0 the penalty disappears (OLS); as λ → ∞ the penalty dominates and pushes all slopes to 0."
+    },
+    {
+      "id": "unit-4-ridge-lasso-slope-q3",
+      "difficulty": "exam-level",
+      "question": "How is Ridge regression connected to Bayesian Linear Regression?",
+      "options": [
+        "No connection",
+        "Ridge MAP estimate is mathematically identical to Bayesian linear regression with a zero-mean Gaussian prior on weights, where λ = σ² / σ_w²",
+        "Ridge corresponds to a uniform prior",
+        "Ridge corresponds to a Laplace prior (that's Lasso!)"
+      ],
+      "answerIndex": 1,
+      "hint": "Take the negative log of a Gaussian prior exp(−w² / (2σ_w²)).",
+      "explanation": "A Gaussian prior yields an L2 quadratic penalty (Ridge) with λ = σ²/σ_w², whereas a Laplace prior yields an L1 penalty (Lasso)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "ridge-cost",
+      "name": "Ridge Regression (L2) Objective & Closed Form",
+      "latex": "J_{\\text{Ridge}}(\\mathbf{w}) = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2 + \\lambda \\sum_{j=1}^{d} w_j^2, \\qquad \\mathbf{w} = (\\mathbf{X}^T\\mathbf{X} + \\lambda \\mathbf{I})^{-1}\\mathbf{X}^T\\mathbf{y}",
+      "meaning": "Shrinks all slopes proportionally without setting them to exact zero and guarantees invertibility even under collinearity."
+    },
+    {
+      "id": "lasso-cost",
+      "name": "Lasso Regression (L1) Objective",
+      "latex": "J_{\\text{Lasso}}(\\mathbf{w}) = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2 + \\lambda \\sum_{j=1}^{d} \\lvert w_j \\rvert",
+      "meaning": "Performs built-in feature selection by snapping weak weights cleanly to exact zero when λ is large enough."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Naive Bayes Classification on the 14-Day Play Tennis Dataset",
+      "path": "/problems/unit-04/play-tennis-bayes",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+      "path": "/problems/unit-04/salary-least-squares",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    },
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": "unit-4-play-tennis-bayes",
+  "slug": "play-tennis-bayes",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 18,
+  "title": "Naive Bayes Classification on the 14-Day Play Tennis Dataset",
+  "originalTitle": "play tennis bayes",
+  "topicSlug": "naive-bayes",
+  "topicTitle": "Naive Bayes",
+  "lessonPath": "/learn/unit-4/naive-bayes",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 15,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute class priors P(y) and conditional feature likelihoods P(xⱼ | y) from frequency tables",
+      "Multiply P(y) ∏ P(xⱼ | y) for each class and normalize to get posterior probabilities",
+      "Apply Laplace (add-one) smoothing (count + 1) / (class total + V) to prevent zero-frequency wipe-outs"
+    ],
+    "prerequisites": [
+      "Bayes' rule",
+      "Conditional independence"
+    ],
+    "realWorldRelevance": "Naive Bayes remains a blazingly fast baseline for spam filtering, sentiment classification, medical triage, and document categorization."
+  },
+  "statement": {
+    "fullMarkdown": "The table shows 14 days, and if a person played tennis on each day. Today is *sunny and cool, with high humidity and strong wind*. Will the person play?\n\n| Day | Outlook | Temperature | Humidity | Wind | Play |\n| --- | --- | --- | --- | --- | --- |\n| 1 | Sunny | Hot | High | Weak | No |\n| 2 | Sunny | Hot | High | Strong | No |\n| 3 | Overcast | Hot | High | Weak | Yes |\n| 4 | Rain | Mild | High | Weak | Yes |\n| 5 | Rain | Cool | Normal | Weak | Yes |\n| 6 | Rain | Cool | Normal | Strong | No |\n| 7 | Overcast | Cool | Normal | Strong | Yes |\n| 8 | Sunny | Mild | High | Weak | No |\n| 9 | Sunny | Cool | Normal | Weak | Yes |\n| 10 | Rain | Mild | Normal | Weak | Yes |\n| 11 | Sunny | Mild | Normal | Strong | Yes |\n| 12 | Overcast | Mild | High | Strong | Yes |\n| 13 | Overcast | Hot | Normal | Weak | Yes |\n| 14 | Rain | Mild | High | Strong | No |",
+    "given": "The table shows 14 days, and if a person played tennis on each day. Today is sunny and cool, with high humidity and strong wind. Outlook Humidity Play --- --- --- Sunny High No 2 Hot Strong Overcast High Yes 4 Mild Weak Rain Normal Yes 6 Cool Strong Overcast Normal Yes 8 Mild Weak Sunny Normal Yes 10 Mild Weak Sunny Normal Yes 12 Mild Strong Overcast Normal Yes 14 Mild Strong",
+    "find": "Will the person play?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Naive Bayes classifies x = (x₁, …, x_d) by applying Bayes' rule under the 'naive' conditional independence assumption that features are independent given the class y: P(y | x) ∝ P(y) ∏_{j=1}^d P(xⱼ | y). Laplace smoothing adds +1 to every numerator and +V (number of distinct values of feature j) to the denominator so unseen feature-class pairs never multiply the product to 0.",
+    "terminology": [
+      {
+        "term": "Conditional Independence Assumption",
+        "meaning": "P(x₁, …, x_d | y) = ∏ P(xⱼ | y) — drastically reduces parameter count."
+      },
+      {
+        "term": "Zero-Frequency Problem",
+        "meaning": "One 0 count in ∏ P(xⱼ | y) wipes out the entire class score regardless of other strong features."
+      },
+      {
+        "term": "Laplace Smoothing",
+        "meaning": "P(xⱼ | y) = (count(xⱼ, y) + 1) / (count(y) + Vⱼ)."
+      }
+    ],
+    "intuition": "Think of each feature casting an independent likelihood multiplier for Yes vs No; Laplace smoothing puts one 'imaginary vote' into every category bucket so no bucket can ever hit exact zero.",
+    "howItWorks": "1) Count class totals and compute priors P(Yes), P(No). 2) For each query feature, tally P(xⱼ | Yes) and P(xⱼ | No) (using Laplace smoothing if any count is 0). 3) Multiply prior × all likelihoods per class. 4) Pick higher score (and normalize by their sum for exact probabilities).",
+    "whyUsed": "Requires tiny training data, trains in a single linear pass O(nd), and works surprisingly well even when features are mildly correlated.",
+    "whenToApply": "Play Tennis classification tables, text/spam classification, and Laplace smoothing calculations."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "1. Find the *prior* of each class.\n2. Find the *likelihood* of each feature value in each class by counting.\n3. *Multiply* the prior and the likelihoods.\n4. Choose the class with the larger product.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Priors",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "9 days are Yes and 5 are No. So P(Yes) = 9/14 and P(No) = 5/14.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Likelihoods",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Count each value in each class.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Feature | P(value | Yes) | P(value | No) |\n| --- | --- | --- |\n| Outlook = Sunny | 2/9 | 3/5 |\n| Temperature = Cool | 3/9 | 1/5 |\n| Humidity = High | 3/9 | 4/5 |\n| Wind = Strong | 3/9 | 3/5 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Multiply for Yes. 9/14 × 2/9 × 3/9 × 3/9 × 3/9 = 0.0053",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "3. *Multiply for Yes.* 9/14 × 2/9 × 3/9 × 3/9 × 3/9 = 0.0053.\n4. *Multiply for No.* 5/14 × 3/5 × 1/5 × 4/5 × 3/5 = 0.0206.\n5. *Choose.* 0.0206 is larger, so the class is No.\n6. *Normalise* to get a probability: P(No) = 0.0206 ÷ (0.0053 + 0.0206) = 0.795.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The prediction is *No, do not play*, with probability *0.795*, or about 0.80. Try other days in the figure.",
+      "result": "The prediction is No, do not play, with probability 0.795, or about 0.80. Try other days in the figure."
+    }
+  ],
+  "conclusion": "The prediction is *No, do not play*, with probability *0.795*, or about 0.80. Try other days in the figure.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Naive Bayes — Naive Bayes Classification on the 14-Day Play Tennis Dataset",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Naive Bayes Classification on the 14-Day Play Tennis Dataset.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+      "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+      "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "O2L2Uv9pdDA",
+    "title": "Naive Bayes, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=O2L2Uv9pdDA",
+    "teaches": "Computes conditional feature likelihoods, class priors, and Laplace smoothing to avoid zero probabilities."
+  },
+  "workedExample": {
+    "title": "Laplace Smoothing for a 3-Valued Feature",
+    "given": "Feature Weather ∈ {Sunny, Overcast, Rain} (V = 3 values). In 5 'No' days, Sunny appears 3 times, Rain appears 2 times, Overcast appears 0 times.",
+    "required": "Compute smoothed P(Weather | No) for all three values and verify they sum to 1.",
+    "steps": [
+      {
+        "label": "Step 1: Denominator",
+        "detail": "Class total + V = 5 + 3 = 8."
+      },
+      {
+        "label": "Step 2: Smoothed probabilities",
+        "detail": "P(Sunny | No) = (3+1)/8 = 4/8; P(Rain | No) = (2+1)/8 = 3/8; P(Overcast | No) = (0+1)/8 = 1/8."
+      },
+      {
+        "label": "Step 3: Sum check",
+        "detail": "4/8 + 3/8 + 1/8 = 8/8 = 1.00!"
+      }
+    ],
+    "finalAnswer": "P(Overcast | No) moves from 0 to 1/8 = 0.125, and the distribution remains valid (sums to 1).",
+    "explanation": "Adding +V to the denominator guarantees probabilities remain normalized to 1 after adding +1 to each of the V counts."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Adding +1 to the numerator without adding +V (number of distinct values of THAT feature) to the denominator!",
+      "Forgetting to multiply by the class prior P(y) along with the feature likelihoods.",
+      "Comparing unnormalized scores as if they were final probabilities without dividing by (Score_Yes + Score_No)."
+    ],
+    "examTips": [
+      "Always verify your smoothed probabilities for a feature sum to 1 across its V values!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on naive bayes and look for Will the person play?",
+    "approachSummary": "1) Count class totals and compute priors P(Yes), P(No). 2) For each query feature, tally P(xⱼ | Yes) and P(xⱼ | No) (using Laplace smoothing if any count is 0). 3) Multiply prior × all likelihoods per class. 4) Pick higher score (and normalize by their sum for exact probabilities)."
+  },
+  "practice": [
+    {
+      "id": "unit-4-play-tennis-bayes-q1",
+      "difficulty": "beginner",
+      "question": "Why is Naive Bayes called 'naive'?",
+      "options": [
+        "It cannot classify text",
+        "It assumes all features are conditionally independent given the class label",
+        "It ignores class priors",
+        "It uses only 1 feature"
+      ],
+      "answerIndex": 1,
+      "hint": "Look at how P(x₁, x₂, …, x_d | y) factors.",
+      "explanation": "Real features (like humidity and rain) are often correlated, yet Naive Bayes naively multiplies their individual conditional probabilities."
+    },
+    {
+      "id": "unit-4-play-tennis-bayes-q2",
+      "difficulty": "intermediate",
+      "question": "Feature Colour has 4 possible values. In 6 'Buy' rows, Green occurs 0 times. What is Laplace-smoothed P(Green | Buy)?",
+      "options": [
+        "0 / 6 = 0",
+        "1 / 6 = 0.167",
+        "1 / 10 = 0.10",
+        "1 / 7 = 0.143"
+      ],
+      "answerIndex": 2,
+      "hint": "(count + 1) / (class total + V) with V = 4.",
+      "explanation": "(0 + 1) / (6 + 4) = 1 / 10 = 0.10."
+    },
+    {
+      "id": "unit-4-play-tennis-bayes-q3",
+      "difficulty": "exam-level",
+      "question": "Unnormalized Naive Bayes scores for a query are Score(Yes) = 0.0053 and Score(No) = 0.0206. What is the normalized posterior P(No | x)?",
+      "options": [
+        "0.0206",
+        "0.795",
+        "0.205",
+        "0.979"
+      ],
+      "answerIndex": 1,
+      "hint": "Divide Score(No) by Score(Yes) + Score(No).",
+      "explanation": "0.0206 / (0.0053 + 0.0206) = 0.0206 / 0.0259 ≈ 0.795 (79.5%)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "naive-bayes",
+      "name": "Naive Bayes Decision Rule",
+      "latex": "\\hat{y} = \\arg\\max_{y} \\; P(y) \\prod_{j=1}^{d} P(x_j \\mid y)",
+      "meaning": "Multiplies class prior by per-feature likelihoods under conditional independence and picks the highest-scoring class."
+    },
+    {
+      "id": "laplace-smooth",
+      "name": "Laplace (Add-One) Smoothing",
+      "latex": "P(x_j \\mid y) = \\frac{\\text{count}(x_j, y) + 1}{\\text{count}(y) + V_j}",
+      "meaning": "Prevents a single zero count from collapsing an entire Naive Bayes product to 0 while preserving ∑ P = 1."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Deriving the 36.8% Out-of-Bag (OOB) Sample Fraction (1/e)",
+      "path": "/problems/unit-04/oob-share",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+      "path": "/problems/unit-04/ridge-lasso-slope",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-laplace",
+      "slug": "laplace",
+      "unitSlug": "unit-04",
+      "title": "Laplace (Add-One) Smoothing for Zero-Frequency Features",
+      "difficulty": "beginner",
+      "topicTitle": "Naive Bayes",
+      "path": "/problems/unit-04/laplace"
+    },
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    }
+  ]
+}

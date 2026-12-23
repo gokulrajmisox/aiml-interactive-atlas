@@ -1,0 +1,271 @@
+{
+  "id": "unit-1-timetable",
+  "slug": "timetable",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 37,
+  "title": "University Timetable Scheduling as a CSP",
+  "originalTitle": "Timetable scheduling as a CSP",
+  "topicSlug": "constraint-satisfaction",
+  "topicTitle": "Constraint Satisfaction Problems",
+  "lessonPath": "/learn/unit-1/constraint-satisfaction",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Formulate real-world scheduling and colouring tasks as a CSP triple (X, D, C)",
+      "Draw the constraint graph linking variables that share a binary constraint",
+      "Assign values sequentially while checking consistency with all previously assigned neighbors"
+    ],
+    "prerequisites": [
+      "Graph vertices and edges",
+      "Basic set notation"
+    ],
+    "realWorldRelevance": "CSP formulations solve exam timetabling, CPU register allocation, airline crew rostering, radio-frequency assignment, and Sudoku/logic puzzles."
+  },
+  "statement": {
+    "fullMarkdown": "Put AI, ML, DB, OS and CN into the time slots 9, 10 and 11. The constraints are:\n\n- *Same teacher or students*: AI ≠ ML, AI ≠ DB, ML ≠ DB, ML ≠ OS, DB ≠ CN and OS ≠ CN\n- *Order*: AI < OS\n- *Teacher not free*: ML ≠ 9",
+    "given": "The constraints are: - Same teacher or students: AI ≠ ML, AI ≠ DB, ML ≠ DB, ML ≠ OS, DB ≠ CN and OS ≠ CN - Order: AI < OS - Teacher not free: ML ≠ 9",
+    "find": "Put AI, ML, DB, OS and CN into the time slots 9, 10 and 11.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A Constraint Satisfaction Problem (CSP) is defined by a triple (X, D, C): variables X = {X₁, …, Xₙ}, finite domains D = {D₁, …, Dₙ}, and constraints C specifying allowed combinations of values.",
+    "terminology": [
+      {
+        "term": "Variables (X)",
+        "meaning": "Entities that need values (e.g., regions WA, NT, SA or courses AI, ML, DB)."
+      },
+      {
+        "term": "Domains (D)",
+        "meaning": "Set of candidate values each variable can take (e.g., {Red, Green, Blue})."
+      },
+      {
+        "term": "Constraints (C)",
+        "meaning": "Rules restricting simultaneous assignments (e.g., WA ≠ NT)."
+      },
+      {
+        "term": "Constraint Graph",
+        "meaning": "Undirected graph where nodes are variables and edges represent binary constraints."
+      }
+    ],
+    "intuition": "Instead of treating a state as an opaque black box like BFS does, a CSP exposes the variables and rules so the solver can detect clashes immediately and eliminate dead values early.",
+    "howItWorks": "List X, D, and C explicitly, draw the constraint graph, and assign variables one by one ensuring no edge links two equal/conflicting values.",
+    "whyUsed": "Exploiting factored variable structure reduces search trees from millions of blind states to a handful of constrained assignments.",
+    "whenToApply": "Use for map colouring, course/exam timetabling, resource allocation, and N-queens problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "First use the *unary* and *order* constraints to delete values. Then use the ≠ constraints.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Order",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "AI is before OS. So AI cannot be 11, and OS cannot be 9.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Teacher not free",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "ML cannot be 9. So ML is 10 or 11.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "AI, ML and DB must all be different. So they use all three slots.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Try AI = 9 and ML = 10. Then DB = 11.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Step 6 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "OS cannot be 9, and it cannot be 10 because ML is at 10. So OS = 11. This is after AI, so the order is correct.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Step 7 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "CN must be different from DB (11) and OS (11). So CN is 9 or 10. Choose CN = 9.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 8,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "One solution is *AI = 9, ML = 10, DB = 11, OS = 11 and CN = 9*.",
+      "result": "One solution is AI = 9, ML = 10, DB = 11, OS = 11 and CN = 9."
+    }
+  ],
+  "conclusion": "One solution is *AI = 9, ML = 10, DB = 11, OS = 11 and CN = 9*.",
+  "diagram": {
+    "kind": "csp-graph",
+    "title": "Csp — University Timetable Scheduling as a CSP",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in University Timetable Scheduling as a CSP.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "3-Colouring a 4-Region Map (A, B, C, D)",
+    "given": "Regions A, B, C, D with borders A–B, A–C, B–C, B–D, C–D. Available colours: {Red, Green, Blue}.",
+    "required": "Formulate as a CSP and find a valid colouring.",
+    "steps": [
+      {
+        "label": "Step 1: Define (X, D, C)",
+        "detail": "X = {A, B, C, D}, Dᵢ = {R, G, B}, C = {A≠B, A≠C, B≠C, B≠D, C≠D}."
+      },
+      {
+        "label": "Step 2: Assign highest-degree variables first",
+        "detail": "B and C each have degree 3. Set B = Red, then C = Green (since C ≠ B)."
+      },
+      {
+        "label": "Step 3: Assign A and D",
+        "detail": "A borders B(Red) and C(Green) → forced A = Blue. D borders B(Red) and C(Green) → forced D = Blue."
+      },
+      {
+        "label": "Step 4: Verify all 5 edges",
+        "detail": "A(B)≠B(R), A(B)≠C(G), B(R)≠C(G), B(R)≠D(B), C(G)≠D(B). All constraints satisfied!"
+      }
+    ],
+    "finalAnswer": "A = Blue, B = Red, C = Green, D = Blue.",
+    "explanation": "Because A and D do not share a border, they can safely reuse the same colour Blue."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Missing an adjacency edge when translating a map or schedule into constraints C.",
+      "Forgetting to state Domains D explicitly in the CSP triple (X, D, C)."
+    ],
+    "examTips": [
+      "Always begin CSP solutions with three clear bullet points: Variables X, Domains D, Constraints C.",
+      "Check if the constraint graph contains a clique of size k (e.g., a triangle needs at least 3 colours/time slots)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on constraint satisfaction problems and look for Put AI, ML, DB, OS and CN into the time slots 9, 10 and 11.",
+    "approachSummary": "List X, D, and C explicitly, draw the constraint graph, and assign variables one by one ensuring no edge links two equal/conflicting values."
+  },
+  "practice": [
+    {
+      "id": "unit-1-timetable-q1",
+      "difficulty": "beginner",
+      "question": "In the Australia map-colouring CSP, why does Tasmania (T) never cause backtracking?",
+      "options": [
+        "It has 5 colours",
+        "It is an isolated vertex with zero bordering constraints to the mainland",
+        "It must always be Red",
+        "It is assigned last automatically"
+      ],
+      "answerIndex": 1,
+      "hint": "Tasmania is an island!",
+      "explanation": "Because T shares no edges with WA, NT, SA, Q, NSW, or V, any colour in its domain works independently."
+    },
+    {
+      "id": "unit-1-timetable-q2",
+      "difficulty": "intermediate",
+      "question": "Four courses form a complete graph K₄ where every pair shares students. What is the minimum number of exam time slots required?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 2,
+      "hint": "Every course conflicts with all three others.",
+      "explanation": "A clique of size 4 requires 4 distinct time slots because no two courses can share a slot."
+    },
+    {
+      "id": "unit-1-timetable-q3",
+      "difficulty": "exam-level",
+      "question": "Why is backtracking search for CSPs commutative (variable assignment order does not change whether a solution exists)?",
+      "options": [
+        "All constraints are symmetric and check the final set of assignments regardless of the order variables were set",
+        "Because domains are infinite",
+        "Because every CSP has only one solution",
+        "Because BFS is used internally"
+      ],
+      "answerIndex": 0,
+      "hint": "Does {WA=R, NT=G} equal {NT=G, WA=R}?",
+      "explanation": "Assigning X=a then Y=b reaches the identical partial state as Y=b then X=a, so CSP solvers only branch on ONE unassigned variable per node instead of all n variables."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Endgame Game Tree Analysis: Tic-Tac-Toe",
+      "path": "/problems/unit-01/tic-tac-toe",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Cryptarithmetic CSP: TO + GO = OUT",
+      "path": "/problems/unit-01/to-go",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-ac3-chain",
+      "slug": "ac3-chain",
+      "unitSlug": "unit-01",
+      "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/ac3-chain"
+    },
+    {
+      "id": "unit-1-arc-greater",
+      "slug": "arc-greater",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Inequality Constraint (X > Y)",
+      "difficulty": "beginner",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-greater"
+    },
+    {
+      "id": "unit-1-arc-square",
+      "slug": "arc-square",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Functional Constraint (Y = X²)",
+      "difficulty": "intermediate",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-square"
+    },
+    {
+      "id": "unit-1-base-ball",
+      "slug": "base-ball",
+      "unitSlug": "unit-01",
+      "title": "Cryptarithmetic CSP: BASE + BALL = GAMES",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/base-ball"
+    }
+  ]
+}
