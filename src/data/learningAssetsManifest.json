@@ -1,0 +1,1632 @@
+{
+  "generatedAt": "2026-12-23T18:55:44.786Z",
+  "totalDownloadedAssets": 25,
+  "countsByType": {
+    "image": 4,
+    "gif": 8,
+    "diagram": 13
+  },
+  "assets": [
+    {
+      "id": "turing-portrait",
+      "subject": "artificial-intelligence",
+      "type": "image",
+      "src": "/learning-assets/artificial-intelligence/images/alan-turing.jpg",
+      "sizeBytes": 217374,
+      "alt": "Photograph of Alan Turing, pioneer of artificial intelligence and the Turing test",
+      "caption": "Alan Turing (1912–1954), who framed 'Can machines think?' and proposed the imitation game in 1950.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg",
+      "creator": "Possibly Arthur Reginald Chaffin (1893-1954)",
+      "license": "Public domain"
+    },
+    {
+      "id": "asimo-robot",
+      "subject": "robotics",
+      "type": "image",
+      "src": "/learning-assets/robotics/images/humanoid-robot-asimo.jpg",
+      "sizeBytes": 168538,
+      "alt": "Honda ASIMO humanoid robot demonstrating embodied perception and actuation",
+      "caption": "Embodied intelligent agent: sensors perceive the environment while actuators execute planned physical actions.",
+      "placement": "concept-explanation",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASIMO_4.28.11.jpg",
+      "creator": "Vanillase",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "astar-gif",
+      "subject": "search-algorithms",
+      "type": "gif",
+      "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+      "sizeBytes": 50907,
+      "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+      "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Astar_progress_animation.gif",
+      "creator": "Subh83",
+      "license": "CC BY 3.0"
+    },
+    {
+      "id": "bfs-gif",
+      "subject": "search-algorithms",
+      "type": "gif",
+      "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+      "sizeBytes": 13445,
+      "alt": "Animated Breadth-First Search traversing a tree level by level",
+      "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breadth-First-Search-Algorithm.gif",
+      "creator": "Mre",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "dfs-gif",
+      "subject": "search-algorithms",
+      "type": "gif",
+      "src": "/learning-assets/search-algorithms/gifs/dfs-traversal.gif",
+      "sizeBytes": 13447,
+      "alt": "Animated Depth-First Search descending deep into branches before backtracking",
+      "caption": "Depth-First Search (DFS) plunges down one branch to a leaf before backtracking.",
+      "placement": "concept-explanation",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Depth-First-Search.gif",
+      "creator": "Mre",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "eight-queens-gif",
+      "subject": "search-algorithms",
+      "type": "gif",
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "sizeBytes": 935519,
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight-queens-animation.gif",
+      "creator": "Hsilgneymerej",
+      "license": "Public domain"
+    },
+    {
+      "id": "deep-blue-photo",
+      "subject": "gaming-ai",
+      "type": "image",
+      "src": "/learning-assets/gaming-ai/images/ibm-deep-blue.jpg",
+      "sizeBytes": 97206,
+      "alt": "IBM Deep Blue chess supercomputer on display",
+      "caption": "IBM Deep Blue (1997) evaluated 200 million chess positions per second using alpha-beta pruning.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
+      "creator": "James the photographer",
+      "license": "CC BY 2.0"
+    },
+    {
+      "id": "minimax-diagram",
+      "subject": "gaming-ai",
+      "type": "diagram",
+      "src": "/learning-assets/gaming-ai/diagrams/alpha-beta-pruning.png",
+      "sizeBytes": 71946,
+      "alt": "Alpha-beta pruning game tree diagram showing pruned branches",
+      "caption": "Alpha-beta pruning cuts off subtrees that cannot improve the current player's guaranteed score.",
+      "placement": "concept-explanation",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AB_pruning.svg",
+      "creator": "Jez9999 at English Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "bayes-net-diagram",
+      "subject": "probability-logic",
+      "type": "diagram",
+      "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+      "sizeBytes": 22787,
+      "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+      "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+      "creator": "AnAj",
+      "license": "Public domain"
+    },
+    {
+      "id": "normal-dist-diagram",
+      "subject": "probability-logic",
+      "type": "diagram",
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "sizeBytes": 38045,
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+      "creator": "M. W. Toews",
+      "license": "CC BY 2.5"
+    },
+    {
+      "id": "monte-carlo-gif",
+      "subject": "probability-logic",
+      "type": "gif",
+      "src": "/learning-assets/probability-logic/gifs/monte-carlo-sampling.gif",
+      "sizeBytes": 487427,
+      "alt": "Animated Monte Carlo random sampling estimating an area ratio",
+      "caption": "Approximate inference via random sampling: estimates converge as the sample count grows.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pi_30K.gif",
+      "creator": "nicoguaro",
+      "license": "CC BY 3.0"
+    },
+    {
+      "id": "venn-logic-diagram",
+      "subject": "probability-logic",
+      "type": "diagram",
+      "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+      "sizeBytes": 52380,
+      "alt": "Venn diagram illustrating logical intersection A and B",
+      "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venn_A_intersect_B.svg",
+      "creator": "Cepheus",
+      "license": "Public domain"
+    },
+    {
+      "id": "gradient-descent-gif",
+      "subject": "machine-learning",
+      "type": "gif",
+      "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+      "sizeBytes": 89275,
+      "alt": "Gradient descent steps descending contour rings toward a local minimum",
+      "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gradient_descent.svg",
+      "creator": "Zerodamage",
+      "license": "Public domain"
+    },
+    {
+      "id": "linear-regression-diagram",
+      "subject": "machine-learning",
+      "type": "diagram",
+      "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+      "sizeBytes": 29138,
+      "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+      "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+      "creator": "Sewaqu",
+      "license": "Public domain"
+    },
+    {
+      "id": "overfitting-diagram",
+      "subject": "machine-learning",
+      "type": "diagram",
+      "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+      "sizeBytes": 109257,
+      "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+      "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+      "creator": "Chabacano",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "svm-margin-diagram",
+      "subject": "supervised-learning",
+      "type": "diagram",
+      "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+      "sizeBytes": 107523,
+      "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+      "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+      "creator": "Larhmam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "sigmoid-diagram",
+      "subject": "supervised-learning",
+      "type": "diagram",
+      "src": "/learning-assets/supervised-learning/diagrams/logistic-sigmoid.png",
+      "sizeBytes": 23277,
+      "alt": "Standard logistic sigmoid S-curve mapping real values to probabilities between 0 and 1",
+      "caption": "The logistic sigmoid squashes any linear score z = wᵀx + b cleanly into a probability in (0, 1).",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logistic-curve.svg",
+      "creator": "Qef ( talk )",
+      "license": "Public domain"
+    },
+    {
+      "id": "decision-tree-diagram",
+      "subject": "supervised-learning",
+      "type": "diagram",
+      "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+      "sizeBytes": 7565,
+      "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+      "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+      "creator": "Stephen Milborrow",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "roc-curve-diagram",
+      "subject": "supervised-learning",
+      "type": "diagram",
+      "src": "/learning-assets/supervised-learning/diagrams/roc-auc-curve.png",
+      "sizeBytes": 114085,
+      "alt": "ROC curve plotting true positive rate against false positive rate across thresholds",
+      "caption": "ROC curves visualize the precision/recall and sensitivity/specificity tradeoff across every decision threshold.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roc_curve.svg",
+      "creator": "cmglee, MartinThoma",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "neural-network-diagram",
+      "subject": "deep-learning",
+      "type": "diagram",
+      "src": "/learning-assets/deep-learning/diagrams/neural-network-layers.png",
+      "sizeBytes": 132465,
+      "alt": "Multi-layer artificial neural network diagram showing input, hidden, and output layers",
+      "caption": "A feedforward neural network transforms raw inputs through weighted hidden layers into predictions.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg",
+      "creator": "Glosser.ca",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "kmeans-gif",
+      "subject": "unsupervised-rl",
+      "type": "gif",
+      "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+      "sizeBytes": 511095,
+      "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+      "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-means_convergence.gif",
+      "creator": "Chire",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "knn-diagram",
+      "subject": "unsupervised-rl",
+      "type": "diagram",
+      "src": "/learning-assets/unsupervised-rl/diagrams/knn-classification.png",
+      "sizeBytes": 31324,
+      "alt": "K-nearest neighbours diagram showing classification changing between k=3 and k=5",
+      "caption": "K-nearest neighbours classifies a query point by majority vote among its K closest training neighbours.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KnnClassification.svg",
+      "creator": "Natana Jadri AnAj",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "em-gmm-gif",
+      "subject": "unsupervised-rl",
+      "type": "gif",
+      "src": "/learning-assets/unsupervised-rl/gifs/em-gaussian-mixture.gif",
+      "sizeBytes": 116206,
+      "alt": "Animated Expectation-Maximization algorithm fitting two Gaussian ellipses to Old Faithful data",
+      "caption": "Expectation-Maximization (EM) iteratively refines Gaussian Mixture ellipses on the Old Faithful dataset.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM_Clustering_of_Old_Faithful_data.gif",
+      "creator": "Chire",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "rl-loop-diagram",
+      "subject": "unsupervised-rl",
+      "type": "diagram",
+      "src": "/learning-assets/unsupervised-rl/diagrams/reinforcement-learning-loop.png",
+      "sizeBytes": 62962,
+      "alt": "Reinforcement learning agent-environment feedback loop with states, actions, and rewards",
+      "caption": "Agent–Environment interaction loop: actions change the environment state and yield scalar rewards.",
+      "placement": "introduction",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg",
+      "creator": "Megajuice",
+      "license": "CC0"
+    },
+    {
+      "id": "ibm-quantum-photo",
+      "subject": "quantum-computing",
+      "type": "image",
+      "src": "/learning-assets/quantum-computing/images/ibm-quantum-computer.jpg",
+      "sizeBytes": 75345,
+      "alt": "Photograph of an IBM Q System One superconducting quantum computer dilution refrigerator",
+      "caption": "IBM Q superconducting quantum processor cryostat — next-frontier hardware alongside classical AI accelerators.",
+      "placement": "concept-explanation",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IBM_Q_system_(Fraunhofer_2).jpg",
+      "creator": "IBM Research",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "lessons": {
+    "what-is-ai": {
+      "topicId": "t01",
+      "unit": 1,
+      "title": "What is AI",
+      "assets": [
+        {
+          "id": "turing-portrait",
+          "subject": "artificial-intelligence",
+          "type": "image",
+          "src": "/learning-assets/artificial-intelligence/images/alan-turing.jpg",
+          "sizeBytes": 217374,
+          "alt": "Photograph of Alan Turing, pioneer of artificial intelligence and the Turing test",
+          "caption": "Alan Turing (1912–1954), who framed 'Can machines think?' and proposed the imitation game in 1950.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg",
+          "creator": "Possibly Arthur Reginald Chaffin (1893-1954)",
+          "license": "Public domain"
+        },
+        {
+          "id": "asimo-robot",
+          "subject": "robotics",
+          "type": "image",
+          "src": "/learning-assets/robotics/images/humanoid-robot-asimo.jpg",
+          "sizeBytes": 168538,
+          "alt": "Honda ASIMO humanoid robot demonstrating embodied perception and actuation",
+          "caption": "Embodied intelligent agent: sensors perceive the environment while actuators execute planned physical actions.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASIMO_4.28.11.jpg",
+          "creator": "Vanillase",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "intelligent-agents": {
+      "topicId": "t02",
+      "unit": 1,
+      "title": "Intelligent agents",
+      "assets": [
+        {
+          "id": "asimo-robot",
+          "subject": "robotics",
+          "type": "image",
+          "src": "/learning-assets/robotics/images/humanoid-robot-asimo.jpg",
+          "sizeBytes": 168538,
+          "alt": "Honda ASIMO humanoid robot demonstrating embodied perception and actuation",
+          "caption": "Embodied intelligent agent: sensors perceive the environment while actuators execute planned physical actions.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASIMO_4.28.11.jpg",
+          "creator": "Vanillase",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "rl-loop-diagram",
+          "subject": "unsupervised-rl",
+          "type": "diagram",
+          "src": "/learning-assets/unsupervised-rl/diagrams/reinforcement-learning-loop.png",
+          "sizeBytes": 62962,
+          "alt": "Reinforcement learning agent-environment feedback loop with states, actions, and rewards",
+          "caption": "Agent–Environment interaction loop: actions change the environment state and yield scalar rewards.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg",
+          "creator": "Megajuice",
+          "license": "CC0"
+        }
+      ]
+    },
+    "problem-solving-agents": {
+      "topicId": "t03",
+      "unit": 1,
+      "title": "Problem-solving agents",
+      "assets": [
+        {
+          "id": "astar-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+          "sizeBytes": 50907,
+          "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+          "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Astar_progress_animation.gif",
+          "creator": "Subh83",
+          "license": "CC BY 3.0"
+        },
+        {
+          "id": "bfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+          "sizeBytes": 13445,
+          "alt": "Animated Breadth-First Search traversing a tree level by level",
+          "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breadth-First-Search-Algorithm.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "uninformed-search": {
+      "topicId": "t04",
+      "unit": 1,
+      "title": "Uninformed search",
+      "assets": [
+        {
+          "id": "bfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+          "sizeBytes": 13445,
+          "alt": "Animated Breadth-First Search traversing a tree level by level",
+          "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breadth-First-Search-Algorithm.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "dfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/dfs-traversal.gif",
+          "sizeBytes": 13447,
+          "alt": "Animated Depth-First Search descending deep into branches before backtracking",
+          "caption": "Depth-First Search (DFS) plunges down one branch to a leaf before backtracking.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Depth-First-Search.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "informed-search": {
+      "topicId": "t05",
+      "unit": 1,
+      "title": "Informed search",
+      "assets": [
+        {
+          "id": "astar-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+          "sizeBytes": 50907,
+          "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+          "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Astar_progress_animation.gif",
+          "creator": "Subh83",
+          "license": "CC BY 3.0"
+        },
+        {
+          "id": "bfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+          "sizeBytes": 13445,
+          "alt": "Animated Breadth-First Search traversing a tree level by level",
+          "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breadth-First-Search-Algorithm.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "adversarial-search": {
+      "topicId": "t06",
+      "unit": 1,
+      "title": "Adversarial search",
+      "assets": [
+        {
+          "id": "deep-blue-photo",
+          "subject": "gaming-ai",
+          "type": "image",
+          "src": "/learning-assets/gaming-ai/images/ibm-deep-blue.jpg",
+          "sizeBytes": 97206,
+          "alt": "IBM Deep Blue chess supercomputer on display",
+          "caption": "IBM Deep Blue (1997) evaluated 200 million chess positions per second using alpha-beta pruning.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
+          "creator": "James the photographer",
+          "license": "CC BY 2.0"
+        },
+        {
+          "id": "minimax-diagram",
+          "subject": "gaming-ai",
+          "type": "diagram",
+          "src": "/learning-assets/gaming-ai/diagrams/alpha-beta-pruning.png",
+          "sizeBytes": 71946,
+          "alt": "Alpha-beta pruning game tree diagram showing pruned branches",
+          "caption": "Alpha-beta pruning cuts off subtrees that cannot improve the current player's guaranteed score.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AB_pruning.svg",
+          "creator": "Jez9999 at English Wikipedia",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "constraint-satisfaction": {
+      "topicId": "t07",
+      "unit": 1,
+      "title": "Constraint satisfaction problems",
+      "assets": [
+        {
+          "id": "eight-queens-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+          "sizeBytes": 935519,
+          "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+          "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight-queens-animation.gif",
+          "creator": "Hsilgneymerej",
+          "license": "Public domain"
+        },
+        {
+          "id": "dfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/dfs-traversal.gif",
+          "sizeBytes": 13447,
+          "alt": "Animated Depth-First Search descending deep into branches before backtracking",
+          "caption": "Depth-First Search (DFS) plunges down one branch to a leaf before backtracking.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Depth-First-Search.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "backtracking-search": {
+      "topicId": "t08",
+      "unit": 1,
+      "title": "Backtracking search for CSPs",
+      "assets": [
+        {
+          "id": "eight-queens-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+          "sizeBytes": 935519,
+          "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+          "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight-queens-animation.gif",
+          "creator": "Hsilgneymerej",
+          "license": "Public domain"
+        },
+        {
+          "id": "dfs-gif",
+          "subject": "search-algorithms",
+          "type": "gif",
+          "src": "/learning-assets/search-algorithms/gifs/dfs-traversal.gif",
+          "sizeBytes": 13447,
+          "alt": "Animated Depth-First Search descending deep into branches before backtracking",
+          "caption": "Depth-First Search (DFS) plunges down one branch to a leaf before backtracking.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Depth-First-Search.gif",
+          "creator": "Mre",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "knowledge-representation": {
+      "topicId": "t09",
+      "unit": 2,
+      "title": "Knowledge representation and reasoning",
+      "assets": [
+        {
+          "id": "venn-logic-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+          "sizeBytes": 52380,
+          "alt": "Venn diagram illustrating logical intersection A and B",
+          "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venn_A_intersect_B.svg",
+          "creator": "Cepheus",
+          "license": "Public domain"
+        },
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "propositional-logic": {
+      "topicId": "t10",
+      "unit": 2,
+      "title": "Propositional logic",
+      "assets": [
+        {
+          "id": "venn-logic-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+          "sizeBytes": 52380,
+          "alt": "Venn diagram illustrating logical intersection A and B",
+          "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venn_A_intersect_B.svg",
+          "creator": "Cepheus",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "first-order-logic": {
+      "topicId": "t11",
+      "unit": 2,
+      "title": "First-order logic",
+      "assets": [
+        {
+          "id": "venn-logic-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+          "sizeBytes": 52380,
+          "alt": "Venn diagram illustrating logical intersection A and B",
+          "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venn_A_intersect_B.svg",
+          "creator": "Cepheus",
+          "license": "Public domain"
+        },
+        {
+          "id": "turing-portrait",
+          "subject": "artificial-intelligence",
+          "type": "image",
+          "src": "/learning-assets/artificial-intelligence/images/alan-turing.jpg",
+          "sizeBytes": 217374,
+          "alt": "Photograph of Alan Turing, pioneer of artificial intelligence and the Turing test",
+          "caption": "Alan Turing (1912–1954), who framed 'Can machines think?' and proposed the imitation game in 1950.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg",
+          "creator": "Possibly Arthur Reginald Chaffin (1893-1954)",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "probability-bayes-rule": {
+      "topicId": "t12",
+      "unit": 2,
+      "title": "Probability and Bayes rule",
+      "assets": [
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        },
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "bayesian-networks": {
+      "topicId": "t13",
+      "unit": 2,
+      "title": "Bayesian networks",
+      "assets": [
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        },
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        }
+      ]
+    },
+    "exact-inference": {
+      "topicId": "t14",
+      "unit": 2,
+      "title": "Exact inference in Bayesian networks",
+      "assets": [
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "approximate-inference": {
+      "topicId": "t15",
+      "unit": 2,
+      "title": "Approximate inference in Bayesian networks",
+      "assets": [
+        {
+          "id": "monte-carlo-gif",
+          "subject": "probability-logic",
+          "type": "gif",
+          "src": "/learning-assets/probability-logic/gifs/monte-carlo-sampling.gif",
+          "sizeBytes": 487427,
+          "alt": "Animated Monte Carlo random sampling estimating an area ratio",
+          "caption": "Approximate inference via random sampling: estimates converge as the sample count grows.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pi_30K.gif",
+          "creator": "nicoguaro",
+          "license": "CC BY 3.0"
+        },
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "what-is-machine-learning": {
+      "topicId": "t16",
+      "unit": 3,
+      "title": "What is machine learning",
+      "assets": [
+        {
+          "id": "neural-network-diagram",
+          "subject": "deep-learning",
+          "type": "diagram",
+          "src": "/learning-assets/deep-learning/diagrams/neural-network-layers.png",
+          "sizeBytes": 132465,
+          "alt": "Multi-layer artificial neural network diagram showing input, hidden, and output layers",
+          "caption": "A feedforward neural network transforms raw inputs through weighted hidden layers into predictions.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg",
+          "creator": "Glosser.ca",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "ibm-quantum-photo",
+          "subject": "quantum-computing",
+          "type": "image",
+          "src": "/learning-assets/quantum-computing/images/ibm-quantum-computer.jpg",
+          "sizeBytes": 75345,
+          "alt": "Photograph of an IBM Q System One superconducting quantum computer dilution refrigerator",
+          "caption": "IBM Q superconducting quantum processor cryostat — next-frontier hardware alongside classical AI accelerators.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IBM_Q_system_(Fraunhofer_2).jpg",
+          "creator": "IBM Research",
+          "license": "CC BY 2.0"
+        }
+      ]
+    },
+    "types-of-machine-learning": {
+      "topicId": "t17",
+      "unit": 3,
+      "title": "Types of machine learning",
+      "assets": [
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        },
+        {
+          "id": "kmeans-gif",
+          "subject": "unsupervised-rl",
+          "type": "gif",
+          "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+          "sizeBytes": 511095,
+          "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+          "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-means_convergence.gif",
+          "creator": "Chire",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "regression-and-classification": {
+      "topicId": "t18",
+      "unit": 3,
+      "title": "Regression and classification",
+      "assets": [
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        },
+        {
+          "id": "svm-margin-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+          "sizeBytes": 107523,
+          "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+          "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+          "creator": "Larhmam",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "unsupervised-learning": {
+      "topicId": "t19",
+      "unit": 3,
+      "title": "Unsupervised learning",
+      "assets": [
+        {
+          "id": "kmeans-gif",
+          "subject": "unsupervised-rl",
+          "type": "gif",
+          "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+          "sizeBytes": 511095,
+          "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+          "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-means_convergence.gif",
+          "creator": "Chire",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "em-gmm-gif",
+          "subject": "unsupervised-rl",
+          "type": "gif",
+          "src": "/learning-assets/unsupervised-rl/gifs/em-gaussian-mixture.gif",
+          "sizeBytes": 116206,
+          "alt": "Animated Expectation-Maximization algorithm fitting two Gaussian ellipses to Old Faithful data",
+          "caption": "Expectation-Maximization (EM) iteratively refines Gaussian Mixture ellipses on the Old Faithful dataset.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM_Clustering_of_Old_Faithful_data.gif",
+          "creator": "Chire",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "reinforcement-learning": {
+      "topicId": "t20",
+      "unit": 3,
+      "title": "Reinforcement learning",
+      "assets": [
+        {
+          "id": "rl-loop-diagram",
+          "subject": "unsupervised-rl",
+          "type": "diagram",
+          "src": "/learning-assets/unsupervised-rl/diagrams/reinforcement-learning-loop.png",
+          "sizeBytes": 62962,
+          "alt": "Reinforcement learning agent-environment feedback loop with states, actions, and rewards",
+          "caption": "Agent–Environment interaction loop: actions change the environment state and yield scalar rewards.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg",
+          "creator": "Megajuice",
+          "license": "CC0"
+        },
+        {
+          "id": "deep-blue-photo",
+          "subject": "gaming-ai",
+          "type": "image",
+          "src": "/learning-assets/gaming-ai/images/ibm-deep-blue.jpg",
+          "sizeBytes": 97206,
+          "alt": "IBM Deep Blue chess supercomputer on display",
+          "caption": "IBM Deep Blue (1997) evaluated 200 million chess positions per second using alpha-beta pruning.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
+          "creator": "James the photographer",
+          "license": "CC BY 2.0"
+        }
+      ]
+    },
+    "data-preprocessing": {
+      "topicId": "t21",
+      "unit": 3,
+      "title": "Data preprocessing and feature engineering",
+      "assets": [
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        },
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "probability-statistics-ml": {
+      "topicId": "t22",
+      "unit": 3,
+      "title": "Probability and statistics for ML",
+      "assets": [
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        },
+        {
+          "id": "monte-carlo-gif",
+          "subject": "probability-logic",
+          "type": "gif",
+          "src": "/learning-assets/probability-logic/gifs/monte-carlo-sampling.gif",
+          "sizeBytes": 487427,
+          "alt": "Animated Monte Carlo random sampling estimating an area ratio",
+          "caption": "Approximate inference via random sampling: estimates converge as the sample count grows.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pi_30K.gif",
+          "creator": "nicoguaro",
+          "license": "CC BY 3.0"
+        }
+      ]
+    },
+    "gradient-descent": {
+      "topicId": "t23",
+      "unit": 3,
+      "title": "Gradient descent and SGD",
+      "assets": [
+        {
+          "id": "gradient-descent-gif",
+          "subject": "machine-learning",
+          "type": "gif",
+          "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+          "sizeBytes": 89275,
+          "alt": "Gradient descent steps descending contour rings toward a local minimum",
+          "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gradient_descent.svg",
+          "creator": "Zerodamage",
+          "license": "Public domain"
+        },
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "linear-regression": {
+      "topicId": "t24",
+      "unit": 4,
+      "title": "Linear regression and least squares",
+      "assets": [
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        },
+        {
+          "id": "gradient-descent-gif",
+          "subject": "machine-learning",
+          "type": "gif",
+          "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+          "sizeBytes": 89275,
+          "alt": "Gradient descent steps descending contour rings toward a local minimum",
+          "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gradient_descent.svg",
+          "creator": "Zerodamage",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "regularisation": {
+      "topicId": "t25",
+      "unit": 4,
+      "title": "Regularisation: ridge and lasso",
+      "assets": [
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "bayesian-linear-regression": {
+      "topicId": "t26",
+      "unit": 4,
+      "title": "Bayesian linear regression",
+      "assets": [
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        },
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "logistic-regression": {
+      "topicId": "t27",
+      "unit": 4,
+      "title": "Discriminant functions and logistic regression",
+      "assets": [
+        {
+          "id": "sigmoid-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/logistic-sigmoid.png",
+          "sizeBytes": 23277,
+          "alt": "Standard logistic sigmoid S-curve mapping real values to probabilities between 0 and 1",
+          "caption": "The logistic sigmoid squashes any linear score z = wᵀx + b cleanly into a probability in (0, 1).",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logistic-curve.svg",
+          "creator": "Qef ( talk )",
+          "license": "Public domain"
+        },
+        {
+          "id": "svm-margin-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+          "sizeBytes": 107523,
+          "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+          "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+          "creator": "Larhmam",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "naive-bayes": {
+      "topicId": "t28",
+      "unit": 4,
+      "title": "Naive Bayes",
+      "assets": [
+        {
+          "id": "bayes-net-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+          "sizeBytes": 22787,
+          "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+          "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SimpleBayesNet.svg",
+          "creator": "AnAj",
+          "license": "Public domain"
+        },
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        }
+      ]
+    },
+    "support-vector-machines": {
+      "topicId": "t29",
+      "unit": 4,
+      "title": "Support vector machines",
+      "assets": [
+        {
+          "id": "svm-margin-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+          "sizeBytes": 107523,
+          "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+          "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+          "creator": "Larhmam",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "decision-trees": {
+      "topicId": "t30",
+      "unit": 4,
+      "title": "Decision trees",
+      "assets": [
+        {
+          "id": "decision-tree-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+          "sizeBytes": 7565,
+          "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+          "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+          "creator": "Stephen Milborrow",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "random-forests": {
+      "topicId": "t31",
+      "unit": 4,
+      "title": "Random forests",
+      "assets": [
+        {
+          "id": "decision-tree-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+          "sizeBytes": 7565,
+          "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+          "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+          "creator": "Stephen Milborrow",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "overfitting-cross-validation": {
+      "topicId": "t32",
+      "unit": 4,
+      "title": "Overfitting and cross-validation",
+      "assets": [
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "roc-curve-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/roc-auc-curve.png",
+          "sizeBytes": 114085,
+          "alt": "ROC curve plotting true positive rate against false positive rate across thresholds",
+          "caption": "ROC curves visualize the precision/recall and sensitivity/specificity tradeoff across every decision threshold.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roc_curve.svg",
+          "creator": "cmglee, MartinThoma",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "evaluation-metrics": {
+      "topicId": "t33",
+      "unit": 4,
+      "title": "Evaluation metrics",
+      "assets": [
+        {
+          "id": "roc-curve-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/roc-auc-curve.png",
+          "sizeBytes": 114085,
+          "alt": "ROC curve plotting true positive rate against false positive rate across thresholds",
+          "caption": "ROC curves visualize the precision/recall and sensitivity/specificity tradeoff across every decision threshold.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roc_curve.svg",
+          "creator": "cmglee, MartinThoma",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "sigmoid-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/logistic-sigmoid.png",
+          "sizeBytes": 23277,
+          "alt": "Standard logistic sigmoid S-curve mapping real values to probabilities between 0 and 1",
+          "caption": "The logistic sigmoid squashes any linear score z = wᵀx + b cleanly into a probability in (0, 1).",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logistic-curve.svg",
+          "creator": "Qef ( talk )",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "hyperparameter-tuning": {
+      "topicId": "t34",
+      "unit": 4,
+      "title": "Hyperparameter tuning",
+      "assets": [
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "gradient-descent-gif",
+          "subject": "machine-learning",
+          "type": "gif",
+          "src": "/learning-assets/machine-learning/gifs/gradient-descent-contours.png",
+          "sizeBytes": 89275,
+          "alt": "Gradient descent steps descending contour rings toward a local minimum",
+          "caption": "Gradient descent steps perpendicular to loss contours, moving downhill toward minimum error.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gradient_descent.svg",
+          "creator": "Zerodamage",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "interpretability": {
+      "topicId": "t35",
+      "unit": 4,
+      "title": "Interpretability",
+      "assets": [
+        {
+          "id": "decision-tree-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+          "sizeBytes": 7565,
+          "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+          "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+          "creator": "Stephen Milborrow",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "linear-regression-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+          "sizeBytes": 29138,
+          "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+          "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linear_regression.svg",
+          "creator": "Sewaqu",
+          "license": "Public domain"
+        }
+      ]
+    },
+    "ensemble-learning": {
+      "topicId": "t36",
+      "unit": 5,
+      "title": "Ensemble learning: voting, bagging and stacking",
+      "assets": [
+        {
+          "id": "decision-tree-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+          "sizeBytes": 7565,
+          "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+          "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+          "creator": "Stephen Milborrow",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "roc-curve-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/roc-auc-curve.png",
+          "sizeBytes": 114085,
+          "alt": "ROC curve plotting true positive rate against false positive rate across thresholds",
+          "caption": "ROC curves visualize the precision/recall and sensitivity/specificity tradeoff across every decision threshold.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roc_curve.svg",
+          "creator": "cmglee, MartinThoma",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "boosting": {
+      "topicId": "t37",
+      "unit": 5,
+      "title": "Boosting",
+      "assets": [
+        {
+          "id": "decision-tree-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+          "sizeBytes": 7565,
+          "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+          "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CART_tree_titanic_survivors.png",
+          "creator": "Stephen Milborrow",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "overfitting-diagram",
+          "subject": "machine-learning",
+          "type": "diagram",
+          "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+          "sizeBytes": 109257,
+          "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+          "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overfitting.svg",
+          "creator": "Chabacano",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "k-means": {
+      "topicId": "t38",
+      "unit": 5,
+      "title": "K-means clustering",
+      "assets": [
+        {
+          "id": "kmeans-gif",
+          "subject": "unsupervised-rl",
+          "type": "gif",
+          "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+          "sizeBytes": 511095,
+          "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+          "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-means_convergence.gif",
+          "creator": "Chire",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "id": "knn-diagram",
+          "subject": "unsupervised-rl",
+          "type": "diagram",
+          "src": "/learning-assets/unsupervised-rl/diagrams/knn-classification.png",
+          "sizeBytes": 31324,
+          "alt": "K-nearest neighbours diagram showing classification changing between k=3 and k=5",
+          "caption": "K-nearest neighbours classifies a query point by majority vote among its K closest training neighbours.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:KnnClassification.svg",
+          "creator": "Natana Jadri AnAj",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    "k-nearest-neighbours": {
+      "topicId": "t39",
+      "unit": 5,
+      "title": "K-nearest neighbours",
+      "assets": [
+        {
+          "id": "knn-diagram",
+          "subject": "unsupervised-rl",
+          "type": "diagram",
+          "src": "/learning-assets/unsupervised-rl/diagrams/knn-classification.png",
+          "sizeBytes": 31324,
+          "alt": "K-nearest neighbours diagram showing classification changing between k=3 and k=5",
+          "caption": "K-nearest neighbours classifies a query point by majority vote among its K closest training neighbours.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:KnnClassification.svg",
+          "creator": "Natana Jadri AnAj",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "svm-margin-diagram",
+          "subject": "supervised-learning",
+          "type": "diagram",
+          "src": "/learning-assets/supervised-learning/diagrams/svm-maximum-margin.png",
+          "sizeBytes": 107523,
+          "alt": "Support Vector Machine maximum-margin hyperplane and support vectors",
+          "caption": "SVM selects the separating hyperplane with the widest margin between the closest support vectors.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SVM_margin.png",
+          "creator": "Larhmam",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "gaussian-mixture-models": {
+      "topicId": "t40",
+      "unit": 5,
+      "title": "Gaussian mixture models and EM",
+      "assets": [
+        {
+          "id": "em-gmm-gif",
+          "subject": "unsupervised-rl",
+          "type": "gif",
+          "src": "/learning-assets/unsupervised-rl/gifs/em-gaussian-mixture.gif",
+          "sizeBytes": 116206,
+          "alt": "Animated Expectation-Maximization algorithm fitting two Gaussian ellipses to Old Faithful data",
+          "caption": "Expectation-Maximization (EM) iteratively refines Gaussian Mixture ellipses on the Old Faithful dataset.",
+          "placement": "introduction",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM_Clustering_of_Old_Faithful_data.gif",
+          "creator": "Chire",
+          "license": "CC BY-SA 3.0"
+        },
+        {
+          "id": "normal-dist-diagram",
+          "subject": "probability-logic",
+          "type": "diagram",
+          "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+          "sizeBytes": 38045,
+          "alt": "Normal distribution bell curve showing standard deviation intervals",
+          "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+          "placement": "concept-explanation",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_deviation_diagram.svg",
+          "creator": "M. W. Toews",
+          "license": "CC BY 2.5"
+        }
+      ]
+    }
+  }
+}

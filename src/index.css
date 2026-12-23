@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e5e5e0;
+  --color-obsidian: #0d0d0c;
+  --color-DarkLava: #393632;
+  --color-SageGray: #6f6f5c;
+  --color-gold: #cfa355;
+  --radius-full: 999px;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: #e5e5e0;
+  color: #0d0d0c;
+}
+
+body {
+  margin: 0;
+  background: #e5e5e0;
+  color: #0d0d0c;
+  overflow-x: hidden;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: #0d0d0c;
+  color: #e5e5e0;
+}
+
+:focus-visible {
+  outline: 2px solid #cfa355;
+  outline-offset: 2px;
+}
+
+@utility banner-text-responsive {
+  @apply text-[48px] sm:text-[84px] md:text-[108px] lg:text-[132px] leading-[0.92] tracking-[-0.04em];
+}
+
+@utility value-text-responsive {
+  @apply text-xl md:text-2xl lg:text-[28px] leading-snug;
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+@keyframes success-pop {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.animate-shake {
+  animation: gentle-shake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-pop {
+  animation: success-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-signal {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 0.9s linear infinite;
+}
+
+/* Textbook KaTeX math polish */
+.katex-display {
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 1.06em;
+  color: #0d0d0c;
+}
+
+/* ============================================================================
+ * DARK THEME ONLY — 21st.dev Technical Grid Aesthetic (#090909 + #242424 grid)
+ * Light mode above remains 100% untouched (zero grid lines in light mode).
+ * ============================================================================ */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #090909;
+  color: #f5f5f5;
+}
+
+/* Subtle fixed 50px technical grid ONLY in dark mode */
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(36, 36, 36, 0.62) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 36, 36, 0.62) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #f5f5f5;
+  color: #090909;
+}
+
+/* Transparent page shells so the #090909 + #242424 technical grid shines cleanly behind */
+html[data-theme="dark"] .bg-\[\#e5e5e0\] {
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .bg-\[\#e5e5e0\]\/92,
+html[data-theme="dark"] .bg-\[\#e5e5e0\]\/85 {
+  background-color: rgba(9, 9, 9, 0.86);
+}
+
+/* Elevated charcoal surfaces */
+html[data-theme="dark"] .bg-\[\#efefe9\],
+html[data-theme="dark"] .bg-\[\#efefe9\]\/80,
+html[data-theme="dark"] .bg-\[\#ddddd7\] {
+  background-color: rgba(16, 16, 16, 0.92);
+}
+
+html[data-theme="dark"] .bg-\[\#f4f4ef\],
+html[data-theme="dark"] .bg-\[\#f3f3ee\],
+html[data-theme="dark"] .bg-\[\#f1f1eb\]\/70 {
+  background-color: #131313;
+}
+
+html[data-theme="dark"] .bg-\[\#f8f8f5\],
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/75,
+html[data-theme="dark"] .bg-white\/60 {
+  background-color: #161616;
+}
+
+/* High-contrast Smart Contrast CTA buttons & dark obsidian panels */
+html[data-theme="dark"] a.bg-\[\#0d0d0c\],
+html[data-theme="dark"] button.bg-\[\#0d0d0c\] {
+  background-color: #f2f2ee !important;
+  color: #090909 !important;
+  border-color: #f2f2ee !important;
+}
+
+html[data-theme="dark"] a.bg-\[\#0d0d0c\]:hover,
+html[data-theme="dark"] button.bg-\[\#0d0d0c\]:hover {
+  background-color: #ffffff !important;
+  color: #090909 !important;
+}
+
+html[data-theme="dark"] section.bg-\[\#0d0d0c\],
+html[data-theme="dark"] article.bg-\[\#0d0d0c\],
+html[data-theme="dark"] div.bg-\[\#0d0d0c\] {
+  background-color: rgba(14, 14, 14, 0.94);
+  border-color: #262626;
+}
+
+/* Soft tinted unit/feedback panels adapted cleanly for dark mode */
+html[data-theme="dark"] .bg-\[\#dcede6\],
+html[data-theme="dark"] .bg-\[\#dcede6\]\/60 {
+  background-color: rgba(46, 107, 84, 0.22);
+}
+
+html[data-theme="dark"] .bg-\[\#f5e3dc\],
+html[data-theme="dark"] .bg-\[\#f5e3dc\]\/65 {
+  background-color: rgba(184, 74, 39, 0.22);
+}
+
+html[data-theme="dark"] [style*="background-color: rgb(245, 227, 220)"],
+html[data-theme="dark"] [style*="background-color: rgb(225, 230, 245)"],
+html[data-theme="dark"] [style*="background-color: rgb(220, 237, 230)"],
+html[data-theme="dark"] [style*="background-color: rgb(246, 236, 217)"],
+html[data-theme="dark"] [style*="background-color: rgb(239, 225, 237)"] {
+  background-color: #151515 !important;
+  border-color: #2c2c2c !important;
+}
+
+/* Typography contrast (instant on toggle, zero low-contrast prose) */
+html[data-theme="dark"] .text-\[\#0d0d0c\] {
+  color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#0d0d0c\]\/85 {
+  color: #d6d6d2 !important;
+}
+
+html[data-theme="dark"] .text-\[\#393632\],
+html[data-theme="dark"] .text-\[\#393632\]\/75 {
+  color: #b5b5b5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#6f6f5c\] {
+  color: #8f8f8f !important;
+}
+
+html[data-theme="dark"] .text-\[\#2e6b54\] {
+  color: #5fd1a5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#b84a27\] {
+  color: #f07b54 !important;
+}
+
+/* Keep dark ink legible on bright Smart Contrast badges/buttons */
+html[data-theme="dark"] a.bg-\[\#0d0d0c\] *,
+html[data-theme="dark"] button.bg-\[\#0d0d0c\] *,
+html[data-theme="dark"] .bg-\[\#cfa355\],
+html[data-theme="dark"] .bg-\[\#cfa355\] * {
+  color: #090909 !important;
+}
+
+/* Borders & Dividers */
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/10,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/12,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/14,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/15,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/20,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/25,
+html[data-theme="dark"] .border-\[\#0d0d0c\]\/30 {
+  border-color: #262626;
+}
+
+html[data-theme="dark"] .divide-\[\#0d0d0c\]\/10 > :not(:last-child),
+html[data-theme="dark"] .divide-\[\#0d0d0c\]\/12 > :not(:last-child),
+html[data-theme="dark"] .divide-\[\#0d0d0c\]\/15 > :not(:last-child) {
+  border-color: #242424;
+}
+
+/* Hover states on cards & links in dark mode */
+html[data-theme="dark"] .hover\:bg-white:hover,
+html[data-theme="dark"] .hover\:bg-white\/60:hover,
+html[data-theme="dark"] .hover\:bg-white\/65:hover,
+html[data-theme="dark"] .hover\:bg-\[\#f4f4ef\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#fafaf7\]:hover {
+  background-color: #1f1f1f;
+}
+
+html[data-theme="dark"] .hover\:border-\[\#0d0d0c\]:hover {
+  border-color: #525252;
+}
+
+/* Hero readability veil adapted to #090909 in dark mode */
+html[data-theme="dark"] [data-hero-veil] {
+  background-image: linear-gradient(
+    to right,
+    rgba(9, 9, 9, 0.96) 0%,
+    rgba(9, 9, 9, 0.72) 55%,
+    rgba(9, 9, 9, 0.15) 100%
+  ) !important;
+}
+
+/* KaTeX high-contrast dark typography */
+html[data-theme="dark"] .katex {
+  color: #f5f5f5;
+}
+
+/* Keep educational diagrams with dark ink legible in dark mode */
+html[data-theme="dark"] figure img[src^="/learning-assets/"] {
+  background-color: #f2f2ee;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+/* Subtle rim light on Living Robot in dark mode */
+html[data-theme="dark"] svg[aria-label="Atlas robot mascot"] {
+  filter: drop-shadow(0 0 10px rgba(245, 245, 245, 0.14));
+}
+
+/* Inputs & Interactive Lab SVG strokes in dark mode */
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] input[type="number"] {
+  background-color: #111111;
+  color: #f5f5f5;
+  border-color: #303030;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
