@@ -1,0 +1,258 @@
+{
+  "id": "unit-1-forward-map",
+  "slug": "forward-map",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 19,
+  "title": "Forward Checking on Australia Map Colouring",
+  "originalTitle": "Forward checking on the map",
+  "topicSlug": "backtracking-search",
+  "topicTitle": "Backtracking Search for CSPs",
+  "lessonPath": "/learn/unit-1/backtracking-search",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Apply Forward Checking, MRV (Minimum Remaining Values), Degree Heuristic, and MAC (constraint propagation) cleanly",
+      "Understand why Forward Checking can miss indirect conflicts between unassigned variables that MAC catches",
+      "Trace conflict-directed backjumping to jump past irrelevant variables directly to the conflict set"
+    ],
+    "prerequisites": [
+      "CSP formulation",
+      "Backtracking search"
+    ],
+    "realWorldRelevance": "Modern industrial SAT/CSP solvers (Google OR-Tools, Choco, MiniZinc) rely directly on MRV, constraint propagation (MAC), and conflict-directed backjumping (CDCL) to solve million-variable scheduling problems."
+  },
+  "statement": {
+    "fullMarkdown": "Set WA = red, then Q = green, then V = blue. Use forward checking after each step. What happens?",
+    "given": "Set WA = red, then Q = green, then V = blue.",
+    "find": "Use forward checking after each step. What happens?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Intelligent CSP backtracking combines variable-ordering heuristics (MRV: pick the variable with fewest legal values; Degree: break ties by most constraints on unassigned neighbors), value ordering (Least Constraining Value), and inference (Forward Checking or full Arc Consistency / MAC) plus backjumping.",
+    "terminology": [
+      {
+        "term": "MRV (Fail-First)",
+        "meaning": "Pick the unassigned variable with the smallest remaining domain so dead ends fail early."
+      },
+      {
+        "term": "Degree Heuristic",
+        "meaning": "Tie-breaker choosing the variable involved in the largest number of constraints with other unassigned variables."
+      },
+      {
+        "term": "Forward Checking",
+        "meaning": "One-step lookahead removing values inconsistent with the newly assigned variable only."
+      },
+      {
+        "term": "Constraint Propagation (MAC)",
+        "meaning": "Iteratively propagating domain reductions across unassigned neighbors (e.g., detecting NT={B} and SA={B} clash!)."
+      }
+    ],
+    "intuition": "Forward checking only listens to direct neighbors of the variable you just colored; constraint propagation lets two unassigned neighbors notice 'Wait, we're both forced to be Blue, and we touch each other—abort now!'.",
+    "howItWorks": "Track every unassigned variable's current domain table. At each step pick variable via MRV (ties → Degree), assign a value, prune neighbor domains (FC) and propagate any singleton/arc reductions (MAC). On wipe-out, backtrack (or jump to the deepest variable in the conflict set).",
+    "whyUsed": "Turns exponential blind backtracking into nearly backtrack-free search on real-world graphs like Australia map colouring.",
+    "whenToApply": "Use for MRV/degree ordering questions, FC vs MAC comparison questions, and backjumping traces."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "When a region gets a colour, delete that colour from its neighbours that have no colour yet. If a region has no colours left, *backtrack*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "R is red, G is green and B is blue.\n\n| After | WA | NT | Q | NSW | V | SA | T |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Start | R G B | R G B | R G B | R G B | R G B | R G B | R G B |\n| WA = red | *R* | G B | R G B | R G B | R G B | G B | R G B |\n| Q = green | *R* | B | *G* | R B | R G B | B | R G B |\n| V = blue | *R* | B | *G* | R | *B* | *empty* | R G B |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "WA = red deletes red from NT and SA.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Q = green deletes green from NT, NSW and SA.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "V = blue deletes blue from NSW and SA. SA has no colour left.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "After V = blue, *SA has no legal colour*. This is a domain wipe-out. The search backtracks immediately, without trying the other regions.",
+      "result": "After V = blue, SA has no legal colour. This is a domain wipe-out. The search backtracks immediately, without trying the other regions."
+    }
+  ],
+  "conclusion": "After V = blue, *SA has no legal colour*. This is a domain wipe-out. The search backtracks immediately, without trying the other regions.",
+  "diagram": {
+    "kind": "csp-graph",
+    "title": "Map Steps — Forward Checking on Australia Map Colouring",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Forward Checking on Australia Map Colouring.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "Forward Checking Missing a Clash Caught by Propagation",
+    "given": "Map triangle NT–SA–Q with WA adjacent to NT and SA. Colours: {R, G, B}. Assign WA = R, then Q = G.",
+    "required": "Compare the remaining domains after Forward Checking vs after Constraint Propagation (AC-3).",
+    "steps": [
+      {
+        "label": "Step 1: Assign WA = R (FC)",
+        "detail": "Remove R from NT and SA → NT = {G, B}, SA = {G, B}, Q = {R, G, B}."
+      },
+      {
+        "label": "Step 2: Assign Q = G (FC)",
+        "detail": "Remove G from NT and SA → NT = {B}, SA = {B}."
+      },
+      {
+        "label": "Step 3: Forward Checking stops here!",
+        "detail": "Neither NT nor SA is empty yet, so plain FC reports 'no conflict found' and descends one more level."
+      },
+      {
+        "label": "Step 4: Constraint Propagation (AC-3) checks arc (NT, SA)",
+        "detail": "NT has only {B}, and SA has only {B}, with constraint NT ≠ SA → deleting B from SA wipes out SA = ∅! Immediate failure detected!"
+      }
+    ],
+    "finalAnswer": "Forward checking misses the NT=SA=Blue clash; constraint propagation catches it immediately via arc (SA, NT).",
+    "explanation": "This is the single most tested distinction between Forward Checking and Maintaining Arc Consistency (MAC)."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Applying MRV to ALREADY assigned variables instead of only unassigned variables.",
+      "Counting constraints to already-assigned neighbors in the Degree heuristic (only edges to UNASSIGNED neighbors count!).",
+      "Claiming Forward Checking detects conflicts between two unassigned singletons—only full propagation (AC-3 / MAC) checks unassigned-to-unassigned arcs."
+    ],
+    "examTips": [
+      "Draw the domain table after EVERY assignment: rows = steps, columns = WA, NT, Q, NSW, V, SA, T.",
+      "When breaking an MRV tie with Degree, write the unassigned neighbor count in brackets, e.g., 'SA (deg 5) > WA (deg 2)'."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on backtracking search for csps and look for Use forward checking after each step. What happens?",
+    "approachSummary": "Track every unassigned variable's current domain table. At each step pick variable via MRV (ties → Degree), assign a value, prune neighbor domains (FC) and propagate any singleton/arc reductions (MAC). On wipe-out, backtrack (or jump to the deepest variable in the conflict set)."
+  },
+  "practice": [
+    {
+      "id": "unit-1-forward-map-q1",
+      "difficulty": "beginner",
+      "question": "Before any colours are assigned on the Australia map (all domains size 3), which variable does the Degree heuristic select first?",
+      "options": [
+        "Tasmania (degree 0)",
+        "Western Australia (degree 2)",
+        "South Australia (degree 5)",
+        "Victoria (degree 2)"
+      ],
+      "answerIndex": 2,
+      "hint": "Count how many mainland states border South Australia.",
+      "explanation": "South Australia borders WA, NT, Q, NSW, and V (degree 5), the highest in the graph."
+    },
+    {
+      "id": "unit-1-forward-map-q2",
+      "difficulty": "intermediate",
+      "question": "Why does MRV choose the variable with the FEWEST remaining legal values (fail-first), whereas LCV chooses the value that rules out the FEWEST neighbor values (fail-last)?",
+      "options": [
+        "Every variable must eventually be assigned (so prune failures early), while we only need ONE value to succeed (so keep options open)",
+        "Both heuristics minimize the same quantity",
+        "MRV is for values and LCV is for variables",
+        "LCV only works for binary variables"
+      ],
+      "answerIndex": 0,
+      "hint": "You MUST assign all variables, but you only need to pick ONE valid value per variable.",
+      "explanation": "Since every variable must be assigned, picking the tightest variable first shrinks branching factor immediately; for values, picking the least constraining value maximizes the chance of finding a solution without backtracking."
+    },
+    {
+      "id": "unit-1-forward-map-q3",
+      "difficulty": "exam-level",
+      "question": "After assigning Q = Red, NSW = Green, V = Blue, T = Red, suppose SA has zero legal colours left. Where does Conflict-Directed Backjumping jump?",
+      "options": [
+        "To T (the immediately previous variable)",
+        "Directly to V (the most recent variable in SA's conflict set {Q, NSW, V}), skipping T",
+        "All the way to the root",
+        "It terminates without backtracking"
+      ],
+      "answerIndex": 1,
+      "hint": "Does changing Tasmania (T) ever free a colour for South Australia?",
+      "explanation": "T does not border SA, so T is not in SA's conflict set {Q, NSW, V}. Backjumping skips T completely and jumps back to V."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "8-Puzzle State-Space Solution Path",
+      "path": "/problems/unit-01/eight-puzzle",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "4-Queens with Forward Checking",
+      "path": "/problems/unit-01/forward-queens",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-back-jumping",
+      "slug": "back-jumping",
+      "unitSlug": "unit-01",
+      "title": "Conflict-Directed Backjumping: Failure at SA",
+      "difficulty": "exam-level",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/back-jumping"
+    },
+    {
+      "id": "unit-1-forward-queens",
+      "slug": "forward-queens",
+      "unitSlug": "unit-01",
+      "title": "4-Queens with Forward Checking",
+      "difficulty": "exam-level",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/forward-queens"
+    },
+    {
+      "id": "unit-1-four-queens",
+      "slug": "four-queens",
+      "unitSlug": "unit-01",
+      "title": "4-Queens Backtracking Search Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/four-queens"
+    },
+    {
+      "id": "unit-1-map-mrv",
+      "slug": "map-mrv",
+      "unitSlug": "unit-01",
+      "title": "Map Colouring with MRV and Degree Heuristics",
+      "difficulty": "intermediate",
+      "topicTitle": "Backtracking Search for CSPs",
+      "path": "/problems/unit-01/map-mrv"
+    }
+  ]
+}

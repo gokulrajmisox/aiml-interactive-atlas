@@ -1,0 +1,246 @@
+{
+  "id": "unit-2-west-criminal",
+  "slug": "west-criminal",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 29,
+  "title": "Classic FOL Resolution Proof: Colonel West is a Criminal",
+  "originalTitle": "west criminal",
+  "topicSlug": "first-order-logic",
+  "topicTitle": "First-Order Logic",
+  "lessonPath": "/learn/unit-2/first-order-logic",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 16,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Convert FOL sentences cleanly into Conjunctive Normal Form (CNF) clauses",
+      "Apply unification to match complementary literals (e.g., ¬Cat(x) with Cat(Tom) via {x / Tom})",
+      "Execute resolution refutation by adding the NEGATED goal and deriving the empty clause □"
+    ],
+    "prerequisites": [
+      "First-Order Logic",
+      "Implication elimination (A → B ≡ ¬A ∨ B)"
+    ],
+    "realWorldRelevance": "Resolution with unification is the inference engine powering Prolog, automated theorem provers (Vampire, E), and formal verification tools."
+  },
+  "statement": {
+    "fullMarkdown": "The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American. *Prove that Colonel West is a criminal.*",
+    "given": "The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American.",
+    "find": "Prove that Colonel West is a criminal.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Resolution refutation proves KB ⊨ α by adding ¬α to the knowledge base, converting every sentence to CNF clauses, and repeatedly resolving pairs of clauses containing complementary unifiable literals until deriving the empty clause □ (contradiction).",
+    "terminology": [
+      {
+        "term": "CNF Clause",
+        "meaning": "A disjunction of literals (e.g., ¬Cat(x) ∨ Mammal(x))."
+      },
+      {
+        "term": "Unifier (θ)",
+        "meaning": "Variable substitution making two atomic expressions identical, e.g., θ = {x / Tom}."
+      },
+      {
+        "term": "Negated Goal",
+        "meaning": "Assuming ¬α to prove α by contradiction."
+      },
+      {
+        "term": "Empty Clause (□)",
+        "meaning": "Result of resolving P and ¬P; proves KB ∧ ¬α is unsatisfiable, hence KB ⊨ α."
+      }
+    ],
+    "intuition": "Proof by contradiction made mechanical: assume the opposite of what you want to prove, cancel out matching positive/negative facts using substitutions, and show the assumptions explode into a contradiction (□).",
+    "howItWorks": "1) Eliminate → and ↔. 2) Push ¬ inward (De Morgan). 3) Standardize variables apart and Skolemize ∃. 4) Drop ∀ and distribute ∨ over ∧ into clauses. 5) Add negated goal ¬α. 6) Repeatedly unify and resolve complementary literals until □ appears.",
+    "whyUsed": "Resolution is refutation-complete for First-Order Logic—if a sentence logically follows from KB, resolution is guaranteed to find a contradiction.",
+    "whenToApply": "Use for formal proof questions (Tom is an animal, Colonel West is a criminal, theorem proving)."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Write the sentences in first-order logic. Then use *forward chaining*: start with the facts, and apply the rules until you reach the goal.\n\nThe variables in the rules mean \"for all\". Nono has some missile, so give it a name, *M1*.\n\n| No. | English | First-order logic |\n| --- | --- | --- |\n| 1 | It is a crime for an American to sell weapons to hostile nations | `American(x) ∧ Weapon(y) ∧ Sells(x, y, z) ∧ Hostile(z) → Criminal(x)` |\n| 2 | Nono has some missiles | `Owns(Nono, M1)` and `Missile(M1)` |\n| 3 | West sold all of Nono's missiles to it | `Missile(x) ∧ Owns(Nono, x) → Sells(West, x, Nono)` |\n| 4 | Missiles are weapons | `Missile(x) → Weapon(x)` |\n| 5 | An enemy of America is hostile | `Enemy(x, America) → Hostile(x)` |\n| 6 | Nono is an enemy of America | `Enemy(Nono, America)` |\n| 7 | West is American | `American(West)` |",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Rule | Facts used | Substitution | New fact |\n| --- | --- | --- | --- | --- |\n| 1 | 4 | `Missile(M1)` | x = M1 | `Weapon(M1)` |\n| 2 | 3 | `Missile(M1)` and `Owns(Nono, M1)` | x = M1 | `Sells(West, M1, Nono)` |\n| 3 | 5 | `Enemy(Nono, America)` | x = Nono | `Hostile(Nono)` |\n| 4 | 1 | `American(West)` and the three new facts | x = West, y = M1, z = Nono | *`Criminal(West)`* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "All four conditions of rule 1 are true. So `Criminal(West)` is true, and *Colonel West is a criminal*.",
+      "result": "All four conditions of rule 1 are true. So `Criminal(West)` is true, and Colonel West is a criminal."
+    }
+  ],
+  "conclusion": "All four conditions of rule 1 are true. So `Criminal(West)` is true, and *Colonel West is a criminal*.",
+  "diagram": {
+    "kind": "resolution-tree",
+    "title": "Crime Proof — Classic FOL Resolution Proof: Colonel West is a Criminal",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Classic FOL Resolution Proof: Colonel West is a Criminal.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+      "alt": "Venn diagram illustrating logical intersection A and B",
+      "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "-bwlYLuWCkU",
+    "title": "Resolution Proof System for First-Order Logic",
+    "source": "Automated Reasoning University Lecture",
+    "url": "https://www.youtube.com/watch?v=-bwlYLuWCkU",
+    "teaches": "Explains unification, Skolemization, and deriving the empty clause in first-order logic resolution proofs."
+  },
+  "workedExample": {
+    "title": "Resolution Proof: Proving Mortal(Socrates)",
+    "given": "KB: (1) ∀x (Human(x) → Mortal(x)), (2) Human(Socrates). Query: Mortal(Socrates).",
+    "required": "Prove Mortal(Socrates) using CNF conversion and resolution refutation.",
+    "steps": [
+      {
+        "label": "Step 1: Convert KB to CNF clauses",
+        "detail": "Clause C1: ¬Human(x) ∨ Mortal(x). Clause C2: Human(Socrates)."
+      },
+      {
+        "label": "Step 2: Add negated query",
+        "detail": "Clause C3: ¬Mortal(Socrates)."
+      },
+      {
+        "label": "Step 3: Resolve C1 and C3",
+        "detail": "Unify Mortal(x) with Mortal(Socrates) using θ = {x / Socrates} → Resolvent C4: ¬Human(Socrates)."
+      },
+      {
+        "label": "Step 4: Resolve C4 and C2",
+        "detail": "¬Human(Socrates) resolves with Human(Socrates) → Empty clause □!"
+      }
+    ],
+    "finalAnswer": "Empty clause □ derived in 2 resolution steps ⇒ Mortal(Socrates) is proved.",
+    "explanation": "Adding ¬Mortal(Socrates) forced a contradiction with the KB, proving Mortal(Socrates) must hold in every model of the KB."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to NEGATE the goal before adding it to the clause set—without negating the goal you will never reach □!",
+      "Resolving two literals at the same time in one step (you may cancel ONLY ONE complementary pair per resolution step!).",
+      "Forgetting to apply the substitution θ to ALL remaining literals in the resolvent clause."
+    ],
+    "examTips": [
+      "Number every CNF clause clearly (C1, C2, …) and label every resolution step with the two parent clauses AND the exact substitution θ = {var / value}.",
+      "Start resolving from the negated goal clause (set-of-support strategy)—it reaches □ much faster!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on first-order logic and look for Prove that Colonel West is a criminal.",
+    "approachSummary": "1) Eliminate → and ↔. 2) Push ¬ inward (De Morgan). 3) Standardize variables apart and Skolemize ∃. 4) Drop ∀ and distribute ∨ over ∧ into clauses. 5) Add negated goal ¬α. 6) Repeatedly unify and resolve complementary literals until □ appears."
+  },
+  "practice": [
+    {
+      "id": "unit-2-west-criminal-q1",
+      "difficulty": "beginner",
+      "question": "What is the CNF clause equivalent of the FOL implication ∀x (Dog(x) → Bark(x))?",
+      "options": [
+        "Dog(x) ∨ Bark(x)",
+        "¬Dog(x) ∨ Bark(x)",
+        "Dog(x) ∧ ¬Bark(x)",
+        "¬Dog(x) ∧ Bark(x)"
+      ],
+      "answerIndex": 1,
+      "hint": "Use A → B ≡ ¬A ∨ B and drop the outer ∀.",
+      "explanation": "Eliminating implication turns Dog(x) → Bark(x) into ¬Dog(x) ∨ Bark(x)."
+    },
+    {
+      "id": "unit-2-west-criminal-q2",
+      "difficulty": "intermediate",
+      "question": "What is the Most General Unifier (MGU) of Knows(John, x) and Knows(y, Mary)?",
+      "options": [
+        "{x / Mary, y / John}",
+        "{x / John, y / Mary}",
+        "Cannot unify",
+        "{x / y}"
+      ],
+      "answerIndex": 0,
+      "hint": "Match argument 1 with argument 1, and argument 2 with argument 2.",
+      "explanation": "Matching John with y sets y = John; matching x with Mary sets x = Mary → θ = {x / Mary, y / John}."
+    },
+    {
+      "id": "unit-2-west-criminal-q3",
+      "difficulty": "exam-level",
+      "question": "Why does resolving (P ∨ Q) and (¬P ∨ ¬Q) NOT immediately yield the empty clause □?",
+      "options": [
+        "Because resolution cancels only ONE complementary pair per step, yielding (Q ∨ ¬Q) or (P ∨ ¬P), both tautologies",
+        "Because P and ¬P cannot resolve",
+        "Because both clauses are identical",
+        "It actually does yield □"
+      ],
+      "answerIndex": 0,
+      "hint": "Test the model P = True, Q = False: are both clauses satisfied?",
+      "explanation": "When P=T, Q=F both (P ∨ Q) and (¬P ∨ ¬Q) are TRUE—they are NOT contradictory! Resolving one pair yields tautology (Q ∨ ¬Q), proving why cancelling two pairs at once is unsound."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "implication-equiv",
+      "name": "Implication Equivalence",
+      "latex": "(P \\rightarrow Q) \\equiv (\\neg P \\lor Q), \\qquad (P \\leftrightarrow Q) \\equiv (P \\rightarrow Q) \\land (Q \\rightarrow P)",
+      "meaning": "First step of converting any logical sentence into Conjunctive Normal Form (CNF) for resolution."
+    },
+    {
+      "id": "resolution-rule",
+      "name": "Binary Resolution with Unification",
+      "latex": "\\frac{l_1 \\lor \\cdots \\lor l_k, \\quad m_1 \\lor \\cdots \\lor m_n}{\\text{SUBST}(\\theta,\\; l_1 \\lor \\cdots \\lor l_{i-1} \\lor l_{i+1} \\lor \\cdots \\lor l_k \\lor m_1 \\lor \\cdots \\lor m_{j-1} \\lor m_{j+1} \\lor \\cdots \\lor m_n)}",
+      "meaning": "Cancels exactly one complementary unifiable pair of literals across two CNF clauses; reaching empty clause □ proves contradiction."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Conditional Probability with Two Fair Dice",
+      "path": "/problems/unit-02/two-dice",
+      "difficulty": "beginner"
+    },
+    "next": null,
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-english-to-fol",
+      "slug": "english-to-fol",
+      "unitSlug": "unit-02",
+      "title": "Translating English Sentences into First-Order Logic",
+      "difficulty": "intermediate",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/english-to-fol"
+    },
+    {
+      "id": "unit-2-tom-animal",
+      "slug": "tom-animal",
+      "unitSlug": "unit-02",
+      "title": "First-Order Logic Deduction: Proving Animal(Tom)",
+      "difficulty": "beginner",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/tom-animal"
+    },
+    {
+      "id": "unit-2-tom-resolution",
+      "slug": "tom-resolution",
+      "unitSlug": "unit-02",
+      "title": "Resolution Refutation in FOL: Proving Animal(Tom)",
+      "difficulty": "intermediate",
+      "topicTitle": "First-Order Logic",
+      "path": "/problems/unit-02/tom-resolution"
+    },
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "unit-4-salary-least-squares",
+  "slug": "salary-least-squares",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 20,
+  "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+  "originalTitle": "salary least squares",
+  "topicSlug": "linear-regression",
+  "topicTitle": "Linear Regression & Least Squares",
+  "lessonPath": "/learn/unit-4/linear-regression",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 12,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Derive slope w₁ and intercept w₀ using the closed-form Ordinary Least Squares formulas",
+      "Verify that the least-squares line passes through (x̄, ȳ) and its residuals sum identically to zero",
+      "Compute predictions ŷ and goodness-of-fit R² cleanly from the working table"
+    ],
+    "prerequisites": [
+      "Means x̄, ȳ",
+      "Summation tables",
+      "Partial derivatives"
+    ],
+    "realWorldRelevance": "Linear regression is the benchmark predictive and econometric model across finance, epidemiology, pricing, and engineering calibration."
+  },
+  "statement": {
+    "fullMarkdown": "The table shows the years of experience (x) and the salary (y, in lakh rupees per year) of five people. Find the least squares line, and predict the salary for 6 years of experience.\n\n| Experience x | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| Salary y | 2 | 4 | 5 | 4 | 5 |",
+    "given": "The table shows the years of experience (x) and the salary (y, in lakh rupees per year) of five people. 1 3 5 --- --- --- 2 5 5 |",
+    "find": "Find the least squares line, and predict the salary for 6 years of experience.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Ordinary Least Squares (OLS) fits ŷ = w₀ + w₁x by minimizing SSE = Σ(yᵢ − w₀ − w₁xᵢ)². Setting both partial derivatives to zero yields w₁ = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)² and w₀ = ȳ − w₁x̄.",
+    "terminology": [
+      {
+        "term": "Slope (w₁)",
+        "meaning": "Expected change in y for a +1 unit increase in x."
+      },
+      {
+        "term": "Intercept (w₀)",
+        "meaning": "Predicted y when x = 0; anchors the line through (x̄, ȳ)."
+      },
+      {
+        "term": "SSE (Sum of Squared Errors)",
+        "meaning": "Σ(yᵢ − ŷᵢ)² minimized globally by OLS."
+      }
+    ],
+    "intuition": "Think of vertical rubber bands connecting each data point to the line; OLS finds the exact angle and height where all upward and downward pulls balance to zero torque!",
+    "howItWorks": "1) Compute x̄ and ȳ. 2) Build table columns: x, y, (x − x̄), (y − ȳ), (x − x̄)(y − ȳ), (x − x̄)². 3) Sum the last two columns and divide for w₁. 4) Compute w₀ = ȳ − w₁x̄. 5) Check Σ(y − ŷ) = 0.",
+    "whyUsed": "Closed-form, globally optimal (strictly convex), interpretable, and requires zero hyperparameter tuning.",
+    "whenToApply": "Single-feature regression tables and gradient-descent comparison problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Use the same formulas: w₁ = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)² and w₀ = ȳ − w₁x̄.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The means are x̄ = 15 ÷ 5 = 3 and ȳ = 20 ÷ 5 = 4.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Fill in the table.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| x | y | x − x̄ | y − ȳ | (x − x̄)(y − ȳ) | (x − x̄)² |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 2 | −2 | −2 | 4 | 4 |\n| 2 | 4 | −1 | 0 | 0 | 1 |\n| 3 | 5 | 0 | 1 | 0 | 0 |\n| 4 | 4 | 1 | 0 | 0 | 1 |\n| 5 | 5 | 2 | 1 | 2 | 4 |\n| *Total* | | | | *6* | *10* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Slope: w₁ = 6 ÷ 10 = 0.6",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "3. Slope: w₁ = 6 ÷ 10 = 0.6.\n4. Intercept: w₀ = 4 − 0.6 × 3 = 2.2.\n5. For 6 years: ŷ = 2.2 + 0.6 × 6 = 5.8.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The line is *ŷ = 2.2 + 0.6x*, and the prediction is *5.8 lakh*. Each extra year adds 0.6 lakh. The SSE of this line is 2.4. Try to find the line yourself in the figure.",
+      "result": "The line is ŷ = 2.2 + 0.6x, and the prediction is 5.8 lakh. Each extra year adds 0.6 lakh. The SSE of this line is 2.4. Try to find the line yourself in the figure."
+    }
+  ],
+  "conclusion": "The line is *ŷ = 2.2 + 0.6x*, and the prediction is *5.8 lakh*. Each extra year adds 0.6 lakh. The SSE of this line is 2.4. Try to find the line yourself in the figure.",
+  "diagram": {
+    "kind": "scatter-line",
+    "title": "Least Squares — Least Squares Regression & Prediction (Experience vs Salary)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Least Squares Regression & Prediction (Experience vs Salary).",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+      "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+      "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+    "teaches": "Explains ordinary least squares line fitting, squared residuals, and R² goodness-of-fit."
+  },
+  "workedExample": {
+    "title": "OLS Line Through (1, 3), (2, 5), (3, 7), (4, 11)",
+    "given": "x = [1, 2, 3, 4], y = [3, 5, 7, 11].",
+    "required": "Find w₁, w₀, and predict ŷ at x = 5.",
+    "steps": [
+      {
+        "label": "Step 1: Means",
+        "detail": "x̄ = 10/4 = 2.5; ȳ = 26/4 = 6.5."
+      },
+      {
+        "label": "Step 2: Deviation sums",
+        "detail": "x−x̄ = [−1.5, −0.5, 0.5, 1.5]; y−ȳ = [−3.5, −1.5, 0.5, 4.5]. Σ(x−x̄)(y−ȳ) = 5.25 + 0.75 + 0.25 + 6.75 = 13.0. Σ(x−x̄)² = 2.25 + 0.25 + 0.25 + 2.25 = 5.0."
+      },
+      {
+        "label": "Step 3: Slope and intercept",
+        "detail": "w₁ = 13.0 / 5.0 = 2.6. w₀ = 6.5 − 2.6(2.5) = 6.5 − 6.5 = 0.0."
+      },
+      {
+        "label": "Step 4: Predict at x = 5",
+        "detail": "ŷ(5) = 0.0 + 2.6(5) = 13.0."
+      }
+    ],
+    "finalAnswer": "ŷ = 2.6x; prediction at x = 5 is 13.0.",
+    "explanation": "Checking residuals: [3−2.6, 5−5.2, 7−7.8, 11−10.4] = [+0.4, −0.2, −0.8, +0.6], sum = 0.0!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Flipping the denominator to Σ(yᵢ − ȳ)² instead of Σ(xᵢ − x̄)²!",
+      "Forgetting to compute w₀ = ȳ − w₁x̄ after finding w₁."
+    ],
+    "examTips": [
+      "Quick self-check: plug x = x̄ into your equation ŷ = w₀ + w₁x—it MUST output ȳ exactly!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on linear regression & least squares and look for Find the least squares line, and predict the salary for 6 years of experience.",
+    "approachSummary": "1) Compute x̄ and ȳ. 2) Build table columns: x, y, (x − x̄), (y − ȳ), (x − x̄)(y − ȳ), (x − x̄)². 3) Sum the last two columns and divide for w₁. 4) Compute w₀ = ȳ − w₁x̄. 5) Check Σ(y − ŷ) = 0."
+  },
+  "practice": [
+    {
+      "id": "unit-4-salary-least-squares-q1",
+      "difficulty": "beginner",
+      "question": "If Σ(x − x̄)(y − ȳ) = 24, Σ(x − x̄)² = 8, x̄ = 3, and ȳ = 15, what is the OLS equation?",
+      "options": [
+        "ŷ = 6 + 3x",
+        "ŷ = 3 + 6x",
+        "ŷ = 15 + 3x",
+        "ŷ = 3x"
+      ],
+      "answerIndex": 0,
+      "hint": "w₁ = 24/8 = 3, then w₀ = 15 − 3(3).",
+      "explanation": "w₁ = 24 / 8 = 3; w₀ = 15 − 3(3) = 6 → ŷ = 6 + 3x."
+    },
+    {
+      "id": "unit-4-salary-least-squares-q2",
+      "difficulty": "intermediate",
+      "question": "For any OLS line with an intercept w₀, what must the sum of all training residuals Σ(yᵢ − ŷᵢ) equal?",
+      "options": [
+        "1",
+        "Always positive",
+        "Exactly 0",
+        "Equal to R²"
+      ],
+      "answerIndex": 2,
+      "hint": "Remember the first-order optimality condition ∂SSE/∂w₀ = −2Σ(yᵢ − ŷᵢ) = 0.",
+      "explanation": "Setting ∂SSE/∂w₀ = 0 mathematically forces Σ(yᵢ − ŷᵢ) = 0."
+    },
+    {
+      "id": "unit-4-salary-least-squares-q3",
+      "difficulty": "exam-level",
+      "question": "When should you prefer Gradient Descent over the Normal Equation for linear regression?",
+      "options": [
+        "When n = 5 and d = 1",
+        "When the number of features d is very large (e.g., d = 50,000), because inverting XᵀX costs O(d³)",
+        "Because Gradient Descent gives a different global minimum",
+        "Never—the Normal Equation is always faster"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about matrix inversion complexity O(d³) vs O(nd) per step.",
+      "explanation": "Both solve the exact same convex problem, but (XᵀX)⁻¹ becomes prohibitively expensive in O(d³) time and O(d²) memory when d is huge."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "linear-reg-model",
+      "name": "Linear Regression Model",
+      "latex": "\\hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \\cdots + w_d x_d = \\mathbf{w}^T \\mathbf{x}",
+      "meaning": "Predicts a continuous output as a weighted linear combination of input features."
+    },
+    {
+      "id": "ols-slope",
+      "name": "Closed-Form Least Squares Line",
+      "latex": "w_1 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}, \\qquad w_0 = \\bar{y} - w_1\\bar{x}",
+      "meaning": "Unique global minimizer of SSE for single-variable linear regression."
+    },
+    {
+      "id": "r-squared",
+      "name": "Coefficient of Determination (R²)",
+      "latex": "R^2 = 1 - \\frac{\\text{SSE}}{\\text{SST}} = 1 - \\frac{\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}",
+      "meaning": "Fraction of target variance explained by the model (1 = perfect fit; 0 = no better than predicting ȳ)."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+      "path": "/problems/unit-04/ridge-lasso-slope",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+      "path": "/problems/unit-04/salary-normal-equation",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-hours-gradient-descent",
+      "slug": "hours-gradient-descent",
+      "unitSlug": "unit-04",
+      "title": "Linear Regression Fitted with Gradient Descent",
+      "difficulty": "exam-level",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/hours-gradient-descent"
+    },
+    {
+      "id": "unit-4-hours-least-squares",
+      "slug": "hours-least-squares",
+      "unitSlug": "unit-04",
+      "title": "Simple Linear Regression via Ordinary Least Squares (Hours vs Marks)",
+      "difficulty": "intermediate",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/hours-least-squares"
+    },
+    {
+      "id": "unit-4-house-normal-equation",
+      "slug": "house-normal-equation",
+      "unitSlug": "unit-04",
+      "title": "Multiple Linear Regression via Normal Equation (House Price)",
+      "difficulty": "exam-level",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/house-normal-equation"
+    },
+    {
+      "id": "unit-4-salary-normal-equation",
+      "slug": "salary-normal-equation",
+      "unitSlug": "unit-04",
+      "title": "Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+      "difficulty": "exam-level",
+      "topicTitle": "Linear Regression & Least Squares",
+      "path": "/problems/unit-04/salary-normal-equation"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "id": "unit-4-one-patient",
+  "slug": "one-patient",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 16,
+  "title": "Linear Feature Attribution & SHAP-Style Contribution Analysis",
+  "originalTitle": "one patient",
+  "topicSlug": "interpretability",
+  "topicTitle": "Interpretability",
+  "lessonPath": "/learn/unit-4/interpretability",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Decompose a linear model's prediction for one individual into exact per-feature additive contributions wⱼ(xⱼ − x̄ⱼ)",
+      "Verify that base value + sum of all feature contributions equals the exact model score z",
+      "Connect linear additive attributions to local explanation methods (SHAP / LIME)"
+    ],
+    "prerequisites": [
+      "Linear equations and averages"
+    ],
+    "realWorldRelevance": "Regulated industries (healthcare diagnostics, credit lending, insurance) legally require transparent explanations showing WHY a specific person received a prediction."
+  },
+  "statement": {
+    "fullMarkdown": "A linear model of the risk of diabetes is z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age. The average patient has glucose 120, BMI 30 and age 40. A new patient has glucose 160, BMI 35 and age 50. Explain the prediction with SHAP values. The numbers are made up for this page.",
+    "given": "A linear model of the risk of diabetes is z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age. The average patient has glucose 120, BMI 30 and age 40. A new patient has glucose 160, BMI 35 and age 50. Explain the prediction with SHAP values. The numbers are made up for this page.",
+    "find": "Compute the required solution and verify all intermediate steps.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "For a linear model z = b + Σ wⱼxⱼ, the local additive attribution (exact linear SHAP value) of feature j relative to an average baseline x̄ is φⱼ = wⱼ(xⱼ − x̄ⱼ). The baseline score z̄ plus the sum of all φⱼ exactly reconstructs the individual's score z.",
+    "terminology": [
+      {
+        "term": "Baseline / Expected Score (z̄)",
+        "meaning": "Model output for the average individual x̄."
+      },
+      {
+        "term": "Feature Contribution (φⱼ)",
+        "meaning": "wⱼ(xⱼ − x̄ⱼ): positive pushes risk UP above average; negative pulls risk DOWN."
+      },
+      {
+        "term": "Local Accuracy (Efficiency)",
+        "meaning": "z̄ + Σ φⱼ = z (contributions account for 100% of the gap from average)."
+      }
+    ],
+    "intuition": "Knowing a patient's risk score is +1.4 doesn't tell a doctor what to treat; breaking +1.4 into '+1.6 from high glucose, −0.2 from low BMI' pinpoints the exact driver!",
+    "howItWorks": "1) Compute baseline z̄ at average values. 2) For each feature, compute (xⱼ − x̄ⱼ) and multiply by wⱼ. 3) Sum z̄ + Σ φⱼ and confirm it matches direct evaluation z(x). 4) Rank features by |φⱼ|.",
+    "whyUsed": "Turns opaque numeric scores into auditable, actionable individual explanations.",
+    "whenToApply": "Patient/applicant explanation and additive feature-attribution questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "For a linear model with independent features, the SHAP value of a feature is:\n\n*weight × (patient's value − average value)*\n\nPrediction = average prediction + all the SHAP values. Then P = σ(z) = 1 ÷ (1 + e⁻ᶻ).",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Average patient: z = −8 + 0.04 × 120 + 0.05 × 30 + 0.02 × 40 = −8 + 4.8 + 1.5 + 0.8 = −0.9. The probability is 0.29.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Find the SHAP value of each feature.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Feature | Average | Patient | Weight | SHAP value |\n| --- | --- | --- | --- | --- |\n| Glucose | 120 | 160 | 0.04 | 0.04 × 40 = *+1.60* |\n| BMI | 30 | 35 | 0.05 | 0.05 × 5 = *+0.25* |\n| Age | 40 | 50 | 0.02 | 0.02 × 10 = *+0.20* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Execute Step 5",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "3. This patient: z = −0.9 + 1.60 + 0.25 + 0.20 = 1.15. The probability is 0.76.\n\nPut the values into the model: −8 + 6.4 + 1.75 + 1.0 = 1.15.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The risk goes up from *0.29* to *0.76*, mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.",
+      "result": "The risk goes up from 0.29 to 0.76, mainly because of the glucose level. Change the values in the figure and see how the explanation changes."
+    }
+  ],
+  "conclusion": "The risk goes up from *0.29* to *0.76*, mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Explain — Linear Feature Attribution & SHAP-Style Contribution Analysis",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Linear Feature Attribution & SHAP-Style Contribution Analysis.",
+    "barData": [
+      {
+        "label": "Glucose",
+        "value": 0.04
+      },
+      {
+        "label": "BMI",
+        "value": 0.05
+      },
+      {
+        "label": "Age",
+        "value": 0.02
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+      "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+      "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+    "teaches": "Explains ordinary least squares line fitting, squared residuals, and R² goodness-of-fit."
+  },
+  "workedExample": {
+    "title": "Explaining One Loan Applicant's Credit Score",
+    "given": "Score z = −2 + 0.05(income) − 0.10(debt_ratio). Average applicant: income = 60, debt_ratio = 20. New applicant: income = 80, debt_ratio = 35.",
+    "required": "Compute baseline score, each feature's contribution, and identify the dominant factor.",
+    "steps": [
+      {
+        "label": "Step 1: Baseline score z̄",
+        "detail": "z̄ = −2 + 0.05(60) − 0.10(20) = −2 + 3 − 2 = −1.0."
+      },
+      {
+        "label": "Step 2: Feature contributions φⱼ = wⱼ(xⱼ − x̄ⱼ)",
+        "detail": "Income: 0.05(80 − 60) = +1.00. Debt ratio: −0.10(35 − 20) = −1.50."
+      },
+      {
+        "label": "Step 3: Check exact sum",
+        "detail": "z = z̄ + 1.00 − 1.50 = −1.50. Direct check: −2 + 0.05(80) − 0.10(35) = −2 + 4 − 3.5 = −1.50 ✓."
+      }
+    ],
+    "finalAnswer": "Income lifts score by +1.00, but high debt ratio pulls it down by −1.50 (dominant driver), leaving z = −1.50.",
+    "explanation": "Even with above-average income, the debt ratio deviation dominates the local explanation."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Comparing raw weights wⱼ without multiplying by (xⱼ − x̄ⱼ)—a tiny weight on glucose (0.04) can dominate if glucose jumps by +60!",
+      "Forgetting to verify that z̄ + Σ φⱼ equals the direct score z."
+    ],
+    "examTips": [
+      "Always check the additive identity z̄ + Σ φⱼ = z before writing your final sentence—it catches 100% of sign errors."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on interpretability and look for Compute the required solution and verify all intermediate steps.",
+    "approachSummary": "1) Compute baseline z̄ at average values. 2) For each feature, compute (xⱼ − x̄ⱼ) and multiply by wⱼ. 3) Sum z̄ + Σ φⱼ and confirm it matches direct evaluation z(x). 4) Rank features by |φⱼ|."
+  },
+  "practice": [
+    {
+      "id": "unit-4-one-patient-q1",
+      "difficulty": "beginner",
+      "question": "In z = 1 + 2x₁ − 3x₂, if x₁ is +4 above average and x₂ is +1 above average, what are their local contributions?",
+      "options": [
+        "+8 and −3",
+        "+2 and −3",
+        "+4 and +1",
+        "+8 and +3"
+      ],
+      "answerIndex": 0,
+      "hint": "Multiply each weight by its deviation from average.",
+      "explanation": "φ₁ = 2(+4) = +8; φ₂ = −3(+1) = −3."
+    },
+    {
+      "id": "unit-4-one-patient-q2",
+      "difficulty": "intermediate",
+      "question": "Why can a feature with a SMALL numerical weight w₁ = 0.02 still be the largest driver of a patient's risk?",
+      "options": [
+        "Because weights don't matter",
+        "Because contribution is w₁(x₁ − x̄₁), so a large unit deviation (e.g., +100 mg/dL) makes w₁Δx₁ huge",
+        "Only negative weights matter",
+        "Because baseline is zero"
+      ],
+      "answerIndex": 1,
+      "hint": "Contribution depends on BOTH weight and deviation magnitude.",
+      "explanation": "Feature scales differ widely: 0.02 × 100 = +2.0 easily outweighs 0.5 × 1 = +0.5."
+    },
+    {
+      "id": "unit-4-one-patient-q3",
+      "difficulty": "exam-level",
+      "question": "What property guarantees that SHAP explanations for a prediction sum cleanly to (prediction − baseline)?",
+      "options": [
+        "Sparsity",
+        "Local accuracy (efficiency)",
+        "Monotonicity only",
+        "Orthogonality"
+      ],
+      "answerIndex": 1,
+      "hint": "It ensures no part of the prediction gap is left unexplained.",
+      "explanation": "Local accuracy (efficiency) requires φ₀ + Σ φⱼ = f(x), ensuring attributions completely decompose the model output."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "linear-shap",
+      "name": "Linear Local Feature Contribution (SHAP)",
+      "latex": "\\phi_j(\\mathbf{x}) = w_j (x_j - \\bar{x}_j), \\qquad z(\\mathbf{x}) = z(\\bar{\\mathbf{x}}) + \\sum_{j=1}^{d} \\phi_j(\\mathbf{x})",
+      "meaning": "Decomposes any individual prediction cleanly into exact per-feature drivers."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Computing Node Entropy and Gini Impurity (6 Yes, 2 No)",
+      "path": "/problems/unit-04/node-impurity",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Deriving the 36.8% Out-of-Bag (OOB) Sample Fraction (1/e)",
+      "path": "/problems/unit-04/oob-share",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    },
+    {
+      "id": "unit-4-choose-depth",
+      "slug": "choose-depth",
+      "unitSlug": "unit-04",
+      "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/choose-depth"
+    },
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    }
+  ]
+}

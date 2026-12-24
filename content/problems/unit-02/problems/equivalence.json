@@ -1,0 +1,252 @@
+{
+  "id": "unit-2-equivalence",
+  "slug": "equivalence",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 10,
+  "title": "Logical Equivalence Proof: S → T ≡ ¬S ∨ T",
+  "originalTitle": "equivalence",
+  "topicSlug": "propositional-logic",
+  "topicTitle": "Propositional Logic",
+  "lessonPath": "/learn/unit-2/propositional-logic",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Construct clean truth tables systematically from atomic propositions to compound formulas",
+      "Classify any formula as a tautology (all T), contradiction (all F), or contingency (mixed T/F)",
+      "Verify logical equivalence (identical final columns) and semantic entailment KB ⊨ α"
+    ],
+    "prerequisites": [
+      "Boolean operators ¬, ∧, ∨, →, ↔"
+    ],
+    "realWorldRelevance": "Propositional logic drives digital circuit verification, SAT solvers, software model checkers, and database query optimization."
+  },
+  "statement": {
+    "fullMarkdown": "Show that *S → T ≡ ¬S ∨ T*.",
+    "given": "Show that S → T ≡ ¬S ∨ T.",
+    "find": "Show that S → T ≡ ¬S ∨ T.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Propositional logic evaluates compound statements over Boolean truth assignments (2ⁿ rows for n variables). A formula is a tautology if true in every row, a contradiction if false in every row, and a contingency otherwise. KB ⊨ α holds iff α is true in every row where all sentences in KB are true.",
+    "terminology": [
+      {
+        "term": "Implication (P → Q)",
+        "meaning": "False ONLY when P is True and Q is False; equivalent to ¬P ∨ Q."
+      },
+      {
+        "term": "Tautology / Valid",
+        "meaning": "True under every possible truth assignment (every row = T)."
+      },
+      {
+        "term": "Contradiction / Unsatisfiable",
+        "meaning": "False under every possible truth assignment (every row = F)."
+      },
+      {
+        "term": "Entailment (KB ⊨ α)",
+        "meaning": "Every model (row) making KB true also makes α true."
+      }
+    ],
+    "intuition": "A truth table is an exhaustive check of every possible universe—there is zero guesswork because you literally inspect all 2ⁿ worlds.",
+    "howItWorks": "List all 2ⁿ combinations of atomic propositions, add one intermediate column per sub-expression (inside-out), compute the final column(s), and inspect all rows to classify or check entailment.",
+    "whyUsed": "Provides a 100% sound and complete decision procedure for propositional validity, equivalence, and entailment.",
+    "whenToApply": "Use for tautology/contradiction/contingency classification, equivalence proofs, and truth-table checks of inference rules like Modus Ponens."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Build one truth table with both statements. They are equivalent if their columns are the same in *every row*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| S | T | S → T | ¬S | ¬S ∨ T | Same? |\n| --- | --- | --- | --- | --- | --- |\n| T | T | *T* | F | *T* | Yes |\n| T | F | *F* | F | *F* | Yes |\n| F | T | *T* | T | *T* | Yes |\n| F | F | *T* | T | *T* | Yes |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The two columns are the same, so *S → T ≡ ¬S ∨ T*. We can always replace → with ¬ and ∨.",
+      "result": "The two columns are the same, so S → T ≡ ¬S ∨ T. We can always replace → with ¬ and ∨."
+    }
+  ],
+  "conclusion": "The two columns are the same, so *S → T ≡ ¬S ∨ T*. We can always replace → with ¬ and ∨.",
+  "diagram": {
+    "kind": "truth-table",
+    "title": "Visual Explanation — Logical Equivalence Proof: S → T ≡ ¬S ∨ T",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Logical Equivalence Proof: S → T ≡ ¬S ∨ T.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+      "alt": "Venn diagram illustrating logical intersection A and B",
+      "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "ZciBDzbPunk",
+    "title": "Resolution in Propositional Logic",
+    "source": "Sudhakar Atchala · AI Lecture Series",
+    "url": "https://www.youtube.com/watch?v=ZciBDzbPunk",
+    "teaches": "Demonstrates CNF conversion and resolution refutation on propositional knowledge bases."
+  },
+  "workedExample": {
+    "title": "Truth Table Check for Contrapositive Equivalence: (P → Q) ≡ (¬Q → ¬P)",
+    "given": "Two formulas: F₁ = P → Q and F₂ = ¬Q → ¬P.",
+    "required": "Prove via truth table that F₁ and F₂ are logically equivalent.",
+    "steps": [
+      {
+        "label": "Row 1 (P=T, Q=T)",
+        "detail": "¬P=F, ¬Q=F. F₁: T→T = T. F₂: F→F = T."
+      },
+      {
+        "label": "Row 2 (P=T, Q=F)",
+        "detail": "¬P=F, ¬Q=T. F₁: T→F = F. F₂: T→F = F."
+      },
+      {
+        "label": "Row 3 (P=F, Q=T)",
+        "detail": "¬P=T, ¬Q=F. F₁: F→T = T. F₂: F→T = T."
+      },
+      {
+        "label": "Row 4 (P=F, Q=F)",
+        "detail": "¬P=T, ¬Q=T. F₁: F→F = T. F₂: T→T = T."
+      },
+      {
+        "label": "Compare columns",
+        "detail": "Both columns read (T, F, T, T)—identical in every row!"
+      }
+    ],
+    "finalAnswer": "(P → Q) ≡ (¬Q → ¬P) is verified across all 4 truth assignments.",
+    "explanation": "Because F₁ and F₂ match in every possible world, (P → Q) ↔ (¬Q → ¬P) is a tautology."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Thinking F → T or F → F evaluates to False—an implication P → Q is ONLY False when P=T and Q=F!",
+      "Checking entailment KB ⊨ α on rows where KB is False—only rows where the ENTIRE KB is True matter."
+    ],
+    "examTips": [
+      "Always build intermediate columns (¬P, P ∧ Q, etc.) rather than computing compound formulas in your head.",
+      "Double-check row order: for 2 variables use TT, TF, FT, FF; for 3 variables use 8 rows cleanly."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on propositional logic and look for Show that S → T ≡ ¬S ∨ T.",
+    "approachSummary": "List all 2ⁿ combinations of atomic propositions, add one intermediate column per sub-expression (inside-out), compute the final column(s), and inspect all rows to classify or check entailment."
+  },
+  "practice": [
+    {
+      "id": "unit-2-equivalence-q1",
+      "difficulty": "beginner",
+      "question": "When is the implication P → Q evaluated as FALSE?",
+      "options": [
+        "When P = F and Q = F",
+        "When P = T and Q = F",
+        "When P = F and Q = T",
+        "When P = T and Q = T"
+      ],
+      "answerIndex": 1,
+      "hint": "A promise 'If P then Q' is broken only when the condition holds but the promise fails.",
+      "explanation": "P → Q is false exclusively in the row P = True, Q = False."
+    },
+    {
+      "id": "unit-2-equivalence-q2",
+      "difficulty": "intermediate",
+      "question": "Classify the formula P ∨ ¬P.",
+      "options": [
+        "Contradiction",
+        "Contingency",
+        "Tautology",
+        "Unsatisfiable"
+      ],
+      "answerIndex": 2,
+      "hint": "Test P = T and P = F.",
+      "explanation": "Whether P is True or False, either P or ¬P is True, so every row evaluates to True (tautology)."
+    },
+    {
+      "id": "unit-2-equivalence-q3",
+      "difficulty": "exam-level",
+      "question": "How many rows does a complete truth table have for a formula containing 4 distinct propositional variables?",
+      "options": [
+        "8",
+        "12",
+        "16",
+        "32"
+      ],
+      "answerIndex": 2,
+      "hint": "Each variable has 2 independent truth values.",
+      "explanation": "With n = 4 variables, there are 2⁴ = 16 possible truth assignments."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "implication-equiv",
+      "name": "Implication Equivalence",
+      "latex": "(P \\rightarrow Q) \\equiv (\\neg P \\lor Q), \\qquad (P \\leftrightarrow Q) \\equiv (P \\rightarrow Q) \\land (Q \\rightarrow P)",
+      "meaning": "First step of converting any logical sentence into Conjunctive Normal Form (CNF) for resolution."
+    },
+    {
+      "id": "demorgan-laws",
+      "name": "De Morgan's Laws",
+      "latex": "\\neg(P \\land Q) \\equiv (\\neg P \\lor \\neg Q), \\qquad \\neg(P \\lor Q) \\equiv (\\neg P \\land \\neg Q)",
+      "meaning": "Pushes negations inward onto atomic literals during CNF conversion while flipping ∧ ↔ ∨."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Translating English Sentences into First-Order Logic",
+      "path": "/problems/unit-02/english-to-fol",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Monte Carlo Sampling: Estimating π from Random Points",
+      "path": "/problems/unit-02/estimate-pi",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-contingency",
+      "slug": "contingency",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Classification: Contingency P → (P ∧ Q)",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/contingency"
+    },
+    {
+      "id": "unit-2-contradiction",
+      "slug": "contradiction",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Proof: Contradiction (P ∧ Q) ∧ ¬P",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/contradiction"
+    },
+    {
+      "id": "unit-2-modus-ponens-proof",
+      "slug": "modus-ponens-proof",
+      "unitSlug": "unit-02",
+      "title": "Semantic Entailment Check for Modus Ponens",
+      "difficulty": "intermediate",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/modus-ponens-proof"
+    },
+    {
+      "id": "unit-2-tautology",
+      "slug": "tautology",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Proof: Tautology (P → Q) ↔ (¬P ∨ Q)",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/tautology"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "id": "unit-4-tennis-branches",
+  "slug": "tennis-branches",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 27,
+  "title": "Completing Subtree Splits & Prediction on Play Tennis",
+  "originalTitle": "Building the play tennis tree",
+  "topicSlug": "decision-trees",
+  "topicTitle": "Decision Trees",
+  "lessonPath": "/learn/unit-4/decision-trees",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 14,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Calculate Shannon Entropy H(S) = −Σ pᵢ log₂(pᵢ) and Gini Impurity 1 − Σ pᵢ² for any node",
+      "Compute Information Gain and Gini Reduction across candidate features to choose the best root/subtree split",
+      "Grow a complete decision tree recursively until every branch reaches a pure leaf"
+    ],
+    "prerequisites": [
+      "Logarithms base 2 (log₂)",
+      "Weighted averages"
+    ],
+    "realWorldRelevance": "Decision trees power interpretable credit-scoring rules, clinical triage protocols, and serve as the base learners inside Random Forests, XGBoost, and LightGBM."
+  },
+  "statement": {
+    "fullMarkdown": "Outlook is the root of the play tennis tree. Complete the Sunny and Rain branches. What does the tree predict for a sunny day with high humidity?",
+    "given": "Outlook is the root of the play tennis tree.",
+    "find": "Complete the Sunny and Rain branches. What does the tree predict for a sunny day with high humidity?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Decision trees recursively partition data by picking the feature split that maximizes impurity reduction: ID3/C4.5 maximize Information Gain = H(S) − Σ (|Sᵥ|/|S|) H(Sᵥ) using base-2 Entropy, while CART minimizes weighted Gini impurity G(S) = 1 − Σ pᵢ².",
+    "terminology": [
+      {
+        "term": "Pure Node",
+        "meaning": "All samples belong to one class → Entropy = 0 and Gini = 0 (becomes a leaf!)."
+      },
+      {
+        "term": "Maximum Impurity (Binary 50/50)",
+        "meaning": "Entropy = 1.0 bit; Gini = 0.50."
+      },
+      {
+        "term": "Information Gain",
+        "meaning": "Parent entropy minus the size-weighted average entropy of the child branches."
+      }
+    ],
+    "intuition": "Ask the question that splits the mixed pile into the cleanest (purest) sub-piles as fast as possible—just like the smartest first question in the game '20 Questions'!",
+    "howItWorks": "1) Compute parent impurity H(S) (or G(S)). 2) For each candidate attribute, group rows by attribute value, compute each child's impurity, and take the weighted average by |Sᵥ|/|S|. 3) Subtract from parent impurity and select the attribute with the LARGEST gain/reduction. 4) Recurse on impure branches.",
+    "whyUsed": "Naturally handles mixed numeric/categorical data, needs zero feature scaling, and produces transparent human-readable rules.",
+    "whenToApply": "Node impurity, Play Tennis root selection (ID3 & CART), and subtree construction exams."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Use *only the days that reach the branch*. Find the information gain of the other features again, and choose the highest.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "1. *Sunny branch.* It has 2 Yes and 3 No, so its entropy is 0.971. The gains are:\n\n| Feature | Gain in the Sunny branch |\n| --- | --- |\n| *Humidity* | *0.971* |\n| Temperature | 0.571 |\n| Wind | 0.020 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "2. Choose Humidity. All 3 days with High humidity are No, and both days with Normal humidity are Yes. So both groups are pure.\n3. *Rain branch.* It has 3 Yes and 2 No, so its entropy is also 0.971. The gain of Wind is 0.971, the highest possible value.\n4. Choose Wind. All 3 days with Weak wind are Yes, and both days with Strong wind are No. So both groups are pure.\n5. All the leaves are pure, so stop.\n6. For the new day, follow Outlook = Sunny and then Humidity = High.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The tree predicts *No*. Go through the steps in the figure. You can also choose C4.5 or CART.",
+      "result": "The tree predicts No. Go through the steps in the figure. You can also choose C4.5 or CART."
+    }
+  ],
+  "conclusion": "The tree predicts *No*. Go through the steps in the figure. You can also choose C4.5 or CART.",
+  "diagram": {
+    "kind": "decision-tree",
+    "title": "Decision Tree — Completing Subtree Splits & Prediction on Play Tennis",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Completing Subtree Splits & Prediction on Play Tennis.",
+    "barData": [
+      {
+        "label": "Humidity",
+        "value": 0.971
+      },
+      {
+        "label": "Temperature",
+        "value": 0.571
+      },
+      {
+        "label": "Wind",
+        "value": 0.02
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/decision-tree-cart.png",
+      "alt": "Decision tree classifying Titanic survival splits by sex, age, and family size",
+      "caption": "A CART decision tree splits data recursively into interpretable yes/no branches.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "_L39rN6gz7Y",
+    "title": "Decision and Classification Trees, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+    "teaches": "Walks through calculating Gini impurity, entropy, and information gain to pick root and child splits."
+  },
+  "workedExample": {
+    "title": "Entropy and Gini of a Node with 3 Yes and 1 No",
+    "given": "A node contains 4 samples: 3 Yes (p₁ = 3/4 = 0.75) and 1 No (p₂ = 1/4 = 0.25).",
+    "required": "Compute Entropy H(S) and Gini Impurity G(S).",
+    "steps": [
+      {
+        "label": "Step 1: Class proportions",
+        "detail": "p₁ = 0.75, p₂ = 0.25 (check: sum = 1)."
+      },
+      {
+        "label": "Step 2: Entropy H(S)",
+        "detail": "H = −[0.75 log₂(0.75) + 0.25 log₂(0.25)] = −[0.75(−0.415) + 0.25(−2.0)] = 0.311 + 0.500 = 0.811 bits."
+      },
+      {
+        "label": "Step 3: Gini Impurity G(S)",
+        "detail": "G = 1 − (0.75² + 0.25²) = 1 − (0.5625 + 0.0625) = 1 − 0.625 = 0.375."
+      }
+    ],
+    "finalAnswer": "Entropy = 0.811 bits; Gini = 0.375.",
+    "explanation": "Both are strictly below maximum binary impurity (1.0 for Entropy, 0.5 for Gini) because the node leans 75% toward Yes."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Using natural log (ln) or log₁₀ instead of base-2 log₂ for Information Gain Entropy!",
+      "Taking a plain unweighted average of child entropies instead of weighting each branch by |Sᵥ| / |S|!",
+      "Forgetting that 0 · log₂(0) is defined as 0 (pure branch contributes 0 to weighted entropy)."
+    ],
+    "examTips": [
+      "Memorize common binary entropies to check speed: (1/2, 1/2)→1.000, (3/4, 1/4)→0.811, (2/3, 1/3)→0.918, (3/5, 2/5)→0.971, (9/14, 5/14)→0.940!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on decision trees and look for Complete the Sunny and Rain branches. What does the tree predict for a sunny day with high humidity?",
+    "approachSummary": "1) Compute parent impurity H(S) (or G(S)). 2) For each candidate attribute, group rows by attribute value, compute each child's impurity, and take the weighted average by |Sᵥ|/|S|. 3) Subtract from parent impurity and select the attribute with the LARGEST gain/reduction. 4) Recurse on impure branches."
+  },
+  "practice": [
+    {
+      "id": "unit-4-tennis-branches-q1",
+      "difficulty": "beginner",
+      "question": "A leaf node contains 5 Yes samples and 0 No samples. What are its Entropy and Gini impurity?",
+      "options": [
+        "Entropy = 1, Gini = 0.5",
+        "Entropy = 0, Gini = 0",
+        "Entropy = 0, Gini = 1",
+        "Undefined"
+      ],
+      "answerIndex": 1,
+      "hint": "A pure node has zero uncertainty.",
+      "explanation": "With p₁ = 1, p₂ = 0: H = −1·log₂(1) = 0 and Gini = 1 − 1² = 0."
+    },
+    {
+      "id": "unit-4-tennis-branches-q2",
+      "difficulty": "intermediate",
+      "question": "What is the Gini impurity of a 50/50 balanced binary node (5 Yes, 5 No)?",
+      "options": [
+        "0.00",
+        "0.25",
+        "0.50",
+        "1.00"
+      ],
+      "answerIndex": 2,
+      "hint": "Gini = 1 − (0.5² + 0.5²).",
+      "explanation": "1 − (0.25 + 0.25) = 0.50 (maximum Gini for 2 classes)."
+    },
+    {
+      "id": "unit-4-tennis-branches-q3",
+      "difficulty": "exam-level",
+      "question": "Parent node has H(S) = 1.00 bit (4 Yes, 4 No). Feature F splits it into Left (4 Yes, 0 No) and Right (0 Yes, 4 No). What is Information Gain(S, F)?",
+      "options": [
+        "0.00 bits",
+        "0.50 bits",
+        "1.00 bit",
+        "2.00 bits"
+      ],
+      "answerIndex": 2,
+      "hint": "Both child branches are 100% pure (H = 0).",
+      "explanation": "Weighted child entropy = (4/8)(0) + (4/8)(0) = 0, so Gain = 1.00 − 0 = 1.00 bit (perfect split!)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "entropy",
+      "name": "Shannon Entropy",
+      "latex": "H(S) = -\\sum_{i=1}^{c} p_i \\log_2(p_i)",
+      "meaning": "Measures expected bits of class uncertainty: 0 when pure, 1 bit for 50/50 binary split."
+    },
+    {
+      "id": "gini",
+      "name": "Gini Impurity Index",
+      "latex": "\\text{Gini}(S) = 1 - \\sum_{i=1}^{c} p_i^2",
+      "meaning": "Probability of misclassifying a randomly picked sample if labelled randomly according to the node's class shares (0 = pure, 0.5 = binary max)."
+    },
+    {
+      "id": "info-gain",
+      "name": "Information Gain",
+      "latex": "\\text{Gain}(S, A) = H(S) - \\sum_{v \\in \\text{Values}(A)} \\frac{\\lvert S_v \\rvert}{\\lvert S \\rvert}\\, H(S_v)",
+      "meaning": "Expected reduction in entropy achieved by splitting node S on feature A; pick the feature with maximum Gain."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Maximum-Margin SVM Hyperplane from Two Support Vectors",
+      "path": "/problems/unit-04/svm-two-points",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Gini Impurity Reduction for Outlook Split (Play Tennis)",
+      "path": "/problems/unit-04/tennis-gini",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-node-impurity",
+      "slug": "node-impurity",
+      "unitSlug": "unit-04",
+      "title": "Computing Node Entropy and Gini Impurity (6 Yes, 2 No)",
+      "difficulty": "beginner",
+      "topicTitle": "Decision Trees",
+      "path": "/problems/unit-04/node-impurity"
+    },
+    {
+      "id": "unit-4-tennis-gini",
+      "slug": "tennis-gini",
+      "unitSlug": "unit-04",
+      "title": "Gini Impurity Reduction for Outlook Split (Play Tennis)",
+      "difficulty": "intermediate",
+      "topicTitle": "Decision Trees",
+      "path": "/problems/unit-04/tennis-gini"
+    },
+    {
+      "id": "unit-4-tennis-root",
+      "slug": "tennis-root",
+      "unitSlug": "unit-04",
+      "title": "Information Gain Root-Split Selection (Play Tennis)",
+      "difficulty": "exam-level",
+      "topicTitle": "Decision Trees",
+      "path": "/problems/unit-04/tennis-root"
+    },
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    }
+  ]
+}

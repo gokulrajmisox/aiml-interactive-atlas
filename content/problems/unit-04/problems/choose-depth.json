@@ -1,0 +1,274 @@
+{
+  "id": "unit-4-choose-depth",
+  "slug": "choose-depth",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 3,
+  "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+  "originalTitle": "Average accuracy for each depth",
+  "topicSlug": "overfitting-cross-validation",
+  "topicTitle": "Overfitting & Cross-Validation",
+  "lessonPath": "/learn/unit-4/overfitting-cross-validation",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 8,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute K-fold cross-validation mean accuracy and standard deviation cleanly",
+      "Diagnose underfitting vs overfitting when comparing candidate hyperparameters (like tree depth)",
+      "Calculate exact total model fits in Grid Search × K-Fold CV (combinations × K)"
+    ],
+    "prerequisites": [
+      "Mean and standard deviation",
+      "Train / validation / test split discipline"
+    ],
+    "realWorldRelevance": "K-fold CV and grid/random search are mandatory model-selection protocols before locking a final model for production test evaluation."
+  },
+  "statement": {
+    "fullMarkdown": "Three decision trees are compared with cross-validation. The numbers are only for illustration. Which depth should we choose?\n\n| Model | Average accuracy | Standard deviation |\n| --- | --- | --- |\n| Depth 2 | 0.81 | 0.02 |\n| Depth 5 | 0.88 | 0.02 |\n| Depth 20 | 0.83 | 0.05 |",
+    "given": "Three decision trees are compared with cross-validation. The numbers are only for illustration. Average accuracy --- 0.81 0.88 0.83",
+    "find": "Which depth should we choose?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "K-Fold Cross-Validation splits training data into K equal folds, trains K times (each time holding out 1 distinct fold for validation and training on K − 1 folds), and averages the K validation scores. Grid Search evaluates every Cartesian combination of candidate hyperparameters across all K folds, totaling (∏ |grid_j|) × K model fits.",
+    "terminology": [
+      {
+        "term": "Underfitting (High Bias)",
+        "meaning": "Model is too simple (e.g., depth 2): low accuracy on BOTH training and validation."
+      },
+      {
+        "term": "Overfitting (High Variance)",
+        "meaning": "Model is too complex (e.g., depth 20): drops on validation AND fluctuates widely across folds (high std)."
+      },
+      {
+        "term": "Test Set Isolation",
+        "meaning": "Hold out the test set completely during CV and evaluate it ONCE after selecting final hyperparameters."
+      }
+    ],
+    "intuition": "One single train/val split might just get lucky or unlucky; rotating the validation slice K times averages out luck AND exposes unstable overfit models via a high standard deviation.",
+    "howItWorks": "1) Average the K fold scores for mean accuracy. 2) Compute std across folds to check stability. 3) Pick the hyperparameter maximizing mean score with low std. 4) For Grid Search counts, multiply choices per hyperparameter × K folds (+ 1 final refit if asked).",
+    "whyUsed": "Makes every training example count for both training and validation while preventing test-set contamination.",
+    "whenToApply": "K-fold CV averages, depth selection, bias-variance diagnosis, and grid-search count problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Choose the model with the *best average score*. Also look at the standard deviation. A large one means that the model is not stable.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Depth 5 has the highest average, 0.88.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Depth 2 has a lower score. The tree is too simple, so it *underfits*.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Depth 20 also has a lower score, and it changes more between the folds (0.05). The tree is too complex, so it *overfits*.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Choose *depth 5*. Then train this tree on all the data except the test set, and test it once.",
+      "result": "Choose depth 5. Then train this tree on all the data except the test set, and test it once."
+    }
+  ],
+  "conclusion": "Choose *depth 5*. Then train this tree on all the data except the test set, and test it once.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Bars — Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Selecting Tree Depth via Cross-Validation (Underfit vs Overfit).",
+    "barData": [
+      {
+        "label": "Depth 2",
+        "value": 0.02
+      },
+      {
+        "label": "Depth 5",
+        "value": 0.02
+      },
+      {
+        "label": "Depth 20",
+        "value": 0.05
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/diagrams/overfitting-boundary.png",
+      "alt": "Comparison of smooth generalizing boundary versus wiggly overfit boundary",
+      "caption": "Overfitting chases training noise (green curve) instead of learning the smooth underlying boundary (black).",
+      "type": "diagram",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "fSytzGwwBVw",
+    "title": "Machine Learning Fundamentals: Cross Validation",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+    "teaches": "Explains K-fold cross-validation, hyperparameter model selection, and avoiding test-set leakage.",
+    "timestamps": [
+      {
+        "time": "01:18",
+        "seconds": 78,
+        "label": "Cross Validation procedure"
+      }
+    ]
+  },
+  "workedExample": {
+    "title": "Grid Search Count & 4-Fold CV Selection",
+    "given": "Grid tests C ∈ {0.1, 1, 10, 100} and kernel ∈ {linear, rbf} using 5-fold CV. Model A gets 4-fold scores [0.80, 0.82, 0.84, 0.82]; Model B gets [0.72, 0.90, 0.74, 0.88].",
+    "required": "Count total grid-search fits and choose between Model A and Model B.",
+    "steps": [
+      {
+        "label": "Step 1: Grid combinations",
+        "detail": "4 values of C × 2 kernels = 8 hyperparameter combinations."
+      },
+      {
+        "label": "Step 2: Multiply by K = 5 folds",
+        "detail": "8 × 5 = 40 model trainings during CV (+1 optional final refit on full training data)."
+      },
+      {
+        "label": "Step 3: Compare Model A vs Model B",
+        "detail": "Model A mean = 0.82 (tiny spread ±0.014). Model B mean = 0.81 (huge swing 0.72–0.90, high variance). Choose Model A!"
+      }
+    ],
+    "finalAnswer": "40 CV fits; choose Model A (higher mean 0.82 AND much lower fold variance).",
+    "explanation": "Stability across folds is a direct diagnostic signal of low variance."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to multiply the number of hyperparameter combinations by K folds when counting total model fits!",
+      "Selecting hyperparameters using the TEST set instead of cross-validation on the TRAINING set."
+    ],
+    "examTips": [
+      "Always mention the final step after picking the winning model: 'Retrain on the full training set and evaluate ONCE on the untouched test set.'"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on overfitting & cross-validation and look for Which depth should we choose?",
+    "approachSummary": "1) Average the K fold scores for mean accuracy. 2) Compute std across folds to check stability. 3) Pick the hyperparameter maximizing mean score with low std. 4) For Grid Search counts, multiply choices per hyperparameter × K folds (+ 1 final refit if asked)."
+  },
+  "practice": [
+    {
+      "id": "unit-4-choose-depth-q1",
+      "difficulty": "beginner",
+      "question": "A grid search tests 4 tree depths and 3 min-samples-leaf values using 5-fold cross-validation. How many models are trained during CV?",
+      "options": [
+        "12",
+        "17",
+        "60",
+        "120"
+      ],
+      "answerIndex": 2,
+      "hint": "4 × 3 × 5.",
+      "explanation": "4 × 3 = 12 combinations × 5 folds = 60 CV model fits."
+    },
+    {
+      "id": "unit-4-choose-depth-q2",
+      "difficulty": "intermediate",
+      "question": "In 5-fold CV on 1,000 training rows, how many rows are used for TRAINING in each individual fold?",
+      "options": [
+        "200",
+        "500",
+        "800",
+        "1,000"
+      ],
+      "answerIndex": 2,
+      "hint": "4 out of 5 folds train; 1 fold validates.",
+      "explanation": "Each fold holds out 200 rows for validation and trains on the remaining 800 rows."
+    },
+    {
+      "id": "unit-4-choose-depth-q3",
+      "difficulty": "exam-level",
+      "question": "Depth 2 has CV accuracy 0.79 (±0.01), Depth 6 has 0.89 (±0.02), and Depth 25 has 0.82 (±0.07). What do Depth 2 and Depth 25 illustrate?",
+      "options": [
+        "Depth 2 overfits; Depth 25 underfits",
+        "Depth 2 underfits (high bias); Depth 25 overfits (high variance, unstable across folds)",
+        "Both underfit",
+        "Depth 25 is best because it has higher capacity"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare mean score and fold-to-fold standard deviation.",
+      "explanation": "Depth 2 is too rigid (underfits); Depth 25 memorizes fold-specific noise, dropping mean accuracy and tripling standard deviation (overfits); Depth 6 hits the sweet spot."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bias-variance",
+      "name": "Bias–Variance Decomposition",
+      "latex": "\\mathbb{E}\\!\\left[(y - \\hat{f}(x))^2\\right] = \\text{Bias}^2\\!\\left(\\hat{f}(x)\\right) + \\text{Variance}\\!\\left(\\hat{f}(x)\\right) + \\sigma_{\\text{noise}}^2",
+      "meaning": "Explains the U-shaped validation error curve across model complexity (tree depth, K in KNN, λ in Ridge)."
+    },
+    {
+      "id": "mean-var",
+      "name": "Mean, Variance & Standard Deviation",
+      "latex": "\\mu = \\frac{1}{N}\\sum_{i=1}^{N} x_i, \\qquad \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N} (x_i - \\mu)^2, \\qquad \\sigma = \\sqrt{\\sigma^2}",
+      "meaning": "Measures the central location (μ) and average squared spread (σ²) of a distribution."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "path": "/problems/unit-04/bootstrap",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "path": "/problems/unit-04/discriminant-three-points",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-kfold-084",
+      "slug": "kfold-084",
+      "unitSlug": "unit-04",
+      "title": "5-Fold Cross-Validation Mean and Standard Deviation",
+      "difficulty": "intermediate",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/kfold-084"
+    },
+    {
+      "id": "unit-4-kfold-82",
+      "slug": "kfold-82",
+      "unitSlug": "unit-04",
+      "title": "5-Fold Cross-Validation Mean Accuracy & Spread",
+      "difficulty": "beginner",
+      "topicTitle": "Overfitting & Cross-Validation",
+      "path": "/problems/unit-04/kfold-82"
+    },
+    {
+      "id": "unit-4-bayes-one-weight",
+      "slug": "bayes-one-weight",
+      "unitSlug": "unit-04",
+      "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Linear Regression",
+      "path": "/problems/unit-04/bayes-one-weight"
+    },
+    {
+      "id": "unit-4-bootstrap",
+      "slug": "bootstrap",
+      "unitSlug": "unit-04",
+      "title": "Generating Bootstrap Resamples with Replacement",
+      "difficulty": "beginner",
+      "topicTitle": "Random Forests",
+      "path": "/problems/unit-04/bootstrap"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "unit-4-study-sigmoid",
+  "slug": "study-sigmoid",
+  "unit": 4,
+  "unitSlug": "unit-04",
+  "unitTitle": "Supervised learning",
+  "order": 25,
+  "title": "Logistic Regression Sigmoid Probability & Cross-Entropy Loss",
+  "originalTitle": "The probability of passing",
+  "topicSlug": "logistic-regression",
+  "topicTitle": "Discriminant Functions & Logistic Regression",
+  "lessonPath": "/learn/unit-4/logistic-regression",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Map linear scores z = wᵀx + b to probabilities via the sigmoid σ(z) = 1 / (1 + e⁻ᶻ)",
+      "Compute binary cross-entropy loss −[y ln(p) + (1 − y) ln(1 − p)] and see why confident wrong predictions pay huge loss",
+      "Extend binary sigmoid cleanly to K-class Softmax P(y = i | x) = e^{zᵢ} / Σ e^{zₖ}"
+    ],
+    "prerequisites": [
+      "Exponential function eˣ and natural logarithm ln"
+    ],
+    "realWorldRelevance": "Logistic regression and softmax output layers power clinical risk calculators, click-through rate prediction, and every multi-class neural network classifier."
+  },
+  "statement": {
+    "fullMarkdown": "A model predicts if a student passes: z = 1.5 × hours − 6. Find the prediction for 3, 4 and 5 hours. Find the loss for the student with 5 hours, if the student passes and if the student fails.",
+    "given": "A model predicts if a student passes: z = 1.5 × hours − 6.",
+    "find": "Find the prediction for 3, 4 and 5 hours. Find the loss for the student with 5 hours, if the student passes and if the student fails.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Logistic regression passes a linear score z = wᵀx + b through the sigmoid σ(z) = 1 / (1 + e⁻ᶻ) ∈ (0, 1) to output calibrated binary probabilities, trained by minimizing binary cross-entropy loss. For K > 2 classes, Softmax normalizes exponentiated logits e^{zᵢ} into a valid K-class probability distribution summing to 1.",
+    "terminology": [
+      {
+        "term": "Logit (z)",
+        "meaning": "Linear score z = wᵀx + b = ln(p / (1 − p)) (log-odds)."
+      },
+      {
+        "term": "Sigmoid σ(z)",
+        "meaning": "S-curve with σ(0) = 0.5, σ(−z) = 1 − σ(z), bounded strictly in (0, 1)."
+      },
+      {
+        "term": "Binary Cross-Entropy",
+        "meaning": "−ln(p) when true y = 1; −ln(1 − p) when true y = 0."
+      },
+      {
+        "term": "Softmax",
+        "meaning": "Multi-class probability map exp(zᵢ) / Σₖ exp(zₖ), invariant to adding a constant to all zₖ."
+      }
+    ],
+    "intuition": "Linear regression predicts unbounded numbers like −40% or +180% probability; the sigmoid smoothly bends extremes so scores always live cleanly inside (0, 1), with z = 0 sitting right at the 50/50 threshold.",
+    "howItWorks": "1) Plug features into z. 2) Compute e⁻ᶻ and 1/(1 + e⁻ᶻ). 3) Apply threshold 0.5 (equivalently z ≥ 0). 4) For loss, take −ln(p) if y=1 or −ln(1−p) if y=0. For softmax, exponentiate each logit, sum, and divide.",
+    "whyUsed": "Outputs well-calibrated probabilities with a convex log-loss objective.",
+    "whenToApply": "Sigmoid probability, cross-entropy loss, and softmax calculation problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Find z, and then P(pass) = σ(z) = 1 ÷ (1 + e⁻ᶻ). Predict a pass if P ≥ 0.5.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Hours | z | P(pass) = σ(z) | Prediction |\n| --- | --- | --- | --- |\n| 3 | 4.5 − 6 = −1.5 | 1 ÷ (1 + 4.482) = 0.18 | Fail |\n| 4 | 6 − 6 = 0 | 1 ÷ (1 + 1) = 0.50 | On the boundary (pass) |\n| 5 | 7.5 − 6 = 1.5 | 1 ÷ (1 + 0.223) = 0.82 | Pass |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "For the student with 5 hours",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "For the student with 5 hours:",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "If the student passes (y = 1), the loss is −ln(0.82) = 0.20.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "If the student fails (y = 0), the loss is −ln(0.18) = 1.71.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The model predicts *fail* for 3 hours and *pass* for 5 hours. The boundary is at 4 hours. The loss is small (*0.20*) when the model is right, and large (*1.71*) when it is wrong.",
+      "result": "The model predicts fail for 3 hours and pass for 5 hours. The boundary is at 4 hours. The loss is small (0.20) when the model is right, and large (1.71) when it is wrong."
+    }
+  ],
+  "conclusion": "The model predicts *fail* for 3 hours and *pass* for 5 hours. The boundary is at 4 hours. The loss is small (*0.20*) when the model is right, and large (*1.71*) when it is wrong.",
+  "diagram": {
+    "kind": "sigmoid-plot",
+    "title": "Plot — Logistic Regression Sigmoid Probability & Cross-Entropy Loss",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Logistic Regression Sigmoid Probability & Cross-Entropy Loss.",
+    "barData": [
+      {
+        "label": "3",
+        "value": 1
+      },
+      {
+        "label": "4",
+        "value": 1
+      },
+      {
+        "label": "5",
+        "value": 1
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/supervised-learning/diagrams/logistic-sigmoid.png",
+      "alt": "Standard logistic sigmoid S-curve mapping real values to probabilities between 0 and 1",
+      "caption": "The logistic sigmoid squashes any linear score z = wᵀx + b cleanly into a probability in (0, 1).",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "yIYKR4sgzI8",
+    "title": "StatQuest: Logistic Regression",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+    "teaches": "Maps linear scores through the sigmoid function to class probabilities and cross-entropy loss."
+  },
+  "workedExample": {
+    "title": "Sigmoid, Cross-Entropy, and Softmax Check",
+    "given": "Part A: z = 2.0. Part B: 3-class logits z = [1, 1, 0].",
+    "required": "Compute σ(2.0), cross-entropy loss if y=1 vs y=0, and softmax probabilities for [1, 1, 0].",
+    "steps": [
+      {
+        "label": "Step 1: Sigmoid at z = 2.0",
+        "detail": "e⁻² ≈ 0.1353 ⇒ p = 1 / (1 + 0.1353) ≈ 0.8808 (88.1%)."
+      },
+      {
+        "label": "Step 2: Cross-entropy loss",
+        "detail": "If y = 1 (correct): −ln(0.8808) ≈ 0.127 (small). If y = 0 (confident mistake): −ln(1 − 0.8808) = −ln(0.1192) ≈ 2.127 (16× larger!)."
+      },
+      {
+        "label": "Step 3: Softmax on [1, 1, 0]",
+        "detail": "e¹ ≈ 2.718, e¹ ≈ 2.718, e⁰ = 1. Sum = 6.436. Probs = [2.718/6.436, 2.718/6.436, 1/6.436] = [0.422, 0.422, 0.155] (sum = 1.00)."
+      }
+    ],
+    "finalAnswer": "σ(2) ≈ 0.881; Loss(y=1)=0.127, Loss(y=0)=2.127; Softmax = [0.422, 0.422, 0.155].",
+    "explanation": "Notice softmax probabilities are strictly positive and always sum to 1."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Computing e^z instead of e^(−z) in the sigmoid denominator 1 / (1 + e⁻ᶻ)!",
+      "Using log₁₀ instead of natural logarithm ln in cross-entropy (unless specified)."
+    ],
+    "examTips": [
+      "Memorize benchmark exponentials: e⁰ = 1, e¹ ≈ 2.718, e⁻¹ ≈ 0.368, e² ≈ 7.389, e⁻² ≈ 0.135, σ(0) = 0.5, σ(1) ≈ 0.731."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on discriminant functions & logistic regression and look for Find the prediction for 3, 4 and 5 hours. Find the loss for the student with 5 hours, if the student passes and if the s",
+    "approachSummary": "1) Plug features into z. 2) Compute e⁻ᶻ and 1/(1 + e⁻ᶻ). 3) Apply threshold 0.5 (equivalently z ≥ 0). 4) For loss, take −ln(p) if y=1 or −ln(1−p) if y=0. For softmax, exponentiate each logit, sum, and divide."
+  },
+  "practice": [
+    {
+      "id": "unit-4-study-sigmoid-q1",
+      "difficulty": "beginner",
+      "question": "What is σ(0) = 1 / (1 + e⁰)?",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "e"
+      ],
+      "answerIndex": 1,
+      "hint": "e⁰ = 1.",
+      "explanation": "σ(0) = 1 / (1 + 1) = 0.5 — the exact decision boundary."
+    },
+    {
+      "id": "unit-4-study-sigmoid-q2",
+      "difficulty": "intermediate",
+      "question": "If a binary model outputs p = 0.99 for a sample whose true label is y = 0, what happens to its binary cross-entropy loss?",
+      "options": [
+        "It is close to 0",
+        "It is very large: −ln(0.01) ≈ 4.61",
+        "It is negative",
+        "It equals 0.99"
+      ],
+      "answerIndex": 1,
+      "hint": "For y = 0, loss = −ln(1 − p).",
+      "explanation": "−ln(1 − 0.99) = −ln(0.01) ≈ 4.605, strongly penalizing overconfident wrong predictions."
+    },
+    {
+      "id": "unit-4-study-sigmoid-q3",
+      "difficulty": "exam-level",
+      "question": "If you add +10 to every logit in softmax([2, 1, 0]) → softmax([12, 11, 10]), how do the output probabilities change?",
+      "options": [
+        "All probabilities multiply by e¹⁰",
+        "They stay 100% identical because e¹⁰ cancels between numerator and denominator",
+        "The largest class becomes 1.0",
+        "They shrink toward uniform"
+      ],
+      "answerIndex": 1,
+      "hint": "Factor e¹⁰ out of numerator and denominator.",
+      "explanation": "Softmax is shift-invariant: exp(zᵢ + c) / Σ exp(zₖ + c) = exp(zᵢ) / Σ exp(zₖ). Subtracting max(z) is standard for numerical stability."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "sigmoid",
+      "name": "Logistic Sigmoid Function",
+      "latex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\qquad z = \\mathbf{w}^T\\mathbf{x} + b",
+      "meaning": "Squashes any real-valued score cleanly into a valid probability centered at σ(0) = 0.5."
+    },
+    {
+      "id": "binary-ce",
+      "name": "Binary Cross-Entropy Loss",
+      "latex": "J(\\mathbf{w}) = -\\sum_{i=1}^{m} \\left[ y_i \\ln \\hat{y}_i + (1 - y_i)\\ln(1 - \\hat{y}_i) \\right]",
+      "meaning": "Negative log-likelihood of Bernoulli labels; convex in w and sharply penalizes confident errors."
+    },
+    {
+      "id": "softmax",
+      "name": "Softmax Function",
+      "latex": "P(y = i \\mid \\mathbf{x}) = \\frac{e^{z_i}}{\\sum_{k=1}^{K} e^{z_k}}",
+      "meaning": "Converts K arbitrary real scores into positive class probabilities summing to 1."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Random Forest Ensemble Aggregation (Spam & Regression)",
+      "path": "/problems/unit-04/spam-votes",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Maximum-Margin SVM Hyperplane from Two Support Vectors",
+      "path": "/problems/unit-04/svm-two-points",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-04"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-4-discriminant-three-points",
+      "slug": "discriminant-three-points",
+      "unitSlug": "unit-04",
+      "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-three-points"
+    },
+    {
+      "id": "unit-4-discriminant-two-points",
+      "slug": "discriminant-two-points",
+      "unitSlug": "unit-04",
+      "title": "Linear Discriminant Boundary g(x) = x₁ + 2x₂ − 6",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/discriminant-two-points"
+    },
+    {
+      "id": "unit-4-glucose-sigmoid",
+      "slug": "glucose-sigmoid",
+      "unitSlug": "unit-04",
+      "title": "Logistic Risk Prediction: Diabetes Probability from Glucose",
+      "difficulty": "intermediate",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/glucose-sigmoid"
+    },
+    {
+      "id": "unit-4-softmax",
+      "slug": "softmax",
+      "unitSlug": "unit-04",
+      "title": "Multi-Class Softmax Probabilities from Raw Logits",
+      "difficulty": "beginner",
+      "topicTitle": "Discriminant Functions & Logistic Regression",
+      "path": "/problems/unit-04/softmax"
+    }
+  ]
+}

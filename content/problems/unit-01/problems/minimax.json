@@ -1,0 +1,264 @@
+{
+  "id": "unit-1-minimax",
+  "slug": "minimax",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 28,
+  "title": "Minimax Algorithm on a Two-Level Game Tree",
+  "originalTitle": "Minimax step by step",
+  "topicSlug": "adversarial-search",
+  "topicTitle": "Adversarial Search",
+  "lessonPath": "/learn/unit-1/adversarial-search",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Propagate terminal utilities bottom-up through alternating MAX and MIN decision layers",
+      "Identify the optimal opening move (not just the root score) under an optimal adversary",
+      "Analyze minimax time complexity O(b^m) and space complexity O(bm)"
+    ],
+    "prerequisites": [
+      "Depth-first tree traversal",
+      "Zero-sum two-player turn-based games"
+    ],
+    "realWorldRelevance": "Minimax forms the theoretical foundation of game engines (chess, Go, checkers) and worst-case robust decision theory in cybersecurity and economics."
+  },
+  "statement": {
+    "fullMarkdown": "MAX moves first, at A, and has three moves: a₁, a₂ and a₃. They lead to B, C and D, where MIN moves. The utilities below them are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2. Which move should MAX choose?",
+    "given": "MAX moves first, at A, and has three moves: a₁, a₂ and a₃. They lead to B, C and D, where MIN moves. The utilities below them are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2.",
+    "find": "Which move should MAX choose?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Minimax computes the optimal strategy in a two-player deterministic zero-sum game assuming the opponent plays optimally: MAX nodes take the maximum of child values, and MIN nodes take the minimum.",
+    "terminology": [
+      {
+        "term": "MAX Player",
+        "meaning": "Our agent, trying to maximize the terminal utility score."
+      },
+      {
+        "term": "MIN Player",
+        "meaning": "Adversarial opponent, trying to minimize our utility score."
+      },
+      {
+        "term": "Ply",
+        "meaning": "One half-move (a single player's turn = one level of the game tree)."
+      },
+      {
+        "term": "Backed-up Value",
+        "meaning": "The utility propagated upward from terminal leaves to an internal node."
+      }
+    ],
+    "intuition": "Assume your opponent is just as smart as you: every branch you pick will be met by the worst possible reply for you, so pick the branch whose worst-case reply is as high as possible.",
+    "howItWorks": "Evaluate terminal leaf utilities. Moving bottom-up one ply at a time, label every MIN node with min(children) and every MAX node with max(children). At the root MAX node, select the edge whose child achieves the root value.",
+    "whyUsed": "Guarantees a Nash-equilibrium optimal move against any optimal adversary in finite perfect-information games.",
+    "whenToApply": "Use on two-player deterministic zero-sum game trees (Tic-Tac-Toe, Nim, simplified chess endgames)."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Start at the bottom. At a MIN node, take the *minimum* of the children. At a MAX node, take the *maximum*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Node B (MIN): min(3, 12, 8) = 3.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Node C (MIN): min(2, 4, 6) = 2.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Node D (MIN): min(14, 5, 2) = 2.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Root A (MAX): max(3, 2, 2) = 3.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "MAX should play *a₁*, which leads to B. The value of the game is *3*. The value 14 under D looks good, but MIN will never allow it.",
+      "result": "MAX should play a₁, which leads to B. The value of the game is 3. The value 14 under D looks good, but MIN will never allow it."
+    }
+  ],
+  "conclusion": "MAX should play *a₁*, which leads to B. The value of the game is *3*. The value 14 under D looks good, but MIN will never allow it.",
+  "diagram": {
+    "kind": "game-tree",
+    "title": "Game Tree — Minimax Algorithm on a Two-Level Game Tree",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Minimax Algorithm on a Two-Level Game Tree.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/gaming-ai/diagrams/alpha-beta-pruning.png",
+      "alt": "Alpha-beta pruning game tree diagram showing pruned branches",
+      "caption": "Alpha-beta pruning cuts off subtrees that cannot improve the current player's guaranteed score.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "STjW3eH0Cik",
+    "title": "6. Search: Games, Minimax, and Alpha-Beta (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=STjW3eH0Cik",
+    "teaches": "Derives minimax value propagation for two-player zero-sum games and demonstrates alpha-beta cutoffs."
+  },
+  "workedExample": {
+    "title": "Minimax Evaluation on a 3-Ply Binary Game Tree",
+    "given": "Root A (MAX) → children B, C (MIN). B → D, E (MAX); C → F, G (MAX). Leaf utilities: D:(4, 7), E:(2, 5), F:(1, 8), G:(3, 6).",
+    "required": "Compute the backed-up value of every node and choose MAX's optimal move at A.",
+    "steps": [
+      {
+        "label": "Step 1: Evaluate Depth-2 MAX nodes",
+        "detail": "D = max(4, 7) = 7; E = max(2, 5) = 5; F = max(1, 8) = 8; G = max(3, 6) = 6."
+      },
+      {
+        "label": "Step 2: Evaluate Depth-1 MIN nodes",
+        "detail": "B = min(7, 5) = 5; C = min(8, 6) = 6."
+      },
+      {
+        "label": "Step 3: Evaluate Root A (MAX)",
+        "detail": "A = max(B, C) = max(5, 6) = 6."
+      },
+      {
+        "label": "Step 4: Read optimal move",
+        "detail": "MAX chooses move A → C (guaranteed utility at least 6, followed by MIN choosing G and MAX choosing 6)."
+      }
+    ],
+    "finalAnswer": "Root minimax value = 6; MAX plays move to C.",
+    "explanation": "Even though leaf 8 sits under F, MIN at C would steer to G (value 6) rather than F (value 8), so 6 is the true guaranteed score."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Picking the branch containing the single highest leaf (e.g., 14) instead of accounting for MIN's reply on that branch.",
+      "Swapping MAX and MIN levels midway down a 3-ply or 4-ply tree."
+    ],
+    "examTips": [
+      "Clearly label every horizontal level in the margin as 'MAX' or 'MIN' before computing a single number.",
+      "Always state BOTH the root minimax value AND the chosen root move."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on adversarial search and look for Which move should MAX choose?",
+    "approachSummary": "Evaluate terminal leaf utilities. Moving bottom-up one ply at a time, label every MIN node with min(children) and every MAX node with max(children). At the root MAX node, select the edge whose child achieves the root value."
+  },
+  "practice": [
+    {
+      "id": "unit-1-minimax-q1",
+      "difficulty": "beginner",
+      "question": "A MIN node has children with backed-up values 9, 4, and 7. What value does this MIN node return?",
+      "options": [
+        "9",
+        "7",
+        "4",
+        "6.67"
+      ],
+      "answerIndex": 2,
+      "hint": "MIN selects the lowest utility for MAX.",
+      "explanation": "MIN(9, 4, 7) = 4."
+    },
+    {
+      "id": "unit-1-minimax-q2",
+      "difficulty": "intermediate",
+      "question": "Root MAX has two MIN children: Left has leaves (10, 2) and Right has leaves (5, 4). What is the root value and optimal move?",
+      "options": [
+        "Value 10, move Left",
+        "Value 4, move Right",
+        "Value 5, move Right",
+        "Value 2, move Left"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute MIN for Left and Right first, then take MAX.",
+      "explanation": "Left = min(10, 2) = 2; Right = min(5, 4) = 4. Root = max(2, 4) = 4 → move Right."
+    },
+    {
+      "id": "unit-1-minimax-q3",
+      "difficulty": "exam-level",
+      "question": "In Tic-Tac-Toe with utilities +1 (X wins), 0 (draw), −1 (O wins), what is the minimax value of the empty starting board?",
+      "options": [
+        "+1",
+        "−1",
+        "0",
+        "+0.5"
+      ],
+      "answerIndex": 2,
+      "hint": "What happens when two perfect players play Tic-Tac-Toe?",
+      "explanation": "With perfect play from both sides, Tic-Tac-Toe always ends in a draw, so the minimax value of the initial state is 0."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "minimax-value",
+      "name": "Minimax Value Function",
+      "latex": "\\text{MINIMAX}(s) = \\begin{cases} \\text{UTILITY}(s) & \\text{if TERMINAL}(s) \\\\ \\max_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MAX} \\\\ \\min_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MIN} \\end{cases}",
+      "meaning": "Recursively backs up optimal payoffs assuming MAX maximizes and opponent MIN minimizes at alternating plies."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Map Colouring with MRV and Degree Heuristics",
+      "path": "/problems/unit-01/map-mrv",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Missionaries and Cannibals River Crossing",
+      "path": "/problems/unit-01/missionaries",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-alpha-beta-short",
+      "slug": "alpha-beta-short",
+      "unitSlug": "unit-01",
+      "title": "Alpha-Beta Pruning on a Two-Level Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/alpha-beta-short"
+    },
+    {
+      "id": "unit-1-alpha-beta",
+      "slug": "alpha-beta",
+      "unitSlug": "unit-01",
+      "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+      "difficulty": "exam-level",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/alpha-beta"
+    },
+    {
+      "id": "unit-1-tic-tac-toe",
+      "slug": "tic-tac-toe",
+      "unitSlug": "unit-01",
+      "title": "Endgame Game Tree Analysis: Tic-Tac-Toe",
+      "difficulty": "intermediate",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/tic-tac-toe"
+    },
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    }
+  ]
+}

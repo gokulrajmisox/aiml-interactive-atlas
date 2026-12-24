@@ -1,0 +1,242 @@
+{
+  "id": "unit-1-iterative-deepening",
+  "slug": "iterative-deepening",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 25,
+  "title": "Iterative Deepening Search (IDS) on a Tree",
+  "originalTitle": "Iterative deepening on a tree",
+  "topicSlug": "uninformed-search",
+  "topicTitle": "Uninformed Search",
+  "lessonPath": "/learn/unit-1/uninformed-search",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Run Depth-Limited Search (DLS) with a cutoff limit ℓ and distinguish 'cutoff' from true 'failure'",
+      "Execute Iterative Deepening Search (IDS) for limits ℓ = 0, 1, 2, …, d",
+      "Prove mathematically why repeating shallow levels in IDS adds only a small constant-factor overhead over BFS"
+    ],
+    "prerequisites": [
+      "Depth-First Search",
+      "Breadth-First Search complexity O(b^d)"
+    ],
+    "realWorldRelevance": "Iterative Deepening (and its heuristic cousin IDA*) is the backbone of competitive game-playing engines (chess, Rubik's Cube) where memory is bounded and search time may stop anytime."
+  },
+  "statement": {
+    "fullMarkdown": "Use iterative deepening search on the tree from DFS example 1. Search from S to G. Which nodes are visited for each limit?",
+    "given": "Search from S to G.",
+    "find": "Use iterative deepening search on the tree from DFS example 1. Which nodes are visited for each limit?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Depth-Limited Search restricts DFS to a maximum depth ℓ. Iterative Deepening Search (IDS) runs DLS repeatedly with increasing limits ℓ = 0, 1, 2, … until a goal is found, achieving BFS's completeness and optimality with DFS's O(bd) space.",
+    "terminology": [
+      {
+        "term": "Depth Limit (ℓ)",
+        "meaning": "Maximum depth allowed in a single DLS pass; nodes at depth ℓ are treated as having no successors."
+      },
+      {
+        "term": "Cutoff",
+        "meaning": "Return signal meaning no goal was found within depth ℓ, though deeper nodes were pruned."
+      },
+      {
+        "term": "Overhead Ratio",
+        "meaning": "N(IDS) / N(BFS) ≈ b / (b − 1) for large branching factor b."
+      }
+    ],
+    "intuition": "In an exponential tree, almost all nodes live on the bottom layer! Re-visiting the tiny top levels costs almost nothing—like re-reading the table of contents before reading a 500-page chapter.",
+    "howItWorks": "For each depth limit ℓ = 0, 1, 2, … perform a fresh DFS truncated at depth ℓ. Stop on the first pass that hits the goal. To compute node overhead, sum N(IDS) = d·b + (d−1)·b² + … + 1·b^d and compare against N(BFS) = b + b² + … + b^d.",
+    "whyUsed": "IDS is the preferred uninformed search when the search space is large and solution depth d is unknown.",
+    "whenToApply": "Use whenever uninformed optimality is needed without paying BFS's exponential memory cost."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Run depth-limited search with l = 0. If the result is cutoff, add 1 to the limit and start again from the root.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Limit | Order of visiting | Result |\n| --- | --- | --- |\n| 0 | S | Cutoff |\n| 1 | S, A, H | Cutoff |\n| 2 | S, A, B, C, H, I, J | Cutoff |\n| 3 | S, A, B, D, E, C, *G* | Goal found |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The goal G is found with *l = 3*, by the path *S → A → C → G*. The limit 3 is also the depth of G, so this is the shallowest goal.",
+      "result": "The goal G is found with l = 3, by the path S → A → C → G. The limit 3 is also the depth of G, so this is the shallowest goal."
+    }
+  ],
+  "conclusion": "The goal G is found with *l = 3*, by the path *S → A → C → G*. The limit 3 is also the depth of G, so this is the shallowest goal.",
+  "diagram": {
+    "kind": "graph-search",
+    "title": "Graph Search — Iterative Deepening Search (IDS) on a Tree",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Iterative Deepening Search (IDS) on a Tree.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+      "alt": "Animated Breadth-First Search traversing a tree level by level",
+      "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+      "type": "gif",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "j1H3jAAGlEA",
+    "title": "4. Search: Depth-First, Hill Climbing, Beam (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=j1H3jAAGlEA",
+    "teaches": "Contrasts depth-first search, breadth-first search, and heuristic guidance on search trees and graphs."
+  },
+  "workedExample": {
+    "title": "IDS vs BFS Node Count for b = 5 and d = 3",
+    "given": "A uniform tree with branching factor b = 5 and goal depth d = 3.",
+    "required": "Calculate exact nodes generated by BFS and IDS, and the percentage overhead of IDS.",
+    "steps": [
+      {
+        "label": "Step 1: BFS nodes generated",
+        "detail": "N(BFS) = b + b² + b³ = 5 + 25 + 125 = 155 nodes."
+      },
+      {
+        "label": "Step 2: IDS nodes generated across ℓ = 1, 2, 3",
+        "detail": "N(IDS) = 3·b + 2·b² + 1·b³ = 3(5) + 2(25) + 1(125) = 15 + 50 + 125 = 190 nodes."
+      },
+      {
+        "label": "Step 3: Overhead ratio",
+        "detail": "(190 − 155) / 155 = 35 / 155 ≈ 22.6% extra nodes, while reducing space from O(5³) to O(5×3)."
+      }
+    ],
+    "finalAnswer": "N(BFS) = 155, N(IDS) = 190 (+22.6% overhead, matching asymptotic ratio 1/(b−1) ≈ 25%).",
+    "explanation": "Even with a modest branching factor b = 5, over 65% of IDS's work happens on the final depth level alone."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting that depth 0 is the root itself (so limit ℓ = 0 visits ONLY the root node!).",
+      "Assuming IDS generates d times as many nodes as BFS—actually the geometric series makes the factor only b / (b − 1).",
+      "Forgetting to restart from the root at each new depth limit."
+    ],
+    "examTips": [
+      "Write each iteration clearly on its own line: 'Limit 0: S', 'Limit 1: S → A → B', etc.",
+      "Know the exact IDS formula N(IDS) = d·b + (d−1)b² + … + b^d cold for numerical exam questions."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on uninformed search and look for Use iterative deepening search on the tree from DFS example 1. Which nodes are visited for each limit?",
+    "approachSummary": "For each depth limit ℓ = 0, 1, 2, … perform a fresh DFS truncated at depth ℓ. Stop on the first pass that hits the goal. To compute node overhead, sum N(IDS) = d·b + (d−1)·b² + … + 1·b^d and compare against N(BFS) = b + b² + … + b^d."
+  },
+  "practice": [
+    {
+      "id": "unit-1-iterative-deepening-q1",
+      "difficulty": "beginner",
+      "question": "In Iterative Deepening Search, which nodes are visited during the first pass (depth limit ℓ = 0)?",
+      "options": [
+        "The root and its direct children",
+        "Only the root node",
+        "No nodes",
+        "All leaves"
+      ],
+      "answerIndex": 1,
+      "hint": "The root sits at depth 0.",
+      "explanation": "At depth limit ℓ = 0, only the start/root node is checked before hitting the cutoff."
+    },
+    {
+      "id": "unit-1-iterative-deepening-q2",
+      "difficulty": "intermediate",
+      "question": "What are the time and space complexities of Iterative Deepening Search for branching factor b and goal depth d?",
+      "options": [
+        "Time O(b^d), Space O(b^d)",
+        "Time O(b^d), Space O(bd)",
+        "Time O(bd), Space O(bd)",
+        "Time O(d^b), Space O(b)"
+      ],
+      "answerIndex": 1,
+      "hint": "IDS gets the best of BFS (time/optimality) and DFS (space).",
+      "explanation": "IDS runs in O(b^d) time (asymptotically identical to BFS) while using only O(bd) linear space."
+    },
+    {
+      "id": "unit-1-iterative-deepening-q3",
+      "difficulty": "exam-level",
+      "question": "Compute N(IDS) for b = 4, d = 3 using N(IDS) = d·b + (d−1)·b² + 1·b³.",
+      "options": [
+        "84",
+        "108",
+        "120",
+        "144"
+      ],
+      "answerIndex": 1,
+      "hint": "Compute 3×4 + 2×16 + 1×64.",
+      "explanation": "3(4) + 2(16) + 1(64) = 12 + 32 + 64 = 108 nodes (compared to BFS's 4 + 16 + 64 = 84)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bfs-nodes",
+      "name": "Nodes Generated by BFS",
+      "latex": "N_{\\text{BFS}} = b + b^2 + b^3 + \\cdots + b^d = \\sum_{k=1}^{d} b^k = O(b^d)",
+      "meaning": "Counts total nodes generated level by level up to the goal depth d in a uniform search tree."
+    },
+    {
+      "id": "ids-nodes",
+      "name": "Nodes Generated by Iterative Deepening (IDS)",
+      "latex": "N_{\\text{IDS}} = d\\,b + (d-1)\\,b^2 + \\cdots + 1\\cdot b^d = \\sum_{k=1}^{d} (d - k + 1)\\,b^k",
+      "meaning": "Level 1 is regenerated d times, level 2 is regenerated d−1 times, and the deepest level d is generated only once—keeping asymptotic overhead small: ratio ≈ b/(b−1)."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Node Generation Overhead: IDS vs BFS",
+      "path": "/problems/unit-01/iterative-deepening-cost",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Australia Map Colouring as a CSP",
+      "path": "/problems/unit-01/map-colouring",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-bfs-graph",
+      "slug": "bfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Graph",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-graph"
+    },
+    {
+      "id": "unit-1-bfs-tree",
+      "slug": "bfs-tree",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-tree"
+    },
+    {
+      "id": "unit-1-depth-limited",
+      "slug": "depth-limited",
+      "unitSlug": "unit-01",
+      "title": "Depth-Limited Search (DLS) on a Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/depth-limited"
+    },
+    {
+      "id": "unit-1-dfs-graph",
+      "slug": "dfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Depth-First Search (DFS) on a Graph",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/dfs-graph"
+    }
+  ]
+}

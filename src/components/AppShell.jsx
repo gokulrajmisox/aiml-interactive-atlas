@@ -8,12 +8,13 @@ import LivingRobot from "../mascot/LivingRobot";
 import MascotAssistant from "../mascot/MascotAssistant";
 import { useMascot } from "../mascot/mascotStore";
 import SiteFooter from "./SiteFooter";
+import { ProblemsDesktopSidebar, ProblemsMobileNavBar } from "./problems/ProblemsSidebar";
 
 const TOP_LINKS = [
   { to: "/learn", label: "Curriculum" },
+  { to: "/problems", label: "Problems" },
   { to: "/experiments", label: "Experiments" },
   { to: "/quiz", label: "Master Quiz" },
-  { to: "/problems", label: "Problems" },
   { to: "/labs", label: "Labs" },
   { to: "/glossary", label: "Glossary" },
 ];
@@ -49,6 +50,8 @@ export default function AppShell({ children }) {
   }, []);
 
   const inLearnTree = location.pathname.startsWith("/learn/");
+  const inProblemsTree = location.pathname.startsWith("/problems");
+  const hasSidebarLayout = inLearnTree || inProblemsTree;
   const recentTopics = recent
     .map((id) => data.topics.find((t) => t.id === id))
     .filter(Boolean)
@@ -121,7 +124,7 @@ export default function AppShell({ children }) {
             type="button"
             data-magnetic
             onClick={() => setSearchOpen(true)}
-            aria-label="Search topics and glossary"
+            aria-label="Search topics, problems, formulas, and glossary"
             className="inline-flex items-center gap-2 px-3.5 h-10 rounded-full border border-[#0d0d0c]/20 bg-white/75 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
           >
             <Search size={14} />
@@ -167,6 +170,26 @@ export default function AppShell({ children }) {
 
           <div className="space-y-3 pt-2">
             <p className="font-mono text-xs uppercase tracking-widest text-[#cfa355]">
+              Problems Hub Shortcuts
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <Link to="/problems/revision" className="p-3 rounded-xl border border-white/15 text-xs font-mono">
+                Last-Minute Revision →
+              </Link>
+              <Link to="/problems/formulas" className="p-3 rounded-xl border border-white/15 text-xs font-mono">
+                Formula Reference →
+              </Link>
+              <Link to="/problems/practice" className="p-3 rounded-xl border border-white/15 text-xs font-mono">
+                Practice Studio →
+              </Link>
+              <Link to="/problems/unit-01" className="p-3 rounded-xl border border-white/15 text-xs font-mono">
+                Unit 01 Problems →
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#cfa355]">
               Jump to Unit ({overallPercent}% complete)
             </p>
             <div className="grid gap-2">
@@ -189,14 +212,18 @@ export default function AppShell({ children }) {
         </div>
       )}
 
-      {/* Main Content + Enhanced Course Sidebar inside /learn/*
-          Keep a single stable wrapper + keyed <main> so crossing into/out of /learn/*
+      {/* Collapsible Mobile/Tablet Unit Navigator inside /problems/* */}
+      {inProblemsTree && <ProblemsMobileNavBar />}
+
+      {/* Main Content + Enhanced Course/Problems Sidebar
+          Keep a single stable wrapper + keyed <main> so crossing into/out of /learn/* or /problems*
           NEVER unmounts <BarbaTransitionShell> or <Routes>. */}
       <div
         className={
-          inLearnTree ? "flex-1 flex max-w-[1600px] w-full mx-auto" : "flex-1 flex w-full"
+          hasSidebarLayout ? "flex-1 flex max-w-[1600px] w-full mx-auto" : "flex-1 flex w-full"
         }
       >
+        {inProblemsTree && <ProblemsDesktopSidebar key="problems-sidebar" />}
         {inLearnTree && (
           <aside
             key="learn-sidebar"
@@ -356,6 +383,10 @@ export default function AppShell({ children }) {
         glossary={data.glossary}
         onSelectTopic={(t) => {
           navigate(`/learn/unit-${t.unit}/${t.slug}`);
+          setSearchOpen(false);
+        }}
+        onSelectPath={(dest) => {
+          navigate(dest);
           setSearchOpen(false);
         }}
       />

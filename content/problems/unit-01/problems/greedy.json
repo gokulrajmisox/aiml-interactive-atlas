@@ -1,0 +1,261 @@
+{
+  "id": "unit-1-greedy",
+  "slug": "greedy",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 23,
+  "title": "Greedy Best-First Search from P to S",
+  "originalTitle": "Greedy best-first search from P to S",
+  "topicSlug": "informed-search",
+  "topicTitle": "Informed Search",
+  "lessonPath": "/learn/unit-1/informed-search",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Order the open list strictly by heuristic estimate h(n) toward the goal",
+      "Recognize why Greedy Best-First Search is fast yet NOT optimal (and can get trapped in loops without a closed list)",
+      "Contrast Greedy Best-First f(n) = h(n) against A* f(n) = g(n) + h(n)"
+    ],
+    "prerequisites": [
+      "Priority queues",
+      "Heuristic functions h(n)"
+    ],
+    "realWorldRelevance": "Greedy heuristic guidance is used in real-time video-game NPCs and anytime planners when finding a good-enough path quickly matters more than provable optimality."
+  },
+  "statement": {
+    "fullMarkdown": "Find a path from P to S with greedy best-first search. The numbers on the edges are costs. The value h is written next to each node.",
+    "given": "The numbers on the edges are costs. The value h is written next to each node.",
+    "find": "Find a path from P to S with greedy best-first search.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Greedy Best-First Search expands whichever frontier node appears closest to the goal according to the heuristic function alone: f(n) = h(n), completely ignoring the path cost g(n) already spent.",
+    "terminology": [
+      {
+        "term": "Heuristic h(n)",
+        "meaning": "Domain-specific estimate of the remaining cost from node n to the goal."
+      },
+      {
+        "term": "Evaluation Function",
+        "meaning": "For Greedy Best-First, f(n) = h(n)."
+      },
+      {
+        "term": "Suboptimality",
+        "meaning": "Greedy can commit to a locally tempting low-h detour whose real edge cost g(n) is huge."
+      }
+    ],
+    "intuition": "It's like driving toward a mountain peak solely by heading in the direction that looks closest as the crow flies—even if that road climbs an expensive winding pass.",
+    "howItWorks": "Place Start in a priority queue keyed by h(n). Repeatedly pop the node with smallest h(n); if it is the goal, stop. Otherwise add unvisited neighbors keyed by their h values.",
+    "whyUsed": "Serves as a fast baseline and directly motivates why A* adds g(n) back into f(n) = g(n) + h(n).",
+    "whenToApply": "When comparing uninformed, greedy, and A* search on weighted heuristic graphs."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Expand the node with the *lowest h(n)*. Do not use the edge costs to choose.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Expand (h) | Frontier (h) |\n| --- | --- | --- |\n| 1 | P (10) | A (11), R (8), *C (6)* |\n| 2 | C (6) | A (11), R (8), M (9), *U (4)* |\n| 3 | U (4) | A (11), R (8), M (9), N (6), *S (0)* |\n| 4 | S (0) | Goal reached |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The path is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.\n\nThe path P → R → E → S costs only 4 + 5 + 1 = *10*. Greedy search missed it, because it does not look at edge costs.",
+      "result": "The path is P → C → U → S. Its cost is 4 + 3 + 4 = 11."
+    }
+  ],
+  "conclusion": "The path is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.\n\nThe path P → R → E → S costs only 4 + 5 + 1 = *10*. Greedy search missed it, because it does not look at edge costs.",
+  "diagram": {
+    "kind": "graph-search-weighted",
+    "title": "Graph Search — Greedy Best-First Search from P to S",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Greedy Best-First Search from P to S.",
+    "barData": [
+      {
+        "label": "1",
+        "value": 11
+      },
+      {
+        "label": "2",
+        "value": 11
+      },
+      {
+        "label": "3",
+        "value": 11
+      },
+      {
+        "label": "4",
+        "value": 0
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+      "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+      "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+      "type": "gif",
+      "license": "CC BY 3.0"
+    }
+  },
+  "video": {
+    "id": "ySN5Wnu88nE",
+    "title": "A* (A Star) Search Algorithm",
+    "source": "Computerphile",
+    "url": "https://www.youtube.com/watch?v=ySN5Wnu88nE",
+    "teaches": "Demonstrates how f(n) = g(n) + h(n) combines actual path cost with an admissible heuristic to find shortest paths."
+  },
+  "workedExample": {
+    "title": "Greedy Best-First Being Misled by a Cheap-Looking Detour",
+    "given": "Edges: S→A (cost 9, h(A)=2), S→B (cost 1, h(B)=4), A→G (cost 2, h(G)=0), B→G (cost 4, h(G)=0).",
+    "required": "Find the path returned by Greedy Best-First Search and compare it with the optimal path.",
+    "steps": [
+      {
+        "label": "Step 1: Expand S",
+        "detail": "Open list ordered by h: [A(h=2), B(h=4)]. Notice Greedy ignores edge costs 9 and 1."
+      },
+      {
+        "label": "Step 2: Expand A (h=2)",
+        "detail": "Generates G(h=0). Open list: [G(h=0), B(h=4)]."
+      },
+      {
+        "label": "Step 3: Pop G (h=0)",
+        "detail": "Goal reached via S → A → G with real cost 9 + 2 = 11."
+      },
+      {
+        "label": "Step 4: Compare with true optimum",
+        "detail": "Path S → B → G costs only 1 + 4 = 5, less than half as much!"
+      }
+    ],
+    "finalAnswer": "Greedy returns S → A → G (cost 11), missing optimal S → B → G (cost 5).",
+    "explanation": "Because f(n) = h(n) ignores g(A) = 9, Greedy is blind to the expensive first edge."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Accidentally adding g(n) when asked specifically for Greedy Best-First Search (that's A*, not Greedy!).",
+      "Forgetting to still compute the actual path cost from edge weights at the end—heuristics are NOT edge costs!"
+    ],
+    "examTips": [
+      "Always report BOTH the path found by Greedy and its true sum of edge weights so you can immediately contrast it with A*."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on informed search and look for Find a path from P to S with greedy best-first search.",
+    "approachSummary": "Place Start in a priority queue keyed by h(n). Repeatedly pop the node with smallest h(n); if it is the goal, stop. Otherwise add unvisited neighbors keyed by their h values."
+  },
+  "practice": [
+    {
+      "id": "unit-1-greedy-q1",
+      "difficulty": "beginner",
+      "question": "What evaluation function does Greedy Best-First Search minimize when selecting the next node?",
+      "options": [
+        "f(n) = g(n)",
+        "f(n) = h(n)",
+        "f(n) = g(n) + h(n)",
+        "f(n) = g(n) − h(n)"
+      ],
+      "answerIndex": 1,
+      "hint": "Greedy looks only ahead toward the goal.",
+      "explanation": "Greedy Best-First uses f(n) = h(n) only, disregarding accumulated cost g(n)."
+    },
+    {
+      "id": "unit-1-greedy-q2",
+      "difficulty": "intermediate",
+      "question": "If h(n) is admissible, is Greedy Best-First Search guaranteed to find the shortest path?",
+      "options": [
+        "Yes, always",
+        "No, because it ignores g(n)",
+        "Yes, on trees only",
+        "Only when h(n) = 0"
+      ],
+      "answerIndex": 1,
+      "hint": "Even a perfect lower-bound heuristic ignores the cost already incurred to reach n.",
+      "explanation": "Admissibility guarantees optimality for A*, NOT for Greedy Best-First Search."
+    },
+    {
+      "id": "unit-1-greedy-q3",
+      "difficulty": "exam-level",
+      "question": "What happens to tree-search Greedy Best-First without a closed/visited set if two nodes A and B both look closer to the goal than the detour around a wall?",
+      "options": [
+        "It automatically increases h(n)",
+        "It can oscillate infinitely between A and B (incomplete)",
+        "It degrades to Uniform-Cost Search",
+        "It terminates with optimality"
+      ],
+      "answerIndex": 1,
+      "hint": "Without tracking explored states, low-h cycles repeat.",
+      "explanation": "Tree-search Greedy Best-First is incomplete because it can bounce endlessly between low-heuristic dead-end states."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "greedy-eval",
+      "name": "Greedy Best-First Evaluation Function",
+      "latex": "f(n) = h(n)",
+      "meaning": "Expands whichever frontier node looks closest to the goal, ignoring cost already spent g(n); fast but not optimal."
+    },
+    {
+      "id": "astar-eval",
+      "name": "A* Evaluation Function & Admissibility",
+      "latex": "f(n) = g(n) + h(n), \\qquad 0 \\le h(n) \\le h^*(n)",
+      "meaning": "Estimates total cheapest path cost passing through n; admissibility guarantees A* tree search always finds the optimal path."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Greedy Search vs A* with Inadmissible Heuristics",
+      "path": "/problems/unit-01/greedy-admissible",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Node Generation Overhead: IDS vs BFS",
+      "path": "/problems/unit-01/iterative-deepening-cost",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    },
+    {
+      "id": "unit-1-a-star-romania",
+      "slug": "a-star-romania",
+      "unitSlug": "unit-01",
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-romania"
+    },
+    {
+      "id": "unit-1-greedy-admissible",
+      "slug": "greedy-admissible",
+      "unitSlug": "unit-01",
+      "title": "Greedy Search vs A* with Inadmissible Heuristics",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/greedy-admissible"
+    },
+    {
+      "id": "unit-1-puzzle-heuristics",
+      "slug": "puzzle-heuristics",
+      "unitSlug": "unit-01",
+      "title": "8-Puzzle Heuristics: Misplaced Tiles (h₁) vs Manhattan (h₂)",
+      "difficulty": "intermediate",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/puzzle-heuristics"
+    }
+  ]
+}

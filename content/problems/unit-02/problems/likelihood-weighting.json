@@ -1,0 +1,277 @@
+{
+  "id": "unit-2-likelihood-weighting",
+  "slug": "likelihood-weighting",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 15,
+  "title": "Likelihood Weighting on Evidence Variables",
+  "originalTitle": "Likelihood weighting in the sprinkler network",
+  "topicSlug": "approximate-inference",
+  "topicTitle": "Approximate Inference in Bayesian Networks",
+  "lessonPath": "/learn/unit-2/approximate-inference",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 13,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Draw topological prior samples from a Bayesian network and compute a sample's exact probability",
+      "Contrast Rejection Sampling (discards mismatched evidence) with Likelihood Weighting (fixes evidence and weights by P(e | parents))",
+      "Perform Gibbs Sampling (MCMC) by resampling one non-evidence variable from its Markov blanket"
+    ],
+    "prerequisites": [
+      "Bayesian networks",
+      "Conditional probability and normalization"
+    ],
+    "realWorldRelevance": "When exact inference is NP-hard in large densely connected graphical models, Monte Carlo sampling (Likelihood Weighting, Gibbs, HMC) powers probabilistic programming (Stan, PyMC) and Bayesian deep learning."
+  },
+  "statement": {
+    "fullMarkdown": "Estimate P(Rain = true | Sprinkler = true, WetGrass = true) from 10 weighted samples. Cloudy and Rain are sampled:\n\n| Cloudy | Rain | Number of samples |\n| --- | --- | --- |\n| true | true | 4 |\n| true | false | 1 |\n| false | true | 1 |\n| false | false | 4 |",
+    "given": "Estimate P(Rain = true Cloudy Number of samples --- --- true 4 true 1 false 1 false 4 |",
+    "find": "Estimate P(Rain = true Cloudy Number of samples --- --- true 4 true 1 false 1 false 4 |",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Approximate inference estimates posterior queries by generating random samples from the network rather than summing exponentially many combinations. Direct sampling estimates priors; Rejection Sampling discards samples contradicting evidence; Likelihood Weighting clamps evidence and weights each sample by ∏ P(eᵢ | parents(eᵢ)); Gibbs Sampling walks a Markov chain resampling one non-evidence node at a time given its Markov blanket.",
+    "terminology": [
+      {
+        "term": "Direct / Prior Sampling",
+        "meaning": "Sample nodes in topological order (parents before children) using their CPTs."
+      },
+      {
+        "term": "Rejection Sampling",
+        "meaning": "Run prior sampling and throw away every sample that disagrees with evidence e."
+      },
+      {
+        "term": "Likelihood Weighting",
+        "meaning": "Fix every evidence variable to its observed value and multiply sample weight w by P(eᵢ | parents)."
+      },
+      {
+        "term": "Markov Blanket",
+        "meaning": "A node's parents, children, and children's other parents—all that Gibbs sampling needs to condition on."
+      }
+    ],
+    "intuition": "If evidence is rare (say 1 in 1,000), Rejection Sampling throws away 99.9% of your work! Likelihood Weighting keeps EVERY sample by forcing the evidence true and down-weighting unlikely samples.",
+    "howItWorks": "For Rejection Sampling: count matching samples where Q=true divided by total matching samples. For Likelihood Weighting: sum weights of samples with Q=true divided by total sum of weights. For Gibbs: clamp evidence, pick a non-evidence node X, compute P(X | MarkovBlanket(X)), and sample its new value.",
+    "whyUsed": "Provides anytime, scalable approximate answers when exact Variable Elimination blows up on high-treewidth networks.",
+    "whenToApply": "Use for Monte Carlo π estimation, Sprinkler network direct/rejection/likelihood-weighting/Gibbs sampling problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "*Fix* the evidence: Sprinkler = true and WetGrass = true. Give each sample a *weight*. The weight is the probability of the evidence, given its parents:\n\nw = P(Sprinkler = true | Cloudy) × P(WetGrass = true | Sprinkler = true, Rain)\n\nThen add the weights, not the number of samples.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Cloudy | Rain | Weight of each sample | Number | Total weight |\n| --- | --- | --- | --- | --- |\n| true | true | 0.10 × 0.99 = 0.099 | 4 | 0.396 |\n| true | false | 0.10 × 0.90 = 0.090 | 1 | 0.090 |\n| false | true | 0.50 × 0.99 = 0.495 | 1 | 0.495 |\n| false | false | 0.50 × 0.90 = 0.450 | 4 | 1.800 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Total weight with Rain = true: 0.396 + 0.495 = 0.891.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Total weight with Rain = false: 0.090 + 1.800 = 1.890.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Normalise: 0.891 ÷ (0.891 + 1.890) = 0.891 ÷ 2.781 = 0.32.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "P(Rain = true | Sprinkler = true, WetGrass = true) ≈ *0.32*. The exact value is also 0.32. *No samples were wasted.*",
+      "result": "P(Rain = true | Sprinkler = true, WetGrass = true) ≈ 0.32. The exact value is also 0.32. No samples were wasted."
+    }
+  ],
+  "conclusion": "P(Rain = true | Sprinkler = true, WetGrass = true) ≈ *0.32*. The exact value is also 0.32. *No samples were wasted.*",
+  "diagram": {
+    "kind": "bayes-net",
+    "title": "Bayes Net — Likelihood Weighting on Evidence Variables",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Likelihood Weighting on Evidence Variables.",
+    "barData": [
+      {
+        "label": "true",
+        "value": 4
+      },
+      {
+        "label": "true",
+        "value": 1
+      },
+      {
+        "label": "false",
+        "value": 1
+      },
+      {
+        "label": "false",
+        "value": 4
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/gifs/monte-carlo-sampling.gif",
+      "alt": "Animated Monte Carlo random sampling estimating an area ratio",
+      "caption": "Approximate inference via random sampling: estimates converge as the sample count grows.",
+      "type": "gif",
+      "license": "CC BY 3.0"
+    }
+  },
+  "video": {
+    "id": "Dk7Kqqehzjk",
+    "title": "Bayesian Networks and Gibbs Sampling (Stanford CS221)",
+    "source": "Stanford Online · CS221 Artificial Intelligence",
+    "url": "https://www.youtube.com/watch?v=Dk7Kqqehzjk",
+    "teaches": "Explains direct sampling, rejection sampling, likelihood weighting, and Markov Chain Monte Carlo (Gibbs sampling)."
+  },
+  "workedExample": {
+    "title": "Likelihood Weighting on Two Weighted Samples",
+    "given": "Network R → W with P(r)=0.3, P(w|r)=0.9, P(w|¬r)=0.2. Evidence: W = true. Suppose we draw 4 samples of R: 1 sample has R=true, 3 samples have R=false.",
+    "required": "Compute each sample's weight and estimate P(R = true | W = true).",
+    "steps": [
+      {
+        "label": "Step 1: Weight for R = true samples",
+        "detail": "Clamp W = true → weight = P(w | r) = 0.9. Total weight for R = true = 1 × 0.9 = 0.9."
+      },
+      {
+        "label": "Step 2: Weight for R = false samples",
+        "detail": "Clamp W = true → weight = P(w | ¬r) = 0.2. Total weight for R = false = 3 × 0.2 = 0.6."
+      },
+      {
+        "label": "Step 3: Normalize weighted sums",
+        "detail": "P̂(r | w) = 0.9 / (0.9 + 0.6) = 0.9 / 1.5 = 0.60."
+      }
+    ],
+    "finalAnswer": "Estimated P(R = true | W = true) = 0.60 (close to exact 0.27 / (0.27 + 0.14) = 0.659).",
+    "explanation": "Even though R=false appeared 3 times as often as R=true, its lower evidence likelihood (0.2 vs 0.9) properly reweighted the estimate upward!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Dividing by the TOTAL number of generated samples (e.g., 100) instead of the number of ACCEPTED samples (e.g., 27) in Rejection Sampling!",
+      "Forgetting to weight samples by P(e | parents) in Likelihood Weighting (treating all samples as weight 1 gives the prior, not the posterior!).",
+      "Forgetting 'children's other parents' (co-parents) when listing a node's Markov blanket in Gibbs sampling."
+    ],
+    "examTips": [
+      "Remember the clean hierarchy: Prior (no evidence) → Rejection (wastes rare evidence) → Likelihood Weighting (keeps all samples, weights by evidence) → Gibbs MCMC (uses downstream evidence too)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on approximate inference in bayesian networks and look for Estimate P(Rain = true Cloudy Number of samples --- --- true 4 true 1 false 1 false 4 |",
+    "approachSummary": "For Rejection Sampling: count matching samples where Q=true divided by total matching samples. For Likelihood Weighting: sum weights of samples with Q=true divided by total sum of weights. For Gibbs: clamp evidence, pick a non-evidence node X, compute P(X | MarkovBlanket(X)), and sample its new value."
+  },
+  "practice": [
+    {
+      "id": "unit-2-likelihood-weighting-q1",
+      "difficulty": "beginner",
+      "question": "In Rejection Sampling for P(A | B = true), 200 samples are generated. 160 have B = false, 40 have B = true, and among those 40, A = true in 12. What is the estimate of P(A | B = true)?",
+      "options": [
+        "12 / 200 = 0.06",
+        "12 / 40 = 0.30",
+        "40 / 200 = 0.20",
+        "12 / 160 = 0.075"
+      ],
+      "answerIndex": 1,
+      "hint": "Discard the 160 rejected samples first.",
+      "explanation": "Only the 40 samples consistent with B = true are kept, giving 12 / 40 = 0.30."
+    },
+    {
+      "id": "unit-2-likelihood-weighting-q2",
+      "difficulty": "intermediate",
+      "question": "What is the main advantage of Likelihood Weighting over Rejection Sampling when evidence is rare?",
+      "options": [
+        "It always gives the exact answer in 1 sample",
+        "Every generated sample is kept (zero wasted samples), weighted by the likelihood of the evidence",
+        "It does not require CPTs",
+        "It ignores parent variables"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare how many samples Rejection Sampling throws away when P(e) = 0.001.",
+      "explanation": "Likelihood weighting forces evidence variables to their observed values so no sample is ever rejected."
+    },
+    {
+      "id": "unit-2-likelihood-weighting-q3",
+      "difficulty": "exam-level",
+      "question": "In Gibbs sampling, which variables make up the Markov blanket of node X?",
+      "options": [
+        "Only X's parents",
+        "X's parents and X's children",
+        "X's parents, X's children, and the other parents of X's children",
+        "All nodes in the network"
+      ],
+      "answerIndex": 2,
+      "hint": "Remember explaining-away couples co-parents of a shared child!",
+      "explanation": "A node is conditionally independent of the rest of the network given its parents, its children, and its children's other parents (co-parents)."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "elbo",
+      "name": "Evidence Lower Bound (ELBO)",
+      "latex": "\\text{ELBO}(q) = \\mathbb{E}_{q(z)}\\!\\left[\\log p(x, z) - \\log q(z)\\right] = \\int q(z) \\log \\frac{p(x, z)}{q(z)}\\,dz",
+      "meaning": "Lower bound on log evidence log p(x); maximizing ELBO minimizes KL divergence KL(q(z) ‖ p(z | x))."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Exact Joint Probability via Bayesian Network Chain Rule",
+      "path": "/problems/unit-02/joint-probability",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Bayes' Rule Diagnostic Update: Meningitis & Stiff Neck",
+      "path": "/problems/unit-02/meningitis",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-direct-estimate",
+      "slug": "direct-estimate",
+      "unitSlug": "unit-02",
+      "title": "Prior Sampling Frequency Estimate of P(Rain)",
+      "difficulty": "beginner",
+      "topicTitle": "Approximate Inference in Bayesian Networks",
+      "path": "/problems/unit-02/direct-estimate"
+    },
+    {
+      "id": "unit-2-estimate-pi",
+      "slug": "estimate-pi",
+      "unitSlug": "unit-02",
+      "title": "Monte Carlo Sampling: Estimating π from Random Points",
+      "difficulty": "beginner",
+      "topicTitle": "Approximate Inference in Bayesian Networks",
+      "path": "/problems/unit-02/estimate-pi"
+    },
+    {
+      "id": "unit-2-gibbs",
+      "slug": "gibbs",
+      "unitSlug": "unit-02",
+      "title": "Gibbs Sampling (MCMC) Using Markov Blanket Updates",
+      "difficulty": "exam-level",
+      "topicTitle": "Approximate Inference in Bayesian Networks",
+      "path": "/problems/unit-02/gibbs"
+    },
+    {
+      "id": "unit-2-one-sample",
+      "slug": "one-sample",
+      "unitSlug": "unit-02",
+      "title": "Direct (Prior) Sampling in the Sprinkler Network",
+      "difficulty": "beginner",
+      "topicTitle": "Approximate Inference in Bayesian Networks",
+      "path": "/problems/unit-02/one-sample"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "unit-1-map-colouring",
+  "slug": "map-colouring",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 26,
+  "title": "Australia Map Colouring as a CSP",
+  "originalTitle": "Map colouring as a CSP",
+  "topicSlug": "constraint-satisfaction",
+  "topicTitle": "Constraint Satisfaction Problems",
+  "lessonPath": "/learn/unit-1/constraint-satisfaction",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Formulate real-world scheduling and colouring tasks as a CSP triple (X, D, C)",
+      "Draw the constraint graph linking variables that share a binary constraint",
+      "Assign values sequentially while checking consistency with all previously assigned neighbors"
+    ],
+    "prerequisites": [
+      "Graph vertices and edges",
+      "Basic set notation"
+    ],
+    "realWorldRelevance": "CSP formulations solve exam timetabling, CPU register allocation, airline crew rostering, radio-frequency assignment, and Sudoku/logic puzzles."
+  },
+  "statement": {
+    "fullMarkdown": "Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.",
+    "given": "Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.",
+    "find": "Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A Constraint Satisfaction Problem (CSP) is defined by a triple (X, D, C): variables X = {X₁, …, Xₙ}, finite domains D = {D₁, …, Dₙ}, and constraints C specifying allowed combinations of values.",
+    "terminology": [
+      {
+        "term": "Variables (X)",
+        "meaning": "Entities that need values (e.g., regions WA, NT, SA or courses AI, ML, DB)."
+      },
+      {
+        "term": "Domains (D)",
+        "meaning": "Set of candidate values each variable can take (e.g., {Red, Green, Blue})."
+      },
+      {
+        "term": "Constraints (C)",
+        "meaning": "Rules restricting simultaneous assignments (e.g., WA ≠ NT)."
+      },
+      {
+        "term": "Constraint Graph",
+        "meaning": "Undirected graph where nodes are variables and edges represent binary constraints."
+      }
+    ],
+    "intuition": "Instead of treating a state as an opaque black box like BFS does, a CSP exposes the variables and rules so the solver can detect clashes immediately and eliminate dead values early.",
+    "howItWorks": "List X, D, and C explicitly, draw the constraint graph, and assign variables one by one ensuring no edge links two equal/conflicting values.",
+    "whyUsed": "Exploiting factored variable structure reduces search trees from millions of blind states to a handful of constrained assignments.",
+    "whenToApply": "Use for map colouring, course/exam timetabling, resource allocation, and N-queens problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Start with *SA*, because it touches five other regions. Then go around it. Give each region a colour that its neighbours do not have.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "SA = blue. Now WA, NT, Q, NSW and V cannot be blue",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "1. SA = blue. Now WA, NT, Q, NSW and V cannot be blue.\n2. WA = red.\n3. NT touches WA (red) and SA (blue). So NT = green.\n4. Q touches NT (green) and SA (blue). So Q = red.\n5. NSW touches Q (red) and SA (blue). So NSW = green.\n6. V touches NSW (green) and SA (blue). So V = red.\n7. T has no neighbours. It can have any colour. Choose T = red.\n\nThe figure solves the same problem with a search. It uses the order WA, NT, Q and so on, and goes back when a region has no colour left.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Constraint | Colours | Different? |\n| --- | --- | --- |\n| SA ≠ WA, SA ≠ Q, SA ≠ V | blue and red | Yes |\n| SA ≠ NT, SA ≠ NSW | blue and green | Yes |\n| WA ≠ NT, NT ≠ Q | red and green | Yes |\n| Q ≠ NSW, NSW ≠ V | red and green | Yes |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "One solution is *{WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red}*. There are other solutions too.",
+      "result": "One solution is {WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red}. There are other solutions too."
+    }
+  ],
+  "conclusion": "One solution is *{WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red}*. There are other solutions too.",
+  "diagram": {
+    "kind": "csp-graph",
+    "title": "Csp — Australia Map Colouring as a CSP",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Australia Map Colouring as a CSP.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "3-Colouring a 4-Region Map (A, B, C, D)",
+    "given": "Regions A, B, C, D with borders A–B, A–C, B–C, B–D, C–D. Available colours: {Red, Green, Blue}.",
+    "required": "Formulate as a CSP and find a valid colouring.",
+    "steps": [
+      {
+        "label": "Step 1: Define (X, D, C)",
+        "detail": "X = {A, B, C, D}, Dᵢ = {R, G, B}, C = {A≠B, A≠C, B≠C, B≠D, C≠D}."
+      },
+      {
+        "label": "Step 2: Assign highest-degree variables first",
+        "detail": "B and C each have degree 3. Set B = Red, then C = Green (since C ≠ B)."
+      },
+      {
+        "label": "Step 3: Assign A and D",
+        "detail": "A borders B(Red) and C(Green) → forced A = Blue. D borders B(Red) and C(Green) → forced D = Blue."
+      },
+      {
+        "label": "Step 4: Verify all 5 edges",
+        "detail": "A(B)≠B(R), A(B)≠C(G), B(R)≠C(G), B(R)≠D(B), C(G)≠D(B). All constraints satisfied!"
+      }
+    ],
+    "finalAnswer": "A = Blue, B = Red, C = Green, D = Blue.",
+    "explanation": "Because A and D do not share a border, they can safely reuse the same colour Blue."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Missing an adjacency edge when translating a map or schedule into constraints C.",
+      "Forgetting to state Domains D explicitly in the CSP triple (X, D, C)."
+    ],
+    "examTips": [
+      "Always begin CSP solutions with three clear bullet points: Variables X, Domains D, Constraints C.",
+      "Check if the constraint graph contains a clique of size k (e.g., a triangle needs at least 3 colours/time slots)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on constraint satisfaction problems and look for Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.",
+    "approachSummary": "List X, D, and C explicitly, draw the constraint graph, and assign variables one by one ensuring no edge links two equal/conflicting values."
+  },
+  "practice": [
+    {
+      "id": "unit-1-map-colouring-q1",
+      "difficulty": "beginner",
+      "question": "In the Australia map-colouring CSP, why does Tasmania (T) never cause backtracking?",
+      "options": [
+        "It has 5 colours",
+        "It is an isolated vertex with zero bordering constraints to the mainland",
+        "It must always be Red",
+        "It is assigned last automatically"
+      ],
+      "answerIndex": 1,
+      "hint": "Tasmania is an island!",
+      "explanation": "Because T shares no edges with WA, NT, SA, Q, NSW, or V, any colour in its domain works independently."
+    },
+    {
+      "id": "unit-1-map-colouring-q2",
+      "difficulty": "intermediate",
+      "question": "Four courses form a complete graph K₄ where every pair shares students. What is the minimum number of exam time slots required?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answerIndex": 2,
+      "hint": "Every course conflicts with all three others.",
+      "explanation": "A clique of size 4 requires 4 distinct time slots because no two courses can share a slot."
+    },
+    {
+      "id": "unit-1-map-colouring-q3",
+      "difficulty": "exam-level",
+      "question": "Why is backtracking search for CSPs commutative (variable assignment order does not change whether a solution exists)?",
+      "options": [
+        "All constraints are symmetric and check the final set of assignments regardless of the order variables were set",
+        "Because domains are infinite",
+        "Because every CSP has only one solution",
+        "Because BFS is used internally"
+      ],
+      "answerIndex": 0,
+      "hint": "Does {WA=R, NT=G} equal {NT=G, WA=R}?",
+      "explanation": "Assigning X=a then Y=b reaches the identical partial state as Y=b then X=a, so CSP solvers only branch on ONE unassigned variable per node instead of all n variables."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Iterative Deepening Search (IDS) on a Tree",
+      "path": "/problems/unit-01/iterative-deepening",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Map Colouring with MRV and Degree Heuristics",
+      "path": "/problems/unit-01/map-mrv",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-ac3-chain",
+      "slug": "ac3-chain",
+      "unitSlug": "unit-01",
+      "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/ac3-chain"
+    },
+    {
+      "id": "unit-1-arc-greater",
+      "slug": "arc-greater",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Inequality Constraint (X > Y)",
+      "difficulty": "beginner",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-greater"
+    },
+    {
+      "id": "unit-1-arc-square",
+      "slug": "arc-square",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Functional Constraint (Y = X²)",
+      "difficulty": "intermediate",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-square"
+    },
+    {
+      "id": "unit-1-base-ball",
+      "slug": "base-ball",
+      "unitSlug": "unit-01",
+      "title": "Cryptarithmetic CSP: BASE + BALL = GAMES",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/base-ball"
+    }
+  ]
+}

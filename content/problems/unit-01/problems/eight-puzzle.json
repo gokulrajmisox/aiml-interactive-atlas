@@ -1,0 +1,270 @@
+{
+  "id": "unit-1-eight-puzzle",
+  "slug": "eight-puzzle",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 18,
+  "title": "8-Puzzle State-Space Solution Path",
+  "originalTitle": "The solution of the 8-puzzle",
+  "topicSlug": "problem-solving-agents",
+  "topicTitle": "Problem-Solving Agents",
+  "lessonPath": "/learn/unit-1/problem-solving-agents",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute both h₁ (number of misplaced tiles) and h₂ (sum of Manhattan distances) accurately without counting the blank tile",
+      "Verify why both h₁ and h₂ are admissible and why h₂ dominates h₁ (h₂(n) ≥ h₁(n))",
+      "Trace sliding-tile state transitions using blank-tile movement directions"
+    ],
+    "prerequisites": [
+      "State-space search",
+      "Heuristic functions and admissibility"
+    ],
+    "realWorldRelevance": "Sliding-tile heuristics are the classic benchmark for designing admissible pattern-database heuristics used in Rubik's Cube solvers, robot motion planning, and logistics routing."
+  },
+  "statement": {
+    "fullMarkdown": "Solve this 8-puzzle with A\\*. Use *h1*, the number of misplaced tiles, as the heuristic. Each move costs 1.\n\n| Start | | | | Goal | | |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2 | 8 | 3 | | 1 | 2 | 3 |\n| 1 | 6 | 4 | | 8 | blank | 4 |\n| 7 | blank | 5 | | 7 | 6 | 5 |",
+    "given": "Each move costs 1. --- --- --- 8 2 6 blank blank 6",
+    "find": "Solve this 8-puzzle with A*. Use h1, the number of misplaced tiles, as the heuristic.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "In the 8-puzzle, eight numbered tiles slide into one empty space on a 3×3 grid. Two standard admissible heuristics estimate remaining moves: h₁ counts misplaced non-blank tiles, and h₂ sums each tile's Manhattan (city-block) distance |r − r*| + |c − c*| to its goal slot.",
+    "terminology": [
+      {
+        "term": "Misplaced Tiles (h₁)",
+        "meaning": "Count of tiles 1–8 not currently in their goal cell (never count the blank!)."
+      },
+      {
+        "term": "Manhattan Distance (h₂)",
+        "meaning": "Sum of horizontal plus vertical grid steps each tile 1–8 needs to reach its goal cell."
+      },
+      {
+        "term": "Dominance",
+        "meaning": "h₂ dominates h₁ because h₂(n) ≥ h₁(n) for every state n while staying admissible, so A* with h₂ expands fewer or equal nodes."
+      },
+      {
+        "term": "Relaxed Problem",
+        "meaning": "A simplified puzzle with fewer constraints whose exact optimal cost yields an automatically admissible heuristic."
+      }
+    ],
+    "intuition": "If a tile is out of place, it needs at least 1 move (giving h₁). Even if tiles could ghost through each other, each tile still must travel its horizontal + vertical grid blocks (giving h₂).",
+    "howItWorks": "List tiles 1 through 8, record each tile's current (row, col) and goal (row*, col*), compute |row − row*| + |col − col*|, and sum across all 8 tiles. Verify every misplaced tile contributes at least 1.",
+    "whyUsed": "Comparing h₁ and h₂ teaches the core principle of informed search: tighter admissible heuristics dramatically slash exponential search trees.",
+    "whenToApply": "Use whenever asked to evaluate 8-puzzle heuristics, prove admissibility via problem relaxation, or expand an 8-puzzle search tree with A*."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "For each state, g is the number of moves so far, and h is the number of tiles that are not in their goal position. The blank is not counted. Expand the state with the lowest f = g + h.\n\nIn the start state, tiles 1, 2, 6 and 8 are misplaced. So h = 4 and f = 0 + 4 = 4.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Moves of the blank | g | h | f | States added (f) |\n| --- | --- | --- | --- | --- | --- |\n| 1 | Start | 0 | 4 | 4 | *Up (4)*, Left (6), Right (6) |\n| 2 | Up | 1 | 3 | 4 | *Up (5)*, *Left (5)*, Right (6) |\n| 3 | Up, Up | 2 | 3 | 5 | *Left (5)*, Right (7) |\n| 4 | Up, Left | 2 | 3 | 5 | Up (6), Down (7) |\n| 5 | Up, Up, Left | 3 | 2 | 5 | *Down (5)* |\n| 6 | Up, Up, Left, Down | 4 | 1 | 5 | Down (7), *Right (5)* |\n| 7 | Up, Up, Left, Down, Right | 5 | 0 | 5 | Goal reached |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "After step 2, two states have f = 5. You may expand either one first",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "After step 2, two states have f = 5. You may expand either one first.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The solution is *Up, Up, Left, Down, Right* (moves of the blank), with cost *5*.",
+      "result": "The solution is Up, Up, Left, Down, Right (moves of the blank), with cost 5."
+    }
+  ],
+  "conclusion": "The solution is *Up, Up, Left, Down, Right* (moves of the blank), with cost *5*.",
+  "diagram": {
+    "kind": "eight-puzzle",
+    "title": "Visual Explanation — 8-Puzzle State-Space Solution Path",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in 8-Puzzle State-Space Solution Path.",
+    "barData": [
+      {
+        "label": "2",
+        "value": 3
+      },
+      {
+        "label": "1",
+        "value": 4
+      },
+      {
+        "label": "7",
+        "value": 5
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/astar-pathfinding.gif",
+      "alt": "Animated A* pathfinding algorithm navigating around an obstacle toward a goal",
+      "caption": "Live A* search animation: the heuristic guides expansion around the barrier while guaranteeing an optimal path.",
+      "type": "gif",
+      "license": "CC BY 3.0"
+    }
+  },
+  "video": {
+    "id": "gGQ-vAmdAOI",
+    "title": "5. Search: Optimal, Branch and Bound, A* (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=gGQ-vAmdAOI",
+    "teaches": "Proves why admissible and consistent heuristics guarantee optimality in A* with an extended/closed list."
+  },
+  "workedExample": {
+    "title": "Computing h₁ and h₂ for a New 3×3 Configuration",
+    "given": "Start state rows: [1, 2, 3], [4, 0, 6], [7, 5, 8] (where 0 is blank). Goal state rows: [1, 2, 3], [4, 5, 6], [7, 8, 0].",
+    "required": "Compute h₁ (misplaced tiles), h₂ (Manhattan distance), and find the optimal solution length.",
+    "steps": [
+      {
+        "label": "Step 1: Compare each tile 1–8 against Goal",
+        "detail": "Tiles 1, 2, 3, 4, 6, 7 are already in their exact goal positions (distance 0)."
+      },
+      {
+        "label": "Step 2: Check misplaced tiles",
+        "detail": "Tile 5 is at (2, 1) instead of (1, 1) → distance |2−1| + |1−1| = 1. Tile 8 is at (2, 2) instead of (2, 1) → distance |2−2| + |2−1| = 1."
+      },
+      {
+        "label": "Step 3: Compute h₁ and h₂",
+        "detail": "h₁ = 2 misplaced tiles (5 and 8). h₂ = 1 + 1 = 2."
+      },
+      {
+        "label": "Step 4: Verify optimal moves",
+        "detail": "Slide 5 up into blank → [1,2,3 / 4,5,6 / 7,0,8], then slide 8 left → Goal! Exact cost = 2 moves."
+      }
+    ],
+    "finalAnswer": "h₁ = 2, h₂ = 2, and exact optimal path length h* = 2.",
+    "explanation": "Notice we did NOT count the blank cell 0 as a misplaced tile; counting the blank would make h₁ = 3 > 2, violating admissibility!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Counting the blank space as a misplaced tile—this can overestimate the true distance by 1 and break admissibility!",
+      "Using Euclidean distance instead of Manhattan distance, or forgetting diagonal moves are illegal in the 8-puzzle.",
+      "Swapping row/column indices when computing |r − r*| + |c − c*|."
+    ],
+    "examTips": [
+      "Make a neat 8-row mini-table (Tile | Current | Goal | |Δr| + |Δc|) so arithmetic errors are impossible and partial credit is guaranteed.",
+      "Remember the classic inequality: 0 ≤ h₁(n) ≤ h₂(n) ≤ h*(n)."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on problem-solving agents and look for Solve this 8-puzzle with A*. Use h1, the number of misplaced tiles, as the heuristic.",
+    "approachSummary": "List tiles 1 through 8, record each tile's current (row, col) and goal (row*, col*), compute |row − row*| + |col − col*|, and sum across all 8 tiles. Verify every misplaced tile contributes at least 1."
+  },
+  "practice": [
+    {
+      "id": "unit-1-eight-puzzle-q1",
+      "difficulty": "beginner",
+      "question": "Why must the blank tile NEVER be counted when computing h₁ or h₂ in the 8-puzzle?",
+      "options": [
+        "It makes the calculation slower",
+        "It can cause h(n) to overestimate the true optimal cost h*(n), making the heuristic inadmissible",
+        "The blank tile cannot move",
+        "It only affects DFS, not A*"
+      ],
+      "answerIndex": 1,
+      "hint": "Think of a state that is 1 move from the goal: both one numbered tile and the blank are displaced.",
+      "explanation": "One move away from the goal, one numbered tile and the blank are out of place. Counting the blank gives h₁ = 2 > h* = 1, destroying admissibility."
+    },
+    {
+      "id": "unit-1-eight-puzzle-q2",
+      "difficulty": "intermediate",
+      "question": "Tile 7 is currently at (row 0, col 2) and its goal position is (row 2, col 0). What is Tile 7's Manhattan distance contribution to h₂?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "√8"
+      ],
+      "answerIndex": 2,
+      "hint": "Manhattan distance = |r − r*| + |c − c*|.",
+      "explanation": "|0 − 2| + |2 − 0| = 2 + 2 = 4 single-cell grid steps."
+    },
+    {
+      "id": "unit-1-eight-puzzle-q3",
+      "difficulty": "exam-level",
+      "question": "Given two admissible heuristics h₁ and h₂ where h₂(n) ≥ h₁(n) for all states n, what is guaranteed when running A* tree search?",
+      "options": [
+        "A* with h₁ is faster than A* with h₂",
+        "A* with h₂ never expands more nodes than A* with h₁ (ignoring tie-breaking)",
+        "h₂ may return a suboptimal path",
+        "Neither heuristic is consistent"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about the condition f(n) < C* for node expansion.",
+      "explanation": "Every node with f₂(n) < C* also satisfies f₁(n) ≤ f₂(n) < C*, so h₂ dominates h₁ and prunes at least as many nodes while remaining optimal."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "astar-eval",
+      "name": "A* Evaluation Function & Admissibility",
+      "latex": "f(n) = g(n) + h(n), \\qquad 0 \\le h(n) \\le h^*(n)",
+      "meaning": "Estimates total cheapest path cost passing through n; admissibility guarantees A* tree search always finds the optimal path."
+    },
+    {
+      "id": "manhattan-dist",
+      "name": "8-Puzzle Manhattan Distance Heuristic (h₂)",
+      "latex": "h_2(s) = \\sum_{t=1}^{8} \\left( \\lvert r_t - r_t^* \\rvert + \\lvert c_t - c_t^* \\rvert \\right)",
+      "meaning": "Sums the minimum grid moves each non-blank tile must make; dominates misplaced tiles h₁ (h₂ ≥ h₁) while remaining admissible."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Cryptarithmetic CSP: EAT + THAT = APPLE",
+      "path": "/problems/unit-01/eat-that",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Forward Checking on Australia Map Colouring",
+      "path": "/problems/unit-01/forward-map",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-missionaries",
+      "slug": "missionaries",
+      "unitSlug": "unit-01",
+      "title": "Missionaries and Cannibals River Crossing",
+      "difficulty": "intermediate",
+      "topicTitle": "Problem-Solving Agents",
+      "path": "/problems/unit-01/missionaries"
+    },
+    {
+      "id": "unit-1-water-jug",
+      "slug": "water-jug",
+      "unitSlug": "unit-01",
+      "title": "Water Jug State-Space Search (3L & 5L)",
+      "difficulty": "beginner",
+      "topicTitle": "Problem-Solving Agents",
+      "path": "/problems/unit-01/water-jug"
+    },
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    },
+    {
+      "id": "unit-1-a-star-romania",
+      "slug": "a-star-romania",
+      "unitSlug": "unit-01",
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-romania"
+    }
+  ]
+}

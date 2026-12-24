@@ -20,6 +20,11 @@ const QuizHubPage = lazy(() => import("./pages/QuizHubPage"));
 const QuizSessionPage = lazy(() => import("./pages/QuizSessionPage"));
 const QuizReviewPage = lazy(() => import("./pages/QuizReviewPage"));
 const ProblemsPage = lazy(() => import("./pages/ProblemsPage"));
+const ProblemUnitPage = lazy(() => import("./pages/ProblemUnitPage"));
+const ProblemDetailPage = lazy(() => import("./pages/ProblemDetailPage"));
+const ProblemsRevisionPage = lazy(() => import("./pages/ProblemsRevisionPage"));
+const ProblemsFormulasPage = lazy(() => import("./pages/ProblemsFormulasPage"));
+const ProblemsPracticePage = lazy(() => import("./pages/ProblemsPracticePage"));
 const LabsPage = lazy(() => import("./pages/LabsPage"));
 const LabDetailPage = lazy(() => import("./pages/LabDetailPage"));
 const GlossaryPage = lazy(() => import("./pages/GlossaryPage"));
@@ -53,6 +58,11 @@ function AppRoutes() {
           <Route path="/quiz/review" element={<QuizReviewPage />} />
           <Route path="/quiz/:quizId" element={<QuizSessionPage />} />
           <Route path="/problems" element={<ProblemsPage />} />
+          <Route path="/problems/revision" element={<ProblemsRevisionPage />} />
+          <Route path="/problems/formulas" element={<ProblemsFormulasPage />} />
+          <Route path="/problems/practice" element={<ProblemsPracticePage />} />
+          <Route path="/problems/:unitSlug" element={<ProblemUnitPage />} />
+          <Route path="/problems/:unitSlug/:problemSlug" element={<ProblemDetailPage />} />
           <Route path="/labs" element={<LabsPage />} />
           <Route path="/labs/:labSlug" element={<LabDetailPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />

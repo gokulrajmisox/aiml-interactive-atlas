@@ -2,6 +2,7 @@ import barba from "@barba/core";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import data from "../data/studyGuideData.json";
+import { getProblemSummaryByRoute, getUnitBySlug } from "../data/problemsRegistry";
 import { EXPERIMENTS } from "../data/experimentsCatalog";
 import { UNIT_THEMES } from "../store/useLearningStore";
 
@@ -10,9 +11,71 @@ let activeTimeline = null;
 
 /**
  * Resolve destination metadata (transition kind, unit accent, eyebrow, title)
- * from a pathname so every chapter/unit/lab transition shows authentic context.
+ * from a pathname so every chapter/unit/lab/problem transition shows authentic context.
  */
 export function resolveRouteMeta(pathname) {
+  if (pathname === "/problems/revision") {
+    return {
+      namespace: "problems-revision",
+      unit: null,
+      eyebrow: "Exam Sprint · All 5 Units",
+      title: "Last-Minute Revision Centre",
+      accent: "#b84a27",
+      kind: "problems",
+    };
+  }
+  if (pathname === "/problems/formulas") {
+    return {
+      namespace: "problems-formulas",
+      unit: null,
+      eyebrow: "KaTeX Reference · 5 Units",
+      title: "Formula Reference Centre",
+      accent: "#384c8e",
+      kind: "problems",
+    };
+  }
+  if (pathname === "/problems/practice") {
+    return {
+      namespace: "problems-practice",
+      unit: null,
+      eyebrow: "Active Recall · Graded Drills",
+      title: "Problem Practice Studio",
+      accent: "#2e6b54",
+      kind: "problems",
+    };
+  }
+
+  const problemDetailMatch = pathname.match(/^\/problems\/(unit-0?\d+)\/([^/]+)/);
+  if (problemDetailMatch) {
+    const [, rawUnit, slug] = problemDetailMatch;
+    const summary = getProblemSummaryByRoute(rawUnit, slug);
+    const unitNum = summary?.unit || Number(rawUnit.replace(/^unit-0?/, "")) || 1;
+    const theme = UNIT_THEMES[unitNum] || UNIT_THEMES[1];
+    return {
+      namespace: `problem-u${unitNum}`,
+      unit: unitNum,
+      eyebrow: `Unit 0${unitNum} Problem · ${summary?.topicTitle || theme.badge}`,
+      title: summary ? summary.title : slug.replace(/-/g, " "),
+      accent: theme.accent,
+      kind: "problem",
+    };
+  }
+
+  const problemUnitMatch = pathname.match(/^\/problems\/(unit-0?\d+)$/);
+  if (problemUnitMatch) {
+    const unit = getUnitBySlug(problemUnitMatch[1]);
+    const unitNum = unit?.number || 1;
+    const theme = UNIT_THEMES[unitNum] || UNIT_THEMES[1];
+    return {
+      namespace: `problems-unit-${unitNum}`,
+      unit: unitNum,
+      eyebrow: `Unit 0${unitNum} Problems · ${unit?.problemCount || ""} Derivations`,
+      title: unit ? unit.title : `Unit 0${unitNum}`,
+      accent: theme.accent,
+      kind: "unit",
+    };
+  }
+
   const lessonMatch = pathname.match(/^\/learn\/unit-(\d+)\/([^/]+)/);
   if (lessonMatch) {
     const unitNum = Number(lessonMatch[1]);
@@ -89,7 +152,7 @@ export function resolveRouteMeta(pathname) {
     "/learn": { eyebrow: "5 Units · 40 Lessons", title: "Curriculum Hub", accent: "#2e6b54", kind: "hub" },
     "/experiments": { eyebrow: "8 Simulators", title: "Interactive Experiments", accent: "#b84a27", kind: "lab" },
     "/quiz": { eyebrow: "446 Questions", title: "Master Quiz Studio", accent: "#cfa355", kind: "quiz" },
-    "/problems": { eyebrow: "141 Derivations", title: "Worked Problems", accent: "#a87724", kind: "problems" },
+    "/problems": { eyebrow: "5 Units · 141 Problems", title: "Problem-Solving Hub", accent: "#a87724", kind: "problems" },
     "/labs": { eyebrow: "14 Walkthroughs", title: "Python Lab Manual", accent: "#384c8e", kind: "lab" },
     "/glossary": { eyebrow: "213 Terms", title: "AI & ML Glossary", accent: "#703468", kind: "glossary" },
     "/revision": { eyebrow: "Exam Sheets", title: "Revision Sheets", accent: "#2e6b54", kind: "revision" },

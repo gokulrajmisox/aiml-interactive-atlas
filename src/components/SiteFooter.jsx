@@ -12,11 +12,12 @@ import {
 } from "lucide-react";
 
 const FOOTER_LINKS = [
-  { to: "/revision", label: "Revision sheets", icon: ScrollText },
-  { to: "/problems", label: "Worked problems", icon: NotebookPen },
-  { to: "/quiz", label: "Master quiz", icon: ListChecks },
+  { to: "/problems", label: "Problems Hub", icon: NotebookPen },
+  { to: "/problems/revision", label: "Exam Revision", icon: ScrollText },
+  { to: "/problems/formulas", label: "Formulas", icon: CodeXml },
+  { to: "/problems/practice", label: "Practice Studio", icon: ListChecks },
+  { to: "/quiz", label: "Master quiz", icon: FileQuestion },
   { to: "/glossary", label: "Glossary", icon: BookA },
-  { to: "/quiz/review", label: "Question bank", icon: FileQuestion },
   { to: "/labs", label: "Labs", icon: FlaskConical },
   { to: "/about", label: "About this guide", icon: Info },
 ];

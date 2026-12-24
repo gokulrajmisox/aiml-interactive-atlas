@@ -51,6 +51,14 @@ export function MascotProvider({ children }) {
     const p = location.pathname;
     if (p.includes("adversarial-search")) {
       triggerMood("gaming", "Minimax vs Alpha-Beta! Ready to play?", 7000);
+    } else if (p === "/problems/revision") {
+      triggerMood("reading", "Exam sprint mode! High-yield concepts & traps ready.", 6000);
+    } else if (p === "/problems/formulas") {
+      triggerMood("thinking", "Formula Reference — copy LaTeX or bookmark key equations!", 5500);
+    } else if (p === "/problems/practice") {
+      triggerMood("interacting", "Practice studio! Attempt first before revealing solutions.", 5500);
+    } else if (p.startsWith("/problems/unit-")) {
+      triggerMood("reading", "Work through the steps on paper, then test yourself below!", 5000);
     } else if (p.startsWith("/labs")) {
       triggerMood("typing", "Coding lab mode — let's inspect the Python code.", 6000);
     } else if (p.startsWith("/quiz")) {

@@ -1,0 +1,254 @@
+{
+  "id": "unit-3-gaussian-mle",
+  "slug": "gaussian-mle",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 11,
+  "title": "Fitting a 1D Gaussian Distribution via MLE",
+  "originalTitle": "gaussian mle",
+  "topicSlug": "probability-statistics-ml",
+  "topicTitle": "Probability & Statistics for ML",
+  "lessonPath": "/learn/unit-3/probability-statistics-ml",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Write the likelihood L(θ) and log-likelihood ℓ(θ) = Σ log p(xᵢ | θ) for independent observations",
+      "Differentiate ℓ(θ) with respect to θ and set the derivative to zero to solve for the MLE θ̂",
+      "Understand why taking the logarithm converts unstable products into clean sums without moving the maximum"
+    ],
+    "prerequisites": [
+      "Logarithm rules (log ab = log a + log b)",
+      "Basic single-variable derivatives"
+    ],
+    "realWorldRelevance": "MLE is the unifying principle behind training logistic regression (cross-entropy), linear regression (squared error), Naive Bayes counts, and neural networks."
+  },
+  "statement": {
+    "fullMarkdown": "The data are 2, 4, 4 and 6. Fit a Gaussian distribution by maximum likelihood.",
+    "given": "The data are 2, 4, 4 and 6.",
+    "find": "Fit a Gaussian distribution by maximum likelihood.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Maximum Likelihood Estimation (MLE) selects the parameter θ̂ that maximizes the probability (or density) of observing the given dataset: θ̂_MLE = argmax_θ ∏ p(xᵢ | θ) = argmax_θ Σ log p(xᵢ | θ).",
+    "terminology": [
+      {
+        "term": "Likelihood L(θ)",
+        "meaning": "Joint probability of the fixed data viewed as a function of unknown parameter θ."
+      },
+      {
+        "term": "Log-Likelihood ℓ(θ)",
+        "meaning": "ln L(θ); strictly increasing transformation turning products into sums."
+      },
+      {
+        "term": "Score Equation",
+        "meaning": "Setting dℓ/dθ = 0 to locate the stationary maximum."
+      }
+    ],
+    "intuition": "You observed 7 heads in 10 flips. Ask every possible coin bias p ∈ [0, 1]: 'How likely were you to produce 7 heads?' The coin bias p = 0.7 makes those 7 heads most probable!",
+    "howItWorks": "1) Write L(θ) = ∏ p(xᵢ | θ). 2) Take ln to get ℓ(θ). 3) Differentiate with respect to θ, set equal to 0, and solve for θ̂. 4) Check second derivative < 0 to confirm maximum.",
+    "whyUsed": "Gives principled, asymptotically consistent and efficient parameter estimators across nearly all probabilistic models.",
+    "whenToApply": "Bernoulli/coin MLE, Gaussian MLE, and justifying loss functions from probabilistic assumptions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "For a Gaussian, maximum likelihood gives simple answers. The best *μ* is the *mean of the data*. The best *σ²* is the *variance of the data* (divide by N).",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Mean: μ = (2 + 4 + 4 + 6) ÷ 4 = 16 ÷ 4 = 4.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Variance: σ² = (4 + 0 + 0 + 4) ÷ 4 = 2.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Standard deviation: σ = √2 = 1.41.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The best values are *μ = 4* and *σ = 1.41*. Move the sliders in the figure to find them. The log likelihood should be as large as possible.",
+      "result": "The best values are μ = 4 and σ = 1.41. Move the sliders in the figure to find them. The log likelihood should be as large as possible."
+    }
+  ],
+  "conclusion": "The best values are *μ = 4* and *σ = 1.41*. Move the sliders in the figure to find them. The log likelihood should be as large as possible.",
+  "diagram": {
+    "kind": "mle-curve",
+    "title": "Likelihood — Fitting a 1D Gaussian Distribution via MLE",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Fitting a 1D Gaussian Distribution via MLE.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/normal-distribution.png",
+      "alt": "Normal distribution bell curve showing standard deviation intervals",
+      "caption": "Gaussian (normal) distribution: 68% of observations lie within ±1σ and 95% within ±2σ of the mean.",
+      "type": "diagram",
+      "license": "CC BY 2.5"
+    }
+  },
+  "video": {
+    "id": "XepXtl9YKwc",
+    "title": "Maximum Likelihood, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+    "teaches": "Builds the intuition behind choosing parameters that maximize the probability of observed data."
+  },
+  "workedExample": {
+    "title": "MLE for a Biased Coin: 3 Heads in 5 Tosses",
+    "given": "5 independent coin flips yield 3 heads (H) and 2 tails (T).",
+    "required": "Derive the MLE p̂ for the probability of heads using log-likelihood calculus.",
+    "steps": [
+      {
+        "label": "Step 1: Likelihood",
+        "detail": "L(p) = p³ (1 − p)²."
+      },
+      {
+        "label": "Step 2: Log-likelihood",
+        "detail": "ℓ(p) = 3 ln(p) + 2 ln(1 − p)."
+      },
+      {
+        "label": "Step 3: Set derivative to zero",
+        "detail": "dℓ/dp = 3/p − 2/(1 − p) = 0 ⇒ 3(1 − p) = 2p ⇒ 3 = 5p ⇒ p̂ = 3/5 = 0.60."
+      }
+    ],
+    "finalAnswer": "p̂_MLE = 3/5 = 0.60.",
+    "explanation": "The MLE for a Bernoulli/Binomial proportion is always the observed sample frequency k / n."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Maximizing L(p) directly via product rule and dropping a sign—ALWAYS take ln first!",
+      "Dividing by n − 1 instead of n for the Gaussian MLE variance (the exact MLE is σ̂² = (1/n)Σ(xᵢ − μ̂)², whereas n − 1 is the unbiased sample estimator!)."
+    ],
+    "examTips": [
+      "Explicitly state 'Since ln(·) is strictly increasing, argmax L(θ) = argmax ln L(θ)'—examiners look for that justification."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on probability & statistics for ml and look for Fit a Gaussian distribution by maximum likelihood.",
+    "approachSummary": "1) Write L(θ) = ∏ p(xᵢ | θ). 2) Take ln to get ℓ(θ). 3) Differentiate with respect to θ, set equal to 0, and solve for θ̂. 4) Check second derivative < 0 to confirm maximum."
+  },
+  "practice": [
+    {
+      "id": "unit-3-gaussian-mle-q1",
+      "difficulty": "beginner",
+      "question": "Why do we maximize the LOG-likelihood instead of the raw likelihood product?",
+      "options": [
+        "Logarithms change the location of the maximum",
+        "Log converts products into sums (easier derivatives and prevents numerical underflow) without moving the argmax",
+        "Raw likelihood is always negative",
+        "Log removes all parameters"
+      ],
+      "answerIndex": 1,
+      "hint": "Recall log(a·b) = log(a) + log(b) and that log is strictly monotonic.",
+      "explanation": "Because ln is strictly increasing, maximizing ln L(θ) finds the exact same θ̂ while avoiding underflow and simplifying differentiation."
+    },
+    {
+      "id": "unit-3-gaussian-mle-q2",
+      "difficulty": "intermediate",
+      "question": "For Gaussian data [4, 6, 8, 10], what are the exact MLE parameters μ̂ and σ̂²?",
+      "options": [
+        "μ̂ = 7, σ̂² = 5",
+        "μ̂ = 7, σ̂² = 6.67",
+        "μ̂ = 6, σ̂² = 4",
+        "μ̂ = 7, σ̂² = 20"
+      ],
+      "answerIndex": 0,
+      "hint": "Gaussian MLE divides squared deviations by n = 4.",
+      "explanation": "μ̂ = 28/4 = 7. Squared deviations: 9 + 1 + 1 + 9 = 20. σ̂²_MLE = 20/4 = 5."
+    },
+    {
+      "id": "unit-3-gaussian-mle-q3",
+      "difficulty": "exam-level",
+      "question": "In 20 independent coin flips, 0 heads are observed. What does unregularized MLE estimate for p̂, and what is its practical weakness?",
+      "options": [
+        "p̂ = 0.5; no weakness",
+        "p̂ = 0; assigns zero probability to any future head (overfits small samples)",
+        "p̂ = 1/20",
+        "Undefined"
+      ],
+      "answerIndex": 1,
+      "hint": "Plug k = 0 into k / n.",
+      "explanation": "MLE gives p̂ = 0/20 = 0, declaring heads impossible—which motivates MAP estimation / Laplace smoothing."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "log-likelihood",
+      "name": "Log-Likelihood Objective",
+      "latex": "\\mathcal{L}(\\theta) = \\sum_{i=1}^{N} \\log p(x_i \\mid \\theta), \\qquad \\hat{\\theta}_{\\text{MLE}} = \\arg\\max_{\\theta} \\mathcal{L}(\\theta)",
+      "meaning": "Maximizing the sum of log-probabilities yields the parameter making observed i.i.d. data most probable."
+    },
+    {
+      "id": "gaussian-pdf",
+      "name": "Gaussian (Normal) Probability Density",
+      "latex": "p(x \\mid \\mu, \\sigma^2) = \\frac{1}{\\sqrt{2\\pi}\\,\\sigma}\\,\\exp\\!\\left(-\\frac{(x - \\mu)^2}{2\\sigma^2}\\right)",
+      "meaning": "Bell-shaped continuous density central to MLE, Gaussian Naive Bayes, Bayesian Regression, and GMM/EM."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Why Accuracy Misleads on Imbalanced Fraud Data",
+      "path": "/problems/unit-03/fraud-accuracy",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Missing-Value Imputation: Mean vs Median under Outliers",
+      "path": "/problems/unit-03/glucose-median",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    },
+    {
+      "id": "unit-3-hours-marks",
+      "slug": "hours-marks",
+      "unitSlug": "unit-03",
+      "title": "Sample Covariance and Pearson Correlation Coefficient (r)",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/hours-marks"
+    },
+    {
+      "id": "unit-3-mean-variance",
+      "slug": "mean-variance",
+      "unitSlug": "unit-03",
+      "title": "Mean, Variance and Standard Deviation Step by Step",
+      "difficulty": "beginner",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/mean-variance"
+    },
+    {
+      "id": "unit-3-normal-marks",
+      "slug": "normal-marks",
+      "unitSlug": "unit-03",
+      "title": "Gaussian 68–95–99.7 Empirical Rule on Exam Marks",
+      "difficulty": "beginner",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/normal-marks"
+    }
+  ]
+}

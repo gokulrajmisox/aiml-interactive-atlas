@@ -1,0 +1,261 @@
+{
+  "id": "unit-1-arc-greater",
+  "slug": "arc-greater",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 6,
+  "title": "Arc Consistency on Inequality Constraint (X > Y)",
+  "originalTitle": "arc greater",
+  "topicSlug": "constraint-satisfaction",
+  "topicTitle": "Constraint Satisfaction Problems",
+  "lessonPath": "/learn/unit-1/constraint-satisfaction",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Check directed arc consistency X → Y: every value in D(X) must have at least one supporting value in D(Y)",
+      "Run the AC-3 queue algorithm and re-enqueue reverse neighbor arcs (Z, X) whenever D(X) shrinks",
+      "Verify why arc consistency checks directed arcs in BOTH directions (X → Y and Y → X)"
+    ],
+    "prerequisites": [
+      "CSP variables, domains, and binary constraints",
+      "FIFO queues"
+    ],
+    "realWorldRelevance": "Arc consistency (AC-3 / AC-4) is the core domain-filtering engine inside constraint programming libraries used for logistics, shift planning, and hardware verification."
+  },
+  "statement": {
+    "fullMarkdown": "The constraint is *X > Y*. The domains are X = {1, 5, 11} and Y = {3, 8, 15}. Make both variables arc-consistent.",
+    "given": "The constraint is X > Y. The domains are X = {1, 5, 11} and Y = {3, 8, 15}.",
+    "find": "Make both variables arc-consistent.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A variable X is arc-consistent with respect to variable Y if for every value x ∈ D(X), there exists at least one value y ∈ D(Y) satisfying the binary constraint between X and Y. AC-3 maintains a queue of directed arcs, revising domains and re-adding affected incoming arcs until the queue empties or a domain becomes empty.",
+    "terminology": [
+      {
+        "term": "Directed Arc (X, Y)",
+        "meaning": "Asymmetric check that only ever deletes values from the FIRST variable D(X)."
+      },
+      {
+        "term": "Support",
+        "meaning": "A value y ∈ D(Y) that satisfies C(X, Y) for a candidate x ∈ D(X)."
+      },
+      {
+        "term": "Re-enqueue Rule",
+        "meaning": "Whenever Revise(X, Y) deletes at least one value from D(X), add all incoming arcs (Z, X) for neighbors Z ≠ Y back to the queue."
+      }
+    ],
+    "intuition": "Each deletion from X's menu might have been the ONLY valid partner for one of Z's choices—that's why AC-3 wakes up X's other neighbors Z to re-check their menus!",
+    "howItWorks": "Initialize queue with both directions (X, Y) and (Y, X) for every constraint edge. Pop (X, Y); remove any x ∈ D(X) lacking a match in D(Y). If D(X) shrank, fail if empty, else enqueue (Z, X) for each neighbor Z ≠ Y.",
+    "whyUsed": "Shrinks domains exponentially before or during search and detects unsolvable CSPs early in O(cd³) time.",
+    "whenToApply": "Use for inequality/arithmetic domain-reduction problems (X > Y, Y = X², X < Y < Z) and full AC-3 trace tables."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "For each value of X, look for a smaller value of Y. Then, for each value of Y, look for a larger value of X.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Value | Match | Result |\n| --- | --- | --- |\n| X = 1 | No Y is less than 1 | *Delete 1* |\n| X = 5 | Y = 3 | Keep |\n| X = 11 | Y = 3 or 8 | Keep |\n| Y = 3 | X = 5 or 11 | Keep |\n| Y = 8 | X = 11 | Keep |\n| Y = 15 | No X is greater than 15 | *Delete 15* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "*X = {5, 11}* and *Y = {3, 8}*. Every value now has a match.",
+      "result": "X = {5, 11} and Y = {3, 8}. Every value now has a match."
+    }
+  ],
+  "conclusion": "*X = {5, 11}* and *Y = {3, 8}*. Every value now has a match.",
+  "diagram": {
+    "kind": "arc-consistency",
+    "title": "Visual Explanation — Arc Consistency on Inequality Constraint (X > Y)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Arc Consistency on Inequality Constraint (X > Y).",
+    "barData": [
+      {
+        "label": "X = 1",
+        "value": 1
+      },
+      {
+        "label": "X = 5",
+        "value": 3
+      },
+      {
+        "label": "X = 11",
+        "value": 3
+      },
+      {
+        "label": "Y = 3",
+        "value": 5
+      },
+      {
+        "label": "Y = 8",
+        "value": 11
+      },
+      {
+        "label": "Y = 15",
+        "value": 15
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/backtracking-nqueens.gif",
+      "alt": "Animated backtracking search solving the 8-queens constraint satisfaction problem",
+      "caption": "Backtracking search assigning queens row by row and undoing choices whenever a constraint is violated.",
+      "type": "gif",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dARl_gGrS4o",
+    "title": "8. Constraints: Search, Domain Reduction (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=dARl_gGrS4o",
+    "teaches": "Covers map colouring, CSP backtracking, forward checking, MRV (most constrained variable), and domain propagation."
+  },
+  "workedExample": {
+    "title": "AC-3 on Constraint Y = 2X with D(X) = {1, 2, 3, 4} and D(Y) = {2, 4, 5, 6}",
+    "given": "Constraint Y = 2X with initial domains D(X) = {1, 2, 3, 4} and D(Y) = {2, 4, 5, 6}.",
+    "required": "Make both directed arcs (X, Y) and (Y, X) arc-consistent.",
+    "steps": [
+      {
+        "label": "Step 1: Revise arc (X, Y)",
+        "detail": "Check each x ∈ D(X) for y = 2x ∈ D(Y): x=1→2 ✓, x=2→4 ✓, x=3→6 ✓, x=4→8 ✗ (delete 4). Now D(X) = {1, 2, 3}."
+      },
+      {
+        "label": "Step 2: Revise arc (Y, X)",
+        "detail": "Check each y ∈ D(Y) for x = y/2 ∈ D(X): y=2→1 ✓, y=4→2 ✓, y=5→2.5 ✗ (delete 5), y=6→3 ✓. Now D(Y) = {2, 4, 6}."
+      },
+      {
+        "label": "Step 3: Re-check arc (X, Y)",
+        "detail": "Every x ∈ {1, 2, 3} still matches {2, 4, 6}. No more deletions—AC-3 terminates!"
+      }
+    ],
+    "finalAnswer": "Arc-consistent domains: D(X) = {1, 2, 3} and D(Y) = {2, 4, 6}.",
+    "explanation": "Notice that revising (X, Y) NEVER modifies D(Y); you must process BOTH (X, Y) and (Y, X)."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Deleting values from Y while revising arc (X, Y)—Revise(X, Y) ONLY trims D(X)!",
+      "Forgetting to re-enqueue neighbor arcs (Z, X) after D(X) changes in a chain like X < Y < Z.",
+      "Assuming an arc-consistent CSP is always solvable—arc consistency does not guarantee a global solution (e.g., 2-colouring a triangle is arc-consistent yet unsolvable!)."
+    ],
+    "examTips": [
+      "Always initialize the AC-3 queue with TWO directed arcs per undirected constraint.",
+      "Highlight every deleted value and explicitly write which arcs get re-added to the queue."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on constraint satisfaction problems and look for Make both variables arc-consistent.",
+    "approachSummary": "Initialize queue with both directions (X, Y) and (Y, X) for every constraint edge. Pop (X, Y); remove any x ∈ D(X) lacking a match in D(Y). If D(X) shrank, fail if empty, else enqueue (Z, X) for each neighbor Z ≠ Y."
+  },
+  "practice": [
+    {
+      "id": "unit-1-arc-greater-q1",
+      "difficulty": "beginner",
+      "question": "Given constraint X < Y with D(X) = {2, 5, 8} and D(Y) = {1, 4, 7}, which values are removed from D(X) when revising arc (X, Y)?",
+      "options": [
+        "2 only",
+        "8 only",
+        "5 and 8",
+        "None"
+      ],
+      "answerIndex": 1,
+      "hint": "Which x ∈ {2, 5, 8} has NO y ∈ {1, 4, 7} strictly greater than x?",
+      "explanation": "x=2 matches y=4,7; x=5 matches y=7; x=8 has no y > 8 in {1, 4, 7}, so 8 is deleted from D(X)."
+    },
+    {
+      "id": "unit-1-arc-greater-q2",
+      "difficulty": "intermediate",
+      "question": "In AC-3, if revising arc (Y, Z) removes a value from D(Y), which arcs must be added back to the queue?",
+      "options": [
+        "All arcs (Y, W) leaving Y",
+        "All incoming arcs (W, Y) for neighbors W of Y with W ≠ Z",
+        "Only (Z, Y)",
+        "Every arc in the entire CSP"
+      ],
+      "answerIndex": 1,
+      "hint": "Which variables' values relied on D(Y) for support?",
+      "explanation": "Any neighbor W whose arc (W, Y) checked support inside D(Y) may have lost its support, so (W, Y) for W ≠ Z must be re-checked."
+    },
+    {
+      "id": "unit-1-arc-greater-q3",
+      "difficulty": "exam-level",
+      "question": "A 3-node triangle A≠B, B≠C, C≠A has domains D(A)=D(B)=D(C)={Red, Blue}. What does AC-3 report?",
+      "options": [
+        "Domain wipe-out (unsolvable)",
+        "All domains stay {Red, Blue} (arc-consistent!), even though no global 2-colouring exists",
+        "Reduces all domains to {Red}",
+        "Loops infinitely"
+      ],
+      "answerIndex": 1,
+      "hint": "For each pair, does Red have a valid partner (Blue) and Blue have a valid partner (Red)?",
+      "explanation": "Every binary arc has full support ({R}↔{B}), so AC-3 stops without deleting anything—proving 2-consistency (arc consistency) is weaker than global solvability."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "ac3-complexity",
+      "name": "AC-3 Worst-Case Time Complexity",
+      "latex": "T_{\\text{AC-3}} = O(c \\cdot d^3)",
+      "meaning": "Each of the 2c directed arcs can be re-queued at most d times (once per deletion), and each Revise check takes O(d²) comparisons."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+      "path": "/problems/unit-01/alpha-beta",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "Arc Consistency on Functional Constraint (Y = X²)",
+      "path": "/problems/unit-01/arc-square",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-ac3-chain",
+      "slug": "ac3-chain",
+      "unitSlug": "unit-01",
+      "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/ac3-chain"
+    },
+    {
+      "id": "unit-1-arc-square",
+      "slug": "arc-square",
+      "unitSlug": "unit-01",
+      "title": "Arc Consistency on Functional Constraint (Y = X²)",
+      "difficulty": "intermediate",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/arc-square"
+    },
+    {
+      "id": "unit-1-base-ball",
+      "slug": "base-ball",
+      "unitSlug": "unit-01",
+      "title": "Cryptarithmetic CSP: BASE + BALL = GAMES",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/base-ball"
+    },
+    {
+      "id": "unit-1-cross-roads",
+      "slug": "cross-roads",
+      "unitSlug": "unit-01",
+      "title": "Cryptarithmetic CSP: CROSS + ROADS = DANGER",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/cross-roads"
+    }
+  ]
+}

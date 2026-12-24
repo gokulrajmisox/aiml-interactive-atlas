@@ -1,0 +1,3295 @@
+{
+  "units": [
+    {
+      "unit": 1,
+      "slug": "unit-01",
+      "title": "Problem Solving & AI Search",
+      "oneMinuteSummary": "Formulate tasks as PEAS or 5-tuple state spaces. Uninformed search trades completeness/optimality vs memory (BFS is optimal on unit costs in O(bᵈ) space; DFS uses O(bm) space; IDS gets BFS optimality in O(bd) space; UCS pops lowest g(n)). Informed search adds heuristic h(n): A* minimizes f = g + h and is optimal whenever h is admissible (tree) or consistent (graph). Two-player zero-sum games back up MAX/MIN values and prune when α ≥ β. CSPs shrink exponential backtracking via Forward Checking, MRV+Degree, and AC-3 arc consistency.",
+      "frequentlyTested": [
+        "A* open-list trace with f = g + h and verifying admissibility/consistency",
+        "BFS vs DFS vs UCS vs IDS trace tables and complexity comparison",
+        "Minimax backup and Alpha-Beta pruning (exact pruned leaves + α, β values)",
+        "AC-3 arc consistency queue revisions and Forward Checking vs MAC on Australia map",
+        "SEND + MORE = MONEY cryptarithmetic carry equations"
+      ],
+      "shortMethods": [
+        {
+          "name": "BFS / DFS / UCS / A* Trace",
+          "steps": [
+            "Choose structure: FIFO (BFS), LIFO (DFS), Min-PQ on g (UCS), Min-PQ on g+h (A*).",
+            "Pop front/top/min node — ONLY apply goal test on POP for UCS and A*!",
+            "Expand unvisited neighbors, record g+h=f explicitly, update cheaper paths, stop when Goal is popped."
+          ]
+        },
+        {
+          "name": "Alpha-Beta Pruning",
+          "steps": [
+            "Label every ply MAX or MIN first.",
+            "Traverse strictly left-to-right; pass (α, β) down.",
+            "Update ONLY α at MAX nodes and ONLY β at MIN nodes.",
+            "Slash remaining siblings immediately whenever α ≥ β."
+          ]
+        },
+        {
+          "name": "AC-3 & CSP Backtracking",
+          "steps": [
+            "Put BOTH directions (X,Y) and (Y,X) into queue.",
+            "Revise(X, Y) deletes ONLY from D(X).",
+            "If D(X) shrinks, re-enqueue all incoming (Z, X) for Z ≠ Y.",
+            "Pick next variable with MRV (fewest values), break ties with Degree (most unassigned neighbors)."
+          ]
+        }
+      ],
+      "comparisonTitle": "Search Algorithms Master Comparison",
+      "comparisonHeaders": [
+        "Algorithm",
+        "Frontier",
+        "Complete?",
+        "Optimal?",
+        "Time",
+        "Space"
+      ],
+      "comparisonRows": [
+        [
+          "BFS",
+          "FIFO Queue",
+          "Yes (finite b)",
+          "Yes (unit cost)",
+          "O(bᵈ)",
+          "O(bᵈ)"
+        ],
+        [
+          "DFS (tree)",
+          "LIFO Stack",
+          "No (infinite depth)",
+          "No",
+          "O(bᵐ)",
+          "O(bm)"
+        ],
+        [
+          "IDS",
+          "Repeated DLS",
+          "Yes (finite b)",
+          "Yes (unit cost)",
+          "O(bᵈ)",
+          "O(bd)"
+        ],
+        [
+          "UCS",
+          "Min-PQ on g(n)",
+          "Yes (c ≥ ε > 0)",
+          "Yes",
+          "O(b¹⁺⌊C*/ε⌋)",
+          "O(b¹⁺⌊C*/ε⌋)"
+        ],
+        [
+          "Greedy",
+          "Min-PQ on h(n)",
+          "No (tree)",
+          "No",
+          "O(bᵐ)",
+          "O(bᵐ)"
+        ],
+        [
+          "A*",
+          "Min-PQ on g+h",
+          "Yes",
+          "Yes (admissible/consistent)",
+          "Exponential",
+          "Exponential"
+        ]
+      ],
+      "commonMistakes": [
+        "Stopping UCS or A* as soon as the Goal is GENERATED instead of when Goal is POPPED from the open list.",
+        "Counting the blank cell 0 in 8-puzzle h₁/h₂ (violates admissibility!).",
+        "Updating α at a MIN node or β at a MAX node during Alpha-Beta pruning.",
+        "Deleting values from Y when revising directed arc (X, Y) in AC-3."
+      ],
+      "quickNumeric": {
+        "prompt": "Quick check: Edge A→B costs 4, g(A) = 6, h(B) = 5. What is f(B) in A*?",
+        "answer": "g(B) = 6 + 4 = 10 ⇒ f(B) = 10 + 5 = 15 (never add h(A) into g(B)!)."
+      },
+      "formulaIds": [
+        "bfs-nodes",
+        "ids-nodes",
+        "astar-eval",
+        "consistent-heuristic",
+        "minimax-value",
+        "alphabeta-complexity",
+        "ac3-complexity"
+      ],
+      "diagramKind": "graph-search",
+      "accent": "#b84a27",
+      "tint": "#f5e3dc",
+      "badge": "AI · Search & CSP",
+      "totalProblems": 40,
+      "importantProblems": [
+        {
+          "id": "unit-1-a-star-graph",
+          "slug": "a-star-graph",
+          "title": "A* Search from S to G (Step-by-Step Open List)",
+          "topicTitle": "Informed Search",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/a-star-graph",
+          "preview": "The numbers on the edges are costs. The value h is written next to each node."
+        },
+        {
+          "id": "unit-1-a-star-romania",
+          "slug": "a-star-romania",
+          "title": "A* vs Greedy Search on the Romania Road Map",
+          "topicTitle": "Informed Search",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/a-star-romania",
+          "preview": "The heuristic h(n) is the straight-line distance to Bucharest. h h --- --- 366 100 Bucharest Rimnicu Vilcea 160 253 Fagaras Timisoara 380 374 |"
+        },
+        {
+          "id": "unit-1-ac3-chain",
+          "slug": "ac3-chain",
+          "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+          "topicTitle": "Constraint Satisfaction Problems",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/ac3-chain",
+          "preview": "Each of X, Y and Z starts with {1, 2, 3}. The constraints are X < Y and Y < Z."
+        },
+        {
+          "id": "unit-1-alpha-beta-short",
+          "slug": "alpha-beta-short",
+          "title": "Alpha-Beta Pruning on a Two-Level Tree",
+          "topicTitle": "Adversarial Search",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/alpha-beta-short",
+          "preview": "The leaves are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2."
+        },
+        {
+          "id": "unit-1-alpha-beta",
+          "slug": "alpha-beta",
+          "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+          "topicTitle": "Adversarial Search",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/alpha-beta",
+          "preview": "A is a MAX node. B and C are MIN nodes. D, E, F and G are MAX nodes. The leaves are D: 2, 3, E: 5, 9, F: 0, 1 and G: 7, 5."
+        },
+        {
+          "id": "unit-1-arc-greater",
+          "slug": "arc-greater",
+          "title": "Arc Consistency on Inequality Constraint (X > Y)",
+          "topicTitle": "Constraint Satisfaction Problems",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/arc-greater",
+          "preview": "The constraint is X > Y. The domains are X = {1, 5, 11} and Y = {3, 8, 15}."
+        },
+        {
+          "id": "unit-1-arc-square",
+          "slug": "arc-square",
+          "title": "Arc Consistency on Functional Constraint (Y = X²)",
+          "topicTitle": "Constraint Satisfaction Problems",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/arc-square",
+          "preview": "X and Y are digits from 0 to 9. The constraint is Y = X²."
+        },
+        {
+          "id": "unit-1-bfs-graph",
+          "slug": "bfs-graph",
+          "title": "Breadth-First Search (BFS) on a Graph",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/bfs-graph",
+          "preview": "Start at node 0. The goal is node 3. The successors of node 0 are 5 and 2, in that order."
+        },
+        {
+          "id": "unit-1-bfs-tree",
+          "slug": "bfs-tree",
+          "title": "Breadth-First Search (BFS) on a Tree",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/bfs-tree",
+          "preview": "Use BFS to search the tree below from the root S to the goal K."
+        },
+        {
+          "id": "unit-1-dfs-graph",
+          "slug": "dfs-graph",
+          "title": "Depth-First Search (DFS) on a Graph",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/dfs-graph",
+          "preview": "Start at node 0. The goal is node 3."
+        },
+        {
+          "id": "unit-1-dfs-tree",
+          "slug": "dfs-tree",
+          "title": "Depth-First Search (DFS) on a Tree",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/dfs-tree",
+          "preview": "Take the left child first."
+        },
+        {
+          "id": "unit-1-eight-puzzle",
+          "slug": "eight-puzzle",
+          "title": "8-Puzzle State-Space Solution Path",
+          "topicTitle": "Problem-Solving Agents",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/eight-puzzle",
+          "preview": "Each move costs 1. --- --- --- 8 2 6 blank blank 6"
+        },
+        {
+          "id": "unit-1-forward-map",
+          "slug": "forward-map",
+          "title": "Forward Checking on Australia Map Colouring",
+          "topicTitle": "Backtracking Search for CSPs",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/forward-map",
+          "preview": "Set WA = red, then Q = green, then V = blue."
+        },
+        {
+          "id": "unit-1-forward-queens",
+          "slug": "forward-queens",
+          "title": "4-Queens with Forward Checking",
+          "topicTitle": "Backtracking Search for CSPs",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/forward-queens",
+          "preview": "Solve the 4-queens problem again, now with forward checking."
+        },
+        {
+          "id": "unit-1-four-queens",
+          "slug": "four-queens",
+          "title": "4-Queens Backtracking Search Tree",
+          "topicTitle": "Backtracking Search for CSPs",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/four-queens",
+          "preview": "Place 4 queens on a 4 × 4 board so that no queen attacks another. A queen attacks along its row, its column and its diagonals."
+        },
+        {
+          "id": "unit-1-greedy-admissible",
+          "slug": "greedy-admissible",
+          "title": "Greedy Search vs A* with Inadmissible Heuristics",
+          "topicTitle": "Informed Search",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/greedy-admissible",
+          "preview": "In example 1, h(C) = 6, h(R) = 8 and h(E) = 3. The real costs from these nodes to S are 7, 6 and 1. So h(R) and h(E) are too high. The graph belo"
+        },
+        {
+          "id": "unit-1-greedy",
+          "slug": "greedy",
+          "title": "Greedy Best-First Search from P to S",
+          "topicTitle": "Informed Search",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/greedy",
+          "preview": "The numbers on the edges are costs. The value h is written next to each node."
+        },
+        {
+          "id": "unit-1-iterative-deepening-cost",
+          "slug": "iterative-deepening-cost",
+          "title": "Node Generation Overhead: IDS vs BFS",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/iterative-deepening-cost",
+          "preview": "Iterative deepening visits the upper levels again and again."
+        },
+        {
+          "id": "unit-1-iterative-deepening",
+          "slug": "iterative-deepening",
+          "title": "Iterative Deepening Search (IDS) on a Tree",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/iterative-deepening",
+          "preview": "Search from S to G."
+        },
+        {
+          "id": "unit-1-map-colouring",
+          "slug": "map-colouring",
+          "title": "Australia Map Colouring as a CSP",
+          "topicTitle": "Constraint Satisfaction Problems",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/map-colouring",
+          "preview": "Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour."
+        },
+        {
+          "id": "unit-1-map-mrv",
+          "slug": "map-mrv",
+          "title": "Map Colouring with MRV and Degree Heuristics",
+          "topicTitle": "Backtracking Search for CSPs",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/map-mrv",
+          "preview": "If there is still a tie, use alphabetical order. Try the colours in the order red, green, blue."
+        },
+        {
+          "id": "unit-1-minimax",
+          "slug": "minimax",
+          "title": "Minimax Algorithm on a Two-Level Game Tree",
+          "topicTitle": "Adversarial Search",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/minimax",
+          "preview": "MAX moves first, at A, and has three moves: a₁, a₂ and a₃. They lead to B, C and D, where MIN moves. The utilities below them are B: 3, 12, 8, C:"
+        },
+        {
+          "id": "unit-1-missionaries",
+          "slug": "missionaries",
+          "title": "Missionaries and Cannibals River Crossing",
+          "topicTitle": "Problem-Solving Agents",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/missionaries",
+          "preview": "Three missionaries and three cannibals are on the left bank of a river. One boat can carry one or two people. If the cannibals are ever more than"
+        },
+        {
+          "id": "unit-1-peas-taxi",
+          "slug": "peas-taxi",
+          "title": "PEAS Formulation: Automated Taxi",
+          "topicTitle": "Intelligent Agents",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/peas-taxi",
+          "preview": "Write the PEAS description of an automated taxi (a self-driving car)."
+        },
+        {
+          "id": "unit-1-propagation-map",
+          "slug": "propagation-map",
+          "title": "Constraint Propagation (MAC / Arc Consistency) on Map",
+          "topicTitle": "Backtracking Search for CSPs",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/propagation-map",
+          "preview": "Set WA = red and Q = green. Forward checking leaves NT = {blue} and SA = {blue}, and finds no problem."
+        },
+        {
+          "id": "unit-1-puzzle-heuristics",
+          "slug": "puzzle-heuristics",
+          "title": "8-Puzzle Heuristics: Misplaced Tiles (h₁) vs Manhattan (h₂)",
+          "topicTitle": "Informed Search",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/puzzle-heuristics",
+          "preview": "--- --- --- 2 1 blank 4 3 7"
+        },
+        {
+          "id": "unit-1-send-more",
+          "slug": "send-more",
+          "title": "Cryptarithmetic CSP: SEND + MORE = MONEY",
+          "topicTitle": "Constraint Satisfaction Problems",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-01/send-more",
+          "preview": "SEND + MORE = MONEY."
+        },
+        {
+          "id": "unit-1-uniform-cost",
+          "slug": "uniform-cost",
+          "title": "Uniform-Cost Search (UCS): Sibiu to Bucharest",
+          "topicTitle": "Uninformed Search",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-01/uniform-cost",
+          "preview": "Find the cheapest route from Sibiu to Bucharest."
+        },
+        {
+          "id": "unit-1-water-jug",
+          "slug": "water-jug",
+          "title": "Water Jug State-Space Search (3L & 5L)",
+          "topicTitle": "Problem-Solving Agents",
+          "difficulty": "beginner",
+          "path": "/problems/unit-01/water-jug",
+          "preview": "You have a 3-litre jug and a 5-litre jug with no marks. Both are empty."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "bfs-nodes",
+          "unit": 1,
+          "topic": "Uninformed Search",
+          "concept": "Breadth-First Search Complexity",
+          "category": "Algorithmic Complexity",
+          "name": "Nodes Generated by BFS",
+          "latex": "N_{\\text{BFS}} = b + b^2 + b^3 + \\cdots + b^d = \\sum_{k=1}^{d} b^k = O(b^d)",
+          "plainText": "N_BFS = b + b² + ... + b^d = O(b^d)",
+          "variables": [
+            {
+              "symbol": "b",
+              "definition": "Branching factor (maximum successors per node)"
+            },
+            {
+              "symbol": "d",
+              "definition": "Depth of the shallowest goal node"
+            }
+          ],
+          "meaning": "Counts total nodes generated level by level up to the goal depth d in a uniform search tree.",
+          "whenToUse": "Comparing BFS memory and time cost against DFS or Iterative Deepening Search.",
+          "quickExample": "For b = 10, d = 3: N = 10 + 100 + 1,000 = 1,110 nodes.",
+          "relatedProblems": [
+            "unit-1-bfs-tree",
+            "unit-1-bfs-graph",
+            "unit-1-iterative-deepening-cost"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-bfs-tree",
+              "title": "Breadth-First Search (BFS) on a Tree",
+              "path": "/problems/unit-01/bfs-tree",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-bfs-graph",
+              "title": "Breadth-First Search (BFS) on a Graph",
+              "path": "/problems/unit-01/bfs-graph",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-iterative-deepening-cost",
+              "title": "Node Generation Overhead: IDS vs BFS",
+              "path": "/problems/unit-01/iterative-deepening-cost",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "ids-nodes",
+          "unit": 1,
+          "topic": "Uninformed Search",
+          "concept": "Iterative Deepening Search Overhead",
+          "category": "Algorithmic Complexity",
+          "name": "Nodes Generated by Iterative Deepening (IDS)",
+          "latex": "N_{\\text{IDS}} = d\\,b + (d-1)\\,b^2 + \\cdots + 1\\cdot b^d = \\sum_{k=1}^{d} (d - k + 1)\\,b^k",
+          "plainText": "N_IDS = d*b + (d-1)*b² + ... + 1*b^d",
+          "variables": [
+            {
+              "symbol": "b",
+              "definition": "Branching factor"
+            },
+            {
+              "symbol": "d",
+              "definition": "Depth of the shallowest goal"
+            }
+          ],
+          "meaning": "Level 1 is regenerated d times, level 2 is regenerated d−1 times, and the deepest level d is generated only once—keeping asymptotic overhead small: ratio ≈ b/(b−1).",
+          "whenToUse": "Calculating exact node generation overhead of IDS versus BFS in numerical exam questions.",
+          "quickExample": "For b = 10, d = 5: N_BFS = 111,110 vs N_IDS = 123,450 (only ~11.1% extra nodes!).",
+          "relatedProblems": [
+            "unit-1-iterative-deepening",
+            "unit-1-iterative-deepening-cost"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-iterative-deepening",
+              "title": "Iterative Deepening Search (IDS) on a Tree",
+              "path": "/problems/unit-01/iterative-deepening",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-iterative-deepening-cost",
+              "title": "Node Generation Overhead: IDS vs BFS",
+              "path": "/problems/unit-01/iterative-deepening-cost",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "astar-eval",
+          "unit": 1,
+          "topic": "Informed Search",
+          "concept": "A* Search & Admissibility",
+          "category": "Search & Heuristics",
+          "name": "A* Evaluation Function & Admissibility",
+          "latex": "f(n) = g(n) + h(n), \\qquad 0 \\le h(n) \\le h^*(n)",
+          "plainText": "f(n) = g(n) + h(n), with 0 <= h(n) <= h*(n)",
+          "variables": [
+            {
+              "symbol": "g(n)",
+              "definition": "Exact cumulative edge cost from start state to node n"
+            },
+            {
+              "symbol": "h(n)",
+              "definition": "Estimated remaining cost from n to goal"
+            },
+            {
+              "symbol": "h^*(n)",
+              "definition": "True shortest-path cost from n to goal"
+            }
+          ],
+          "meaning": "Estimates total cheapest path cost passing through n; admissibility guarantees A* tree search always finds the optimal path.",
+          "whenToUse": "Every A* open-list trace and heuristic validity proof.",
+          "quickExample": "At node D with g(D) = 9 and h(D) = 6: f(D) = 9 + 6 = 15.",
+          "relatedProblems": [
+            "unit-1-a-star-graph",
+            "unit-1-a-star-romania",
+            "unit-1-greedy-admissible",
+            "unit-1-puzzle-heuristics"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-a-star-graph",
+              "title": "A* Search from S to G (Step-by-Step Open List)",
+              "path": "/problems/unit-01/a-star-graph",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-a-star-romania",
+              "title": "A* vs Greedy Search on the Romania Road Map",
+              "path": "/problems/unit-01/a-star-romania",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-greedy-admissible",
+              "title": "Greedy Search vs A* with Inadmissible Heuristics",
+              "path": "/problems/unit-01/greedy-admissible",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-puzzle-heuristics",
+              "title": "8-Puzzle Heuristics: Misplaced Tiles (h₁) vs Manhattan (h₂)",
+              "path": "/problems/unit-01/puzzle-heuristics",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "consistent-heuristic",
+          "unit": 1,
+          "topic": "Informed Search",
+          "concept": "Consistency (Monotonicity)",
+          "category": "Search & Heuristics",
+          "name": "Consistent Heuristic Triangle Inequality",
+          "latex": "h(n) \\le c(n, a, n') + h(n') \\implies f(n') \\ge f(n)",
+          "plainText": "h(n) <= c(n, a, n') + h(n') => f(n') >= f(n)",
+          "variables": [
+            {
+              "symbol": "c(n, a, n')",
+              "definition": "Exact edge cost from n to successor n'"
+            },
+            {
+              "symbol": "h(n), h(n')",
+              "definition": "Heuristic values at parent n and child n'"
+            }
+          ],
+          "meaning": "Ensures f-values never decrease along any path, guaranteeing A* graph search with a closed set is optimal without re-expanding closed nodes.",
+          "whenToUse": "Verifying whether a heuristic is consistent across every edge of a weighted graph.",
+          "quickExample": "Edge A→B has cost 5, h(A) = 7, h(B) = 4: 7 ≤ 5 + 4 = 9 ✓ consistent.",
+          "relatedProblems": [
+            "unit-1-a-star-graph",
+            "unit-1-greedy-admissible"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-a-star-graph",
+              "title": "A* Search from S to G (Step-by-Step Open List)",
+              "path": "/problems/unit-01/a-star-graph",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-greedy-admissible",
+              "title": "Greedy Search vs A* with Inadmissible Heuristics",
+              "path": "/problems/unit-01/greedy-admissible",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "minimax-value",
+          "unit": 1,
+          "topic": "Adversarial Search",
+          "concept": "Minimax Recurrence",
+          "category": "Adversarial & CSP",
+          "name": "Minimax Value Function",
+          "latex": "\\text{MINIMAX}(s) = \\begin{cases} \\text{UTILITY}(s) & \\text{if TERMINAL}(s) \\\\ \\max_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MAX} \\\\ \\min_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MIN} \\end{cases}",
+          "plainText": "MINIMAX(s) = UTILITY(s) if terminal; max over children if MAX; min over children if MIN",
+          "variables": [
+            {
+              "symbol": "s",
+              "definition": "Current game state"
+            },
+            {
+              "symbol": "A(s)",
+              "definition": "Legal moves available at state s"
+            },
+            {
+              "symbol": "\\text{UTILITY}(s)",
+              "definition": "Payoff to MAX at a terminal board state"
+            }
+          ],
+          "meaning": "Recursively backs up optimal payoffs assuming MAX maximizes and opponent MIN minimizes at alternating plies.",
+          "whenToUse": "Evaluating zero-sum two-player game trees.",
+          "quickExample": "MAX over MIN children (3, 12, 8)→3, (2, 4, 6)→2, (14, 5, 2)→2 yields max(3, 2, 2) = 3.",
+          "relatedProblems": [
+            "unit-1-minimax",
+            "unit-1-tic-tac-toe",
+            "unit-1-alpha-beta-short",
+            "unit-1-alpha-beta"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-minimax",
+              "title": "Minimax Algorithm on a Two-Level Game Tree",
+              "path": "/problems/unit-01/minimax",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-tic-tac-toe",
+              "title": "Endgame Game Tree Analysis: Tic-Tac-Toe",
+              "path": "/problems/unit-01/tic-tac-toe",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-alpha-beta-short",
+              "title": "Alpha-Beta Pruning on a Two-Level Tree",
+              "path": "/problems/unit-01/alpha-beta-short",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-alpha-beta",
+              "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+              "path": "/problems/unit-01/alpha-beta",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "alphabeta-complexity",
+          "unit": 1,
+          "topic": "Adversarial Search",
+          "concept": "Alpha-Beta Pruning Bound",
+          "category": "Algorithmic Complexity",
+          "name": "Alpha-Beta Cutoff & Best-Case Complexity",
+          "latex": "\\text{Prune when } \\alpha \\ge \\beta, \\qquad T_{\\text{best}} = O\\!\\left(b^{m/2}\\right) = O\\!\\left((\\sqrt{b})^m\\right)",
+          "plainText": "Prune when alpha >= beta; Best-case time = O(b^(m/2))",
+          "variables": [
+            {
+              "symbol": "\\alpha",
+              "definition": "Best lower bound MAX can guarantee along the current path"
+            },
+            {
+              "symbol": "\\beta",
+              "definition": "Best upper bound MIN can guarantee along the current path"
+            },
+            {
+              "symbol": "b, m",
+              "definition": "Branching factor and maximum tree depth"
+            }
+          ],
+          "meaning": "Cuts off subtrees that cannot beat an already-found alternative, roughly doubling searchable ply depth under optimal move ordering.",
+          "whenToUse": "Tracing alpha-beta trees and justifying speedup over standard minimax.",
+          "quickExample": "If b = 36, optimal ordering cuts effective branching from 36 down to √36 = 6.",
+          "relatedProblems": [
+            "unit-1-alpha-beta-short",
+            "unit-1-alpha-beta"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-alpha-beta-short",
+              "title": "Alpha-Beta Pruning on a Two-Level Tree",
+              "path": "/problems/unit-01/alpha-beta-short",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-alpha-beta",
+              "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+              "path": "/problems/unit-01/alpha-beta",
+              "unit": 1
+            }
+          ]
+        },
+        {
+          "id": "ac3-complexity",
+          "unit": 1,
+          "topic": "Constraint Satisfaction Problems",
+          "concept": "AC-3 Arc Consistency",
+          "category": "Adversarial & CSP",
+          "name": "AC-3 Worst-Case Time Complexity",
+          "latex": "T_{\\text{AC-3}} = O(c \\cdot d^3)",
+          "plainText": "T_AC3 = O(c * d³)",
+          "variables": [
+            {
+              "symbol": "c",
+              "definition": "Number of binary constraints (arcs = 2c)"
+            },
+            {
+              "symbol": "d",
+              "definition": "Maximum domain size of any variable"
+            }
+          ],
+          "meaning": "Each of the 2c directed arcs can be re-queued at most d times (once per deletion), and each Revise check takes O(d²) comparisons.",
+          "whenToUse": "Analyzing constraint propagation overhead before or during CSP backtracking.",
+          "quickExample": "Australia map: c = 9 edges, d = 3 colours → tiny polynomial work.",
+          "relatedProblems": [
+            "unit-1-arc-greater",
+            "unit-1-arc-square",
+            "unit-1-ac3-chain",
+            "unit-1-propagation-map"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-1-arc-greater",
+              "title": "Arc Consistency on Inequality Constraint (X > Y)",
+              "path": "/problems/unit-01/arc-greater",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-arc-square",
+              "title": "Arc Consistency on Functional Constraint (Y = X²)",
+              "path": "/problems/unit-01/arc-square",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-ac3-chain",
+              "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+              "path": "/problems/unit-01/ac3-chain",
+              "unit": 1
+            },
+            {
+              "id": "unit-1-propagation-map",
+              "title": "Constraint Propagation (MAC / Arc Consistency) on Map",
+              "path": "/problems/unit-01/propagation-map",
+              "unit": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "slug": "unit-02",
+      "title": "Knowledge & Probabilistic Reasoning",
+      "oneMinuteSummary": "Propositional truth tables decide tautologies (all T), contradictions (all F), equivalences, and entailment KB ⊨ α. First-Order Logic pairs ∀ with → and ∃ with ∧; Resolution Refutation converts KB + negated goal ¬α into CNF clauses and unifies complementary literals until deriving □. Under uncertainty, Bayes' rule flips P(effect | cause) into P(cause | effect). Bayesian networks factor joint distributions into local CPTs ∏ P(Xᵢ | Parents), solved exactly by Variable Elimination / Belief Propagation or approximately by Rejection, Likelihood Weighting, and Gibbs MCMC.",
+      "frequentlyTested": [
+        "English to FOL translation (∀ with → vs ∃ with ∧) and quantifier order",
+        "FOL Resolution Refutation proof (Colonel West / Tom is an animal)",
+        "Bayes' rule diagnostic updating with base rates (Meningitis, Spam)",
+        "Burglary–Alarm joint probability, explaining away, and Variable Elimination",
+        "Rejection Sampling vs Likelihood Weighting vs Gibbs Markov blanket"
+      ],
+      "shortMethods": [
+        {
+          "name": "FOL Resolution Proof",
+          "steps": [
+            "Eliminate → (A→B ≡ ¬A∨B), push ¬ inward, drop ∀, Skolemize ∃, split ∧ into CNF clauses.",
+            "Add the NEGATED goal ¬α.",
+            "Unify one complementary literal pair per step with MGU θ until reaching empty clause □."
+          ]
+        },
+        {
+          "name": "Bayes & Variable Elimination",
+          "steps": [
+            "Drop unobserved leaf nodes immediately (their CPT sums identically to 1).",
+            "Restrict factors to observed evidence values.",
+            "Eliminate hidden variables right-to-left via factor product + summing out.",
+            "Normalize final query vector by α so entries sum to 1."
+          ]
+        }
+      ],
+      "comparisonTitle": "Bayesian Network Inference Methods Compared",
+      "comparisonHeaders": [
+        "Method",
+        "Type",
+        "Handles Rare Evidence?",
+        "Guarantee",
+        "Key Idea"
+      ],
+      "comparisonRows": [
+        [
+          "Enumeration",
+          "Exact",
+          "Yes",
+          "Exact",
+          "Sum over all hidden combinations (exponential)"
+        ],
+        [
+          "Variable Elimination",
+          "Exact",
+          "Yes",
+          "Exact",
+          "Factor & sum out hidden vars locally"
+        ],
+        [
+          "Rejection Sampling",
+          "Approximate",
+          "Poor (wastes samples)",
+          "Consistent as N→∞",
+          "Discard samples contradicting evidence"
+        ],
+        [
+          "Likelihood Weighting",
+          "Approximate",
+          "Good (zero waste)",
+          "Consistent as N→∞",
+          "Clamp evidence, weight by ∏P(e|parents)"
+        ],
+        [
+          "Gibbs Sampling (MCMC)",
+          "Approximate",
+          "Good",
+          "Converges to posterior",
+          "Resample 1 non-evidence var given Markov blanket"
+        ]
+      ],
+      "commonMistakes": [
+        "Writing ∀x (Cat(x) ∧ Mammal(x)) instead of ∀x (Cat(x) → Mammal(x)).",
+        "Forgetting to negate the query goal before starting Resolution Refutation.",
+        "Dividing Rejection Sampling counts by total generated samples instead of accepted evidence-matching samples.",
+        "Forgetting co-parents (children's other parents) in a Gibbs Markov blanket."
+      ],
+      "quickNumeric": {
+        "prompt": "Quick check: 1% disease prior, 90% sensitivity, 5% false positive rate. Find P(Disease | +).",
+        "answer": "0.01×0.90 / (0.01×0.90 + 0.99×0.05) = 0.009 / 0.0585 = 15.4%."
+      },
+      "formulaIds": [
+        "implication-equiv",
+        "bayes-rule",
+        "bn-joint",
+        "var-elim",
+        "belief-prop",
+        "elbo"
+      ],
+      "diagramKind": "bayes-net",
+      "accent": "#384c8e",
+      "tint": "#e1e6f5",
+      "badge": "Logic · Bayes",
+      "totalProblems": 29,
+      "importantProblems": [
+        {
+          "id": "unit-2-alarm-reasoning",
+          "slug": "alarm-reasoning",
+          "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+          "topicTitle": "Bayesian Networks",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/alarm-reasoning",
+          "preview": "There is a burglary. 2. The alarm goes off. 3. We then hear that there was an earthquake. 4. John and Mary both call."
+        },
+        {
+          "id": "unit-2-discount-email",
+          "slug": "discount-email",
+          "title": "Bayesian Spam Filtering: 'Discount' Keyword Posterior",
+          "topicTitle": "Probability and Bayes' Rule",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/discount-email",
+          "preview": "A dataset has 500 spam emails and 1,000 other emails. The word \"discount\" is in 300 of the spam emails and in 100 of the other emails. A new emai"
+        },
+        {
+          "id": "unit-2-elimination-burglary",
+          "slug": "elimination-burglary",
+          "title": "Variable Elimination for P(Burglary | JohnCalls)",
+          "topicTitle": "Exact Inference in Bayesian Networks",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/elimination-burglary",
+          "preview": "John has called."
+        },
+        {
+          "id": "unit-2-elimination-fever",
+          "slug": "elimination-fever",
+          "title": "Variable Elimination on the Chain W → S → F",
+          "topicTitle": "Exact Inference in Bayesian Networks",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/elimination-fever",
+          "preview": "In the network W → S → F, find P(F = 1 W = 0) = 0.1, P(F = 1 S = 0) = 0.05."
+        },
+        {
+          "id": "unit-2-english-to-fol",
+          "slug": "english-to-fol",
+          "title": "Translating English Sentences into First-Order Logic",
+          "topicTitle": "First-Order Logic",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/english-to-fol",
+          "preview": "Every teacher who teaches AI is an expert in Machine Learning. 2. Some students in the class have taken both AI and Data Science courses. 3. Ever"
+        },
+        {
+          "id": "unit-2-equivalence",
+          "slug": "equivalence",
+          "title": "Logical Equivalence Proof: S → T ≡ ¬S ∨ T",
+          "topicTitle": "Propositional Logic",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/equivalence",
+          "preview": "Show that S → T ≡ ¬S ∨ T."
+        },
+        {
+          "id": "unit-2-fever-network",
+          "slug": "fever-network",
+          "title": "Causal Chain Inference: Weather → Sickness → Fever",
+          "topicTitle": "Bayesian Networks",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/fever-network",
+          "preview": "The network is W → S → F: the weather influences sickness, and sickness influences fever. W = 1 means bad weather. The weather is good (W = 0). P"
+        },
+        {
+          "id": "unit-2-gibbs",
+          "slug": "gibbs",
+          "title": "Gibbs Sampling (MCMC) Using Markov Blanket Updates",
+          "topicTitle": "Approximate Inference in Bayesian Networks",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/gibbs",
+          "preview": "Start with Cloudy = true and Rain = false."
+        },
+        {
+          "id": "unit-2-joint-probability",
+          "slug": "joint-probability",
+          "title": "Exact Joint Probability via Bayesian Network Chain Rule",
+          "topicTitle": "Bayesian Networks",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/joint-probability",
+          "preview": "In the burglary network, find the probability that the alarm sounds, there is no burglary and no earthquake, and both John and Mary call."
+        },
+        {
+          "id": "unit-2-likelihood-weighting",
+          "slug": "likelihood-weighting",
+          "title": "Likelihood Weighting on Evidence Variables",
+          "topicTitle": "Approximate Inference in Bayesian Networks",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/likelihood-weighting",
+          "preview": "Estimate P(Rain = true Cloudy Number of samples --- --- true 4 true 1 false 1 false 4 |"
+        },
+        {
+          "id": "unit-2-meningitis",
+          "slug": "meningitis",
+          "title": "Bayes' Rule Diagnostic Update: Meningitis & Stiff Neck",
+          "topicTitle": "Probability and Bayes' Rule",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/meningitis",
+          "preview": "Meningitis causes a stiff neck 70% of the time. The prior probability of meningitis is 1/50,000. The prior probability of a stiff neck is 0.01. A"
+        },
+        {
+          "id": "unit-2-modus-ponens-proof",
+          "slug": "modus-ponens-proof",
+          "title": "Semantic Entailment Check for Modus Ponens",
+          "topicTitle": "Propositional Logic",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/modus-ponens-proof",
+          "preview": "We know P → Q and P."
+        },
+        {
+          "id": "unit-2-network-size",
+          "slug": "network-size",
+          "title": "Parameter Compression: Bayesian Network vs Full Joint",
+          "topicTitle": "Bayesian Networks",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/network-size",
+          "preview": "How many numbers does the full joint distribution of the burglary network need?"
+        },
+        {
+          "id": "unit-2-one-sample",
+          "slug": "one-sample",
+          "title": "Direct (Prior) Sampling in the Sprinkler Network",
+          "topicTitle": "Approximate Inference in Bayesian Networks",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/one-sample",
+          "preview": "Generate one sample from the sprinkler network by direct sampling."
+        },
+        {
+          "id": "unit-2-propagation-fever",
+          "slug": "propagation-fever",
+          "title": "Belief Propagation Message Passing in a Chain",
+          "topicTitle": "Exact Inference in Bayesian Networks",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/propagation-fever",
+          "preview": "In the network W → S → F, we observe a fever (F = 1). The values are P(W = 1) = 0.3, P(S = 1 W = 0) = 0.1, P(F = 1 S = 0) = 0.05."
+        },
+        {
+          "id": "unit-2-rejection",
+          "slug": "rejection",
+          "title": "Rejection Sampling for Conditional Queries",
+          "topicTitle": "Approximate Inference in Bayesian Networks",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/rejection",
+          "preview": "We generate 100 samples. In 73 of them, Sprinkler is false. In the other 27, Rain is true in 8 and false in 19."
+        },
+        {
+          "id": "unit-2-semantic-network",
+          "slug": "semantic-network",
+          "title": "Semantic Network Inheritance: Tom the Cat",
+          "topicTitle": "Knowledge Representation & Reasoning",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/semantic-network",
+          "preview": "Tom is a cat. A cat is a mammal. A mammal is an animal. A mammal has fur. Draw the semantic network."
+        },
+        {
+          "id": "unit-2-tautology",
+          "slug": "tautology",
+          "title": "Truth Table Proof: Tautology (P → Q) ↔ (¬P ∨ Q)",
+          "topicTitle": "Propositional Logic",
+          "difficulty": "beginner",
+          "path": "/problems/unit-02/tautology",
+          "preview": "Is (P → Q) ↔ (¬P ∨ Q) a tautology, a contradiction or a contingency?"
+        },
+        {
+          "id": "unit-2-tom-resolution",
+          "slug": "tom-resolution",
+          "title": "Resolution Refutation in FOL: Proving Animal(Tom)",
+          "topicTitle": "First-Order Logic",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-02/tom-resolution",
+          "preview": "Prove `Animal(Tom)` by resolution."
+        },
+        {
+          "id": "unit-2-west-criminal",
+          "slug": "west-criminal",
+          "title": "Classic FOL Resolution Proof: Colonel West is a Criminal",
+          "topicTitle": "First-Order Logic",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-02/west-criminal",
+          "preview": "The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "implication-equiv",
+          "unit": 2,
+          "topic": "Propositional Logic",
+          "concept": "Implication & Biconditional Elimination",
+          "category": "Logic & Inference",
+          "name": "Implication Equivalence",
+          "latex": "(P \\rightarrow Q) \\equiv (\\neg P \\lor Q), \\qquad (P \\leftrightarrow Q) \\equiv (P \\rightarrow Q) \\land (Q \\rightarrow P)",
+          "plainText": "(P -> Q) <=> (~P v Q)",
+          "variables": [
+            {
+              "symbol": "P, Q",
+              "definition": "Propositional statements"
+            }
+          ],
+          "meaning": "First step of converting any logical sentence into Conjunctive Normal Form (CNF) for resolution.",
+          "whenToUse": "Proving logical equivalences and converting KB rules into CNF clauses.",
+          "quickExample": "Cat(x) → Mammal(x) rewrites immediately to ¬Cat(x) ∨ Mammal(x).",
+          "relatedProblems": [
+            "unit-2-tautology",
+            "unit-2-equivalence",
+            "unit-2-tom-resolution"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-tautology",
+              "title": "Truth Table Proof: Tautology (P → Q) ↔ (¬P ∨ Q)",
+              "path": "/problems/unit-02/tautology",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-equivalence",
+              "title": "Logical Equivalence Proof: S → T ≡ ¬S ∨ T",
+              "path": "/problems/unit-02/equivalence",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-tom-resolution",
+              "title": "Resolution Refutation in FOL: Proving Animal(Tom)",
+              "path": "/problems/unit-02/tom-resolution",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "bayes-rule",
+          "unit": 2,
+          "topic": "Probability & Bayes' Rule",
+          "concept": "Bayes' Theorem",
+          "category": "Probability & Bayes",
+          "name": "Bayes' Rule",
+          "latex": "P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)} = \\frac{P(E \\mid H)\\,P(H)}{P(E \\mid H)\\,P(H) + P(E \\mid \\neg H)\\,P(\\neg H)}",
+          "plainText": "P(H | E) = P(E | H) * P(H) / [P(E | H)*P(H) + P(E | ~H)*P(~H)]",
+          "variables": [
+            {
+              "symbol": "P(H)",
+              "definition": "Prior probability of hypothesis H"
+            },
+            {
+              "symbol": "P(E \\mid H)",
+              "definition": "Likelihood of observing evidence E given H"
+            },
+            {
+              "symbol": "P(H \\mid E)",
+              "definition": "Posterior probability of H after observing E"
+            }
+          ],
+          "meaning": "Inverts causal likelihood P(effect | cause) into diagnostic belief P(cause | effect) while respecting base rates.",
+          "whenToUse": "Medical testing, spam filtering, and diagnostic Bayesian inference.",
+          "quickExample": "Spam P(S)=0.4, P(offer|S)=0.5, P(offer|¬S)=0.05 ⇒ P(S|offer) = 0.20/(0.20+0.03) = 87%.",
+          "relatedProblems": [
+            "unit-2-meningitis",
+            "unit-2-discount-email",
+            "unit-2-offer-email",
+            "unit-2-alarm-reasoning"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-meningitis",
+              "title": "Bayes' Rule Diagnostic Update: Meningitis & Stiff Neck",
+              "path": "/problems/unit-02/meningitis",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-discount-email",
+              "title": "Bayesian Spam Filtering: 'Discount' Keyword Posterior",
+              "path": "/problems/unit-02/discount-email",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-offer-email",
+              "title": "Bayes' Rule with Base Rates: 'Offer' Email Classification",
+              "path": "/problems/unit-02/offer-email",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-alarm-reasoning",
+              "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+              "path": "/problems/unit-02/alarm-reasoning",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "bn-joint",
+          "unit": 2,
+          "topic": "Bayesian Networks",
+          "concept": "Network Factorization",
+          "category": "Probability & Bayes",
+          "name": "Bayesian Network Joint Distribution",
+          "latex": "P(x_1, x_2, \\ldots, x_n) = \\prod_{i=1}^{n} P\\!\\left(x_i \\mid \\text{Parents}(X_i)\\right)",
+          "plainText": "P(x1, ..., xn) = product_{i=1..n} P(x_i | Parents(X_i))",
+          "variables": [
+            {
+              "symbol": "x_i",
+              "definition": "Value assigned to random variable Xᵢ"
+            },
+            {
+              "symbol": "\\text{Parents}(X_i)",
+              "definition": "Values of all direct parent nodes pointing into Xᵢ in the DAG"
+            }
+          ],
+          "meaning": "Factors any full joint assignment into a compact product of local CPT lookups, cutting parameters from 2ⁿ − 1 to O(n·2ᵏ).",
+          "whenToUse": "Computing exact joint probabilities and sample probabilities in Bayesian networks.",
+          "quickExample": "P(¬b, ¬e, a, j, m) = P(¬b)P(¬e)P(a|¬b,¬e)P(j|a)P(m|a) = 0.000628.",
+          "relatedProblems": [
+            "unit-2-joint-probability",
+            "unit-2-network-size",
+            "unit-2-one-sample"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-joint-probability",
+              "title": "Exact Joint Probability via Bayesian Network Chain Rule",
+              "path": "/problems/unit-02/joint-probability",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-network-size",
+              "title": "Parameter Compression: Bayesian Network vs Full Joint",
+              "path": "/problems/unit-02/network-size",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-one-sample",
+              "title": "Direct (Prior) Sampling in the Sprinkler Network",
+              "path": "/problems/unit-02/one-sample",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "var-elim",
+          "unit": 2,
+          "topic": "Exact Inference",
+          "concept": "Variable Elimination",
+          "category": "Probability & Bayes",
+          "name": "Exact Inference by Summing Out Hidden Variables",
+          "latex": "P(Q \\mid \\mathbf{e}) = \\alpha \\sum_{z_1} \\sum_{z_2} \\cdots \\sum_{z_k} \\prod_{i=1}^{n} P\\!\\left(X_i \\mid \\text{Parents}(X_i)\\right)",
+          "plainText": "P(Q | e) = alpha * sum_{z1..zk} product_i P(X_i | Parents(X_i))",
+          "variables": [
+            {
+              "symbol": "Q",
+              "definition": "Query variable"
+            },
+            {
+              "symbol": "\\mathbf{e}",
+              "definition": "Observed evidence values"
+            },
+            {
+              "symbol": "z_1, \\ldots, z_k",
+              "definition": "Hidden (unobserved) non-query variables"
+            },
+            {
+              "symbol": "\\alpha",
+              "definition": "Normalizing constant ensuring ∑_q P(q | e) = 1"
+            }
+          ],
+          "meaning": "Pushing sums right inside the product avoids redundant arithmetic and yields exact posteriors in any elimination order.",
+          "whenToUse": "Solving exact conditional queries on Burglary–Alarm and Fever chain networks.",
+          "quickExample": "In W → S → F, P(F|w) = ∑_s P(s|w) P(F|s) eliminates S in 2 multiplications.",
+          "relatedProblems": [
+            "unit-2-elimination-burglary",
+            "unit-2-elimination-fever",
+            "unit-2-elimination-order"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-elimination-burglary",
+              "title": "Variable Elimination for P(Burglary | JohnCalls)",
+              "path": "/problems/unit-02/elimination-burglary",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-elimination-fever",
+              "title": "Variable Elimination on the Chain W → S → F",
+              "path": "/problems/unit-02/elimination-fever",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-elimination-order",
+              "title": "Effect of Elimination Order on Factor Sizes",
+              "path": "/problems/unit-02/elimination-order",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "belief-prop",
+          "unit": 2,
+          "topic": "Exact Inference",
+          "concept": "Message Passing",
+          "category": "Probability & Bayes",
+          "name": "Belief Propagation Factor Message",
+          "latex": "m_{i \\to j}(S) = \\sum_{C_i \\setminus S} \\phi_{C_i}(X_{C_i}), \\qquad P(S \\mid e) \\propto \\pi(S)\\,\\lambda(S)",
+          "plainText": "m_{i->j}(S) = sum_{Ci \\ S} phi_Ci(X_Ci); P(S | e) proportional to pi(S) * lambda(S)",
+          "variables": [
+            {
+              "symbol": "\\pi(S)",
+              "definition": "Forward causal message from parents/upstream nodes"
+            },
+            {
+              "symbol": "\\lambda(S)",
+              "definition": "Backward diagnostic likelihood message from downstream evidence"
+            }
+          ],
+          "meaning": "Combines upstream prior belief π(S) with downstream evidence likelihood λ(S) to get exact marginals in trees/chains.",
+          "whenToUse": "Chain and tree belief-propagation inference problems.",
+          "quickExample": "At S in W→S→F given F=1: multiply forward π(S) by backward [P(F=1|S=1), P(F=1|S=0)] and normalize.",
+          "relatedProblems": [
+            "unit-2-propagation-fever"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-propagation-fever",
+              "title": "Belief Propagation Message Passing in a Chain",
+              "path": "/problems/unit-02/propagation-fever",
+              "unit": 2
+            }
+          ]
+        },
+        {
+          "id": "elbo",
+          "unit": 2,
+          "topic": "Approximate Inference",
+          "concept": "Variational Inference",
+          "category": "Probability & Bayes",
+          "name": "Evidence Lower Bound (ELBO)",
+          "latex": "\\text{ELBO}(q) = \\mathbb{E}_{q(z)}\\!\\left[\\log p(x, z) - \\log q(z)\\right] = \\int q(z) \\log \\frac{p(x, z)}{q(z)}\\,dz",
+          "plainText": "ELBO(q) = E_q[log p(x, z) - log q(z)]",
+          "variables": [
+            {
+              "symbol": "q(z)",
+              "definition": "Tractable variational approximation to true posterior p(z | x)"
+            },
+            {
+              "symbol": "p(x, z)",
+              "definition": "Joint model density of observed x and latent z"
+            }
+          ],
+          "meaning": "Lower bound on log evidence log p(x); maximizing ELBO minimizes KL divergence KL(q(z) ‖ p(z | x)).",
+          "whenToUse": "Variational approximate inference when sampling or exact inference is intractable.",
+          "quickExample": "ELBO = log p(x) − KL(q ‖ p); equality holds iff q(z) = p(z | x) everywhere.",
+          "relatedProblems": [
+            "unit-2-gibbs",
+            "unit-2-likelihood-weighting"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-2-gibbs",
+              "title": "Gibbs Sampling (MCMC) Using Markov Blanket Updates",
+              "path": "/problems/unit-02/gibbs",
+              "unit": 2
+            },
+            {
+              "id": "unit-2-likelihood-weighting",
+              "title": "Likelihood Weighting on Evidence Variables",
+              "path": "/problems/unit-02/likelihood-weighting",
+              "unit": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "slug": "unit-03",
+      "title": "ML Foundations & Optimization",
+      "oneMinuteSummary": "Frame learning cleanly via Mitchell's (T, P, E). Always clean data before modelling: use median imputation under outliers, one-hot encode nominal categories, scale with Min-Max or Z-score (fit on train only!), and flag outliers via 1.5 × IQR fences. Evaluate regression with MAE/MSE/RMSE/R² and imbalanced classification with Precision/Recall/F1 (never raw Accuracy alone!). Estimate parameters by maximizing log-likelihood (MLE), optimize differentiable losses iteratively with Gradient Descent / Mini-Batch / SGD, and update RL action values with off-policy Q-Learning or on-policy SARSA.",
+      "frequentlyTested": [
+        "Confusion matrix Precision, Recall, F1, and imbalanced fraud Accuracy trap",
+        "Missing-value imputation, Min-Max vs Z-score scaling, and 1.5 × IQR outlier fences",
+        "Coin and Gaussian Maximum Likelihood Estimation (log-likelihood calculus)",
+        "Step-by-step Gradient Descent and 1-epoch SGD parameter tables",
+        "Q-Learning vs SARSA TD backup comparison"
+      ],
+      "shortMethods": [
+        {
+          "name": "Gradient Descent & SGD Trace",
+          "steps": [
+            "Differentiate J(w) cleanly (watch chain-rule factor of 2!).",
+            "Apply w ← w − α · gradient.",
+            "In SGD, carry the UPDATED w immediately into the very next training point!"
+          ]
+        },
+        {
+          "name": "Q-Learning vs SARSA",
+          "steps": [
+            "Compute TD Target = R + γ · V_next (never multiply R by γ!).",
+            "Use max_a' Q(s', a') for Q-Learning; use chosen Q(s', a') for SARSA.",
+            "Update Q ← Q + α(Target − Q)."
+          ]
+        }
+      ],
+      "comparisonTitle": "Batch vs Mini-Batch vs Stochastic Gradient Descent",
+      "comparisonHeaders": [
+        "Variant",
+        "Batch Size B",
+        "Updates / Epoch",
+        "Step Stability",
+        "Large-Dataset Speed"
+      ],
+      "comparisonRows": [
+        [
+          "Batch GD",
+          "N (all data)",
+          "1",
+          "Smooth, exact gradient",
+          "Slow per step"
+        ],
+        [
+          "Mini-Batch GD",
+          "1 < B < N (e.g., 32–256)",
+          "⌈N / B⌉",
+          "Balanced & GPU-friendly",
+          "Fast (industry standard)"
+        ],
+        [
+          "Stochastic GD (SGD)",
+          "1",
+          "N",
+          "Noisy (oscillates near min)",
+          "Immediate updates"
+        ]
+      ],
+      "commonMistakes": [
+        "Discounting the immediate reward R by γ in Q-Learning / SARSA.",
+        "Using original w₀ across all examples inside an SGD epoch instead of sequential updates.",
+        "Using ordinal integers (1, 2, 3) for unordered cities instead of One-Hot encoding.",
+        "Assuming gradient descent stops when cost J(w) = 0 instead of when gradient = 0."
+      ],
+      "quickNumeric": {
+        "prompt": "Quick check: J(w) = (w − 3)² + 1 at w = 0 with α = 0.2. Find w₁.",
+        "answer": "g = 2(0 − 3) = −6 ⇒ w₁ = 0 − 0.2(−6) = 1.2 (minimum cost is 1 at w = 3, where g = 0)."
+      },
+      "formulaIds": [
+        "mse-loss",
+        "rmse-mae",
+        "accuracy-prec-rec",
+        "q-learning",
+        "sarsa",
+        "zscore-scale",
+        "log-likelihood",
+        "gd-update"
+      ],
+      "diagramKind": "gd-parabola",
+      "accent": "#2e6b54",
+      "tint": "#dcede6",
+      "badge": "ML · Optimization",
+      "totalProblems": 24,
+      "importantProblems": [
+        {
+          "id": "unit-3-coin-mle",
+          "slug": "coin-mle",
+          "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+          "topicTitle": "Probability & Statistics for ML",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/coin-mle",
+          "preview": "A coin is tossed 10 times and shows 7 heads."
+        },
+        {
+          "id": "unit-3-descent-cost-one",
+          "slug": "descent-cost-one",
+          "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+          "topicTitle": "Gradient Descent & SGD",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/descent-cost-one",
+          "preview": "Start from w = 0 with α = 0.2, and do three steps."
+        },
+        {
+          "id": "unit-3-descent-to-4",
+          "slug": "descent-to-4",
+          "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+          "topicTitle": "Gradient Descent & SGD",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/descent-to-4",
+          "preview": "Start from w = 0 with α = 0.1, and do three steps."
+        },
+        {
+          "id": "unit-3-eight-baskets",
+          "slug": "eight-baskets",
+          "title": "Interpreting Lift > 1 vs Lift < 1 in Market Baskets",
+          "topicTitle": "Unsupervised Learning",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/eight-baskets",
+          "preview": "A shop has 8 baskets. Items --- bread, milk 2 butter, eggs, milk 4 bread, butter, eggs 6 bread, eggs 8"
+        },
+        {
+          "id": "unit-3-fill-and-scale",
+          "slug": "fill-and-scale",
+          "title": "End-to-End Preprocessing: Impute, Normalise & Standardise",
+          "topicTitle": "Data Preprocessing & Feature Engineering",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/fill-and-scale",
+          "preview": "The ages in a dataset are 20, ?, 30, 40 and 50. Then normalise and standardise the values."
+        },
+        {
+          "id": "unit-3-five-ages",
+          "slug": "five-ages",
+          "title": "Min-Max Normalisation vs Z-Score Standardisation",
+          "topicTitle": "Data Preprocessing & Feature Engineering",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/five-ages",
+          "preview": "The ages are 20, 30, 40, 50 and 60. Normalise and standardise them."
+        },
+        {
+          "id": "unit-3-four-houses",
+          "slug": "four-houses",
+          "title": "Full Regression Error Audit: MAE, MSE, RMSE & R²",
+          "topicTitle": "Regression and Classification",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/four-houses",
+          "preview": "A model predicts the prices of four houses, in lakhs of rupees. Actual price y --- 50 60 70 80"
+        },
+        {
+          "id": "unit-3-fraud-accuracy",
+          "slug": "fraud-accuracy",
+          "title": "Why Accuracy Misleads on Imbalanced Fraud Data",
+          "topicTitle": "Regression and Classification",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/fraud-accuracy",
+          "preview": "In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model always says \"normal\"."
+        },
+        {
+          "id": "unit-3-gaussian-mle",
+          "slug": "gaussian-mle",
+          "title": "Fitting a 1D Gaussian Distribution via MLE",
+          "topicTitle": "Probability & Statistics for ML",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/gaussian-mle",
+          "preview": "The data are 2, 4, 4 and 6."
+        },
+        {
+          "id": "unit-3-glucose-median",
+          "slug": "glucose-median",
+          "title": "Missing-Value Imputation: Mean vs Median under Outliers",
+          "topicTitle": "Data Preprocessing & Feature Engineering",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/glucose-median",
+          "preview": "Five patients have these glucose values: 90, 110, missing, 100, 180."
+        },
+        {
+          "id": "unit-3-hours-marks",
+          "slug": "hours-marks",
+          "title": "Sample Covariance and Pearson Correlation Coefficient (r)",
+          "topicTitle": "Probability & Statistics for ML",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/hours-marks",
+          "preview": "The table shows the hours studied by five students and their marks. 1 3 5 --- --- --- 42 50 70 |"
+        },
+        {
+          "id": "unit-3-iqr-outlier",
+          "slug": "iqr-outlier",
+          "title": "Outlier Detection Using Quartiles and 1.5 × IQR Fences",
+          "topicTitle": "Data Preprocessing & Feature Engineering",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/iqr-outlier",
+          "preview": "The marks of seven students are 12, 14, 15, 16, 18, 19 and 45."
+        },
+        {
+          "id": "unit-3-one-hot-cities",
+          "slug": "one-hot-cities",
+          "title": "Categorical Encoding: One-Hot vs Ordinal Trap",
+          "topicTitle": "Data Preprocessing & Feature Engineering",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/one-hot-cities",
+          "preview": "A feature \"city\" has the values Salem, Erode and Chennai."
+        },
+        {
+          "id": "unit-3-sgd-epoch",
+          "slug": "sgd-epoch",
+          "title": "One Full Epoch of Stochastic Gradient Descent (SGD)",
+          "topicTitle": "Gradient Descent & SGD",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-03/sgd-epoch",
+          "preview": "Start from w = 1 with a learning rate of 0.1. Do one epoch."
+        },
+        {
+          "id": "unit-3-spam-confusion",
+          "slug": "spam-confusion",
+          "title": "Confusion Matrix Metrics: Accuracy, Precision, Recall & F1",
+          "topicTitle": "Regression and Classification",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/spam-confusion",
+          "preview": "A spam filter is tested on 100 emails. Predicted: spam --- 40 5"
+        },
+        {
+          "id": "unit-3-spam-tpe",
+          "slug": "spam-tpe",
+          "title": "Mitchell's Well-Posed Learning Formulation (T, P, E)",
+          "topicTitle": "What is Machine Learning",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/spam-tpe",
+          "preview": "A spam filter learns to find spam."
+        },
+        {
+          "id": "unit-3-three-houses",
+          "slug": "three-houses",
+          "title": "Computing MSE and RMSE on House Prices",
+          "topicTitle": "Regression and Classification",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/three-houses",
+          "preview": "A model predicts the prices of three houses, in thousands. The true prices are 200, 250 and 300. The predictions are 210, 240 and 320."
+        },
+        {
+          "id": "unit-3-update-reward-10",
+          "slug": "update-reward-10",
+          "title": "Q-Learning vs SARSA Update (Large Reward R = 10)",
+          "topicTitle": "Reinforcement Learning",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/update-reward-10",
+          "preview": "Suppose Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. In the next state, the best Q-value is 5. But the action chosen by the current policy has a Q-v"
+        },
+        {
+          "id": "unit-3-update-robot",
+          "slug": "update-robot",
+          "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+          "topicTitle": "Reinforcement Learning",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-03/update-robot",
+          "preview": "A robot is in state s and takes action a. The old value is Q(s, a) = 2, the reward is R = 1, α = 0.5 and γ = 0.9. In the next state, Q(s′, left) "
+        },
+        {
+          "id": "unit-3-updates-per-epoch",
+          "slug": "updates-per-epoch",
+          "title": "Batch vs Mini-Batch vs SGD Updates per Epoch",
+          "topicTitle": "Gradient Descent & SGD",
+          "difficulty": "beginner",
+          "path": "/problems/unit-03/updates-per-epoch",
+          "preview": "We have 1000 training examples, and the mini-batch size is 100."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "mse-loss",
+          "unit": 3,
+          "topic": "Regression & Classification",
+          "concept": "Mean Squared Error",
+          "category": "Loss & Evaluation",
+          "name": "Mean Squared Error (MSE)",
+          "latex": "\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2, \\qquad \\text{SSE} = \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2",
+          "plainText": "MSE = (1/n) * sum (y_i - y_hat_i)²",
+          "variables": [
+            {
+              "symbol": "y_i",
+              "definition": "True numeric target for sample i"
+            },
+            {
+              "symbol": "\\hat{y}_i",
+              "definition": "Predicted value for sample i"
+            },
+            {
+              "symbol": "n",
+              "definition": "Number of evaluated examples"
+            }
+          ],
+          "meaning": "Average squared residual; smooth, differentiable, and penalizes large errors quadratically.",
+          "whenToUse": "Evaluating regression models and forming the OLS/gradient-descent objective.",
+          "quickExample": "Residuals [+10, −10, +20] ⇒ MSE = (100 + 100 + 400)/3 = 200.",
+          "relatedProblems": [
+            "unit-3-three-houses",
+            "unit-3-four-houses",
+            "unit-4-hours-gradient-descent"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-three-houses",
+              "title": "Computing MSE and RMSE on House Prices",
+              "path": "/problems/unit-03/three-houses",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-four-houses",
+              "title": "Full Regression Error Audit: MAE, MSE, RMSE & R²",
+              "path": "/problems/unit-03/four-houses",
+              "unit": 3
+            },
+            {
+              "id": "unit-4-hours-gradient-descent",
+              "title": "Linear Regression Fitted with Gradient Descent",
+              "path": "/problems/unit-04/hours-gradient-descent",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "rmse-mae",
+          "unit": 3,
+          "topic": "Regression & Classification",
+          "concept": "RMSE & MAE",
+          "category": "Loss & Evaluation",
+          "name": "Root Mean Squared Error (RMSE) & MAE",
+          "latex": "\\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}, \\qquad \\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n}\\lvert y_i - \\hat{y}_i \\rvert",
+          "plainText": "RMSE = sqrt((1/n) sum (y_i - y_hat_i)²); MAE = (1/n) sum |y_i - y_hat_i|",
+          "variables": [
+            {
+              "symbol": "\\lvert y_i - \\hat{y}_i \\rvert",
+              "definition": "Absolute prediction error on sample i"
+            }
+          ],
+          "meaning": "Both report error in the original target units; always satisfies MAE ≤ RMSE.",
+          "whenToUse": "Comparing typical error (MAE) vs outlier-sensitive error (RMSE).",
+          "quickExample": "If MSE = 200 (thousand²), RMSE = √200 ≈ 14.14 thousand.",
+          "relatedProblems": [
+            "unit-3-three-houses",
+            "unit-3-four-houses"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-three-houses",
+              "title": "Computing MSE and RMSE on House Prices",
+              "path": "/problems/unit-03/three-houses",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-four-houses",
+              "title": "Full Regression Error Audit: MAE, MSE, RMSE & R²",
+              "path": "/problems/unit-03/four-houses",
+              "unit": 3
+            }
+          ]
+        },
+        {
+          "id": "accuracy-prec-rec",
+          "unit": 3,
+          "topic": "Evaluation Metrics",
+          "concept": "Confusion Matrix Rates",
+          "category": "Loss & Evaluation",
+          "name": "Accuracy, Precision, Recall & Specificity",
+          "latex": "\\text{Acc} = \\frac{TP+TN}{N}, \\quad P = \\frac{TP}{TP+FP}, \\quad R = \\frac{TP}{TP+FN}, \\quad \\text{Spec} = \\frac{TN}{TN+FP}",
+          "plainText": "Acc=(TP+TN)/N, Precision=TP/(TP+FP), Recall=TP/(TP+FN), Specificity=TN/(TN+FP)",
+          "variables": [
+            {
+              "symbol": "TP, FP",
+              "definition": "True Positives and False Positives"
+            },
+            {
+              "symbol": "TN, FN",
+              "definition": "True Negatives and False Negatives"
+            }
+          ],
+          "meaning": "Dissects classifier performance into positive purity (Precision), positive catch rate (Recall), and negative clearance (Specificity).",
+          "whenToUse": "Every binary confusion matrix and class-imbalance audit.",
+          "quickExample": "TP=45, FP=5, FN=15, TN=135 ⇒ P=45/50=0.90, R=45/60=0.75.",
+          "relatedProblems": [
+            "unit-3-spam-confusion",
+            "unit-3-fraud-accuracy",
+            "unit-4-spam-200"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-spam-confusion",
+              "title": "Confusion Matrix Metrics: Accuracy, Precision, Recall & F1",
+              "path": "/problems/unit-03/spam-confusion",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-fraud-accuracy",
+              "title": "Why Accuracy Misleads on Imbalanced Fraud Data",
+              "path": "/problems/unit-03/fraud-accuracy",
+              "unit": 3
+            },
+            {
+              "id": "unit-4-spam-200",
+              "title": "Complete 5-Metric Classification Audit on 200 Emails",
+              "path": "/problems/unit-04/spam-200",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "q-learning",
+          "unit": 3,
+          "topic": "Reinforcement Learning",
+          "concept": "Off-Policy TD Control",
+          "category": "Optimization & RL",
+          "name": "Q-Learning Update Rule",
+          "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\left[ R + \\gamma \\max_{a'} Q(s', a') - Q(s, a) \\right]",
+          "plainText": "Q(s,a) <- Q(s,a) + alpha * [R + gamma * max_a' Q(s',a') - Q(s,a)]",
+          "variables": [
+            {
+              "symbol": "\\alpha",
+              "definition": "Learning rate in (0, 1]"
+            },
+            {
+              "symbol": "\\gamma",
+              "definition": "Discount factor in [0, 1)"
+            },
+            {
+              "symbol": "R",
+              "definition": "Immediate reward after taking action a in state s"
+            },
+            {
+              "symbol": "\\max_{a'} Q(s', a')",
+              "definition": "Best estimated future Q-value from next state s'"
+            }
+          ],
+          "meaning": "Off-policy temporal-difference update converging toward optimal Q*(s, a) regardless of exploration actions.",
+          "whenToUse": "RL numerical backup tables comparing Q-Learning against SARSA.",
+          "quickExample": "Q=2, R=10, α=0.5, γ=0.9, maxQ'=5 ⇒ 2 + 0.5[10 + 4.5 − 2] = 8.25.",
+          "relatedProblems": [
+            "unit-3-update-robot",
+            "unit-3-update-reward-10"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-update-robot",
+              "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+              "path": "/problems/unit-03/update-robot",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-update-reward-10",
+              "title": "Q-Learning vs SARSA Update (Large Reward R = 10)",
+              "path": "/problems/unit-03/update-reward-10",
+              "unit": 3
+            }
+          ]
+        },
+        {
+          "id": "sarsa",
+          "unit": 3,
+          "topic": "Reinforcement Learning",
+          "concept": "On-Policy TD Control",
+          "category": "Optimization & RL",
+          "name": "SARSA Update Rule",
+          "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\left[ R + \\gamma\\, Q(s', a') - Q(s, a) \\right]",
+          "plainText": "Q(s,a) <- Q(s,a) + alpha * [R + gamma * Q(s',a') - Q(s,a)]",
+          "variables": [
+            {
+              "symbol": "a'",
+              "definition": "The actual next action selected by the agent's current policy in state s'"
+            }
+          ],
+          "meaning": "On-policy TD backup accounting for exploration risk by bootstrapping from the chosen next action a'.",
+          "whenToUse": "Comparing safer on-policy updates against optimistic Q-Learning.",
+          "quickExample": "Same transition with chosen Q(s', a')=1 ⇒ 2 + 0.5[10 + 0.9 − 2] = 6.45.",
+          "relatedProblems": [
+            "unit-3-update-robot",
+            "unit-3-update-reward-10"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-update-robot",
+              "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+              "path": "/problems/unit-03/update-robot",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-update-reward-10",
+              "title": "Q-Learning vs SARSA Update (Large Reward R = 10)",
+              "path": "/problems/unit-03/update-reward-10",
+              "unit": 3
+            }
+          ]
+        },
+        {
+          "id": "zscore-scale",
+          "unit": 3,
+          "topic": "Data Preprocessing",
+          "concept": "Standardisation",
+          "category": "Statistics & Preprocessing",
+          "name": "Z-Score Standardisation",
+          "latex": "z = \\frac{x - \\mu}{\\sigma}",
+          "plainText": "z = (x - mu) / sigma",
+          "variables": [
+            {
+              "symbol": "\\mu",
+              "definition": "Feature mean"
+            },
+            {
+              "symbol": "\\sigma",
+              "definition": "Feature standard deviation"
+            }
+          ],
+          "meaning": "Centers feature values at mean 0 with unit variance 1; more robust to outliers than Min-Max.",
+          "whenToUse": "Preparing features for Gradient Descent, Ridge/Lasso, SVM, PCA, and KNN.",
+          "quickExample": "μ = 40, σ = 14.14 ⇒ x = 60 maps to z = (60 − 40)/14.14 = +1.414.",
+          "relatedProblems": [
+            "unit-3-five-ages",
+            "unit-3-fill-and-scale"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-five-ages",
+              "title": "Min-Max Normalisation vs Z-Score Standardisation",
+              "path": "/problems/unit-03/five-ages",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-fill-and-scale",
+              "title": "End-to-End Preprocessing: Impute, Normalise & Standardise",
+              "path": "/problems/unit-03/fill-and-scale",
+              "unit": 3
+            }
+          ]
+        },
+        {
+          "id": "log-likelihood",
+          "unit": 3,
+          "topic": "Probability & Statistics for ML",
+          "concept": "Maximum Likelihood Estimation",
+          "category": "Probability & Bayes",
+          "name": "Log-Likelihood Objective",
+          "latex": "\\mathcal{L}(\\theta) = \\sum_{i=1}^{N} \\log p(x_i \\mid \\theta), \\qquad \\hat{\\theta}_{\\text{MLE}} = \\arg\\max_{\\theta} \\mathcal{L}(\\theta)",
+          "plainText": "L(theta) = sum_{i=1..N} log p(x_i | theta)",
+          "variables": [
+            {
+              "symbol": "\\theta",
+              "definition": "Model parameter(s) to estimate (e.g., coin bias p or Gaussian μ, σ²)"
+            }
+          ],
+          "meaning": "Maximizing the sum of log-probabilities yields the parameter making observed i.i.d. data most probable.",
+          "whenToUse": "Deriving Bernoulli coin MLE, Gaussian MLE, and logistic cross-entropy loss.",
+          "quickExample": "7 heads in 10 flips: ℓ(p) = 7 ln p + 3 ln(1−p) ⇒ dℓ/dp = 0 ⇒ p̂ = 0.7.",
+          "relatedProblems": [
+            "unit-3-coin-mle",
+            "unit-3-gaussian-mle"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-coin-mle",
+              "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+              "path": "/problems/unit-03/coin-mle",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-gaussian-mle",
+              "title": "Fitting a 1D Gaussian Distribution via MLE",
+              "path": "/problems/unit-03/gaussian-mle",
+              "unit": 3
+            }
+          ]
+        },
+        {
+          "id": "gd-update",
+          "unit": 3,
+          "topic": "Gradient Descent & SGD",
+          "concept": "Iterative Minimization",
+          "category": "Optimization & RL",
+          "name": "Gradient Descent Update Rule",
+          "latex": "w \\leftarrow w - \\alpha\\,\\frac{\\partial J(w)}{\\partial w}",
+          "plainText": "w <- w - alpha * dJ/dw",
+          "variables": [
+            {
+              "symbol": "\\alpha",
+              "definition": "Learning rate (step size)"
+            },
+            {
+              "symbol": "\\frac{\\partial J}{\\partial w}",
+              "definition": "Slope of cost function J at current parameter w"
+            }
+          ],
+          "meaning": "Moves parameters downhill against the gradient until ∂J/∂w = 0.",
+          "whenToUse": "Every gradient descent and linear-regression iterative training table.",
+          "quickExample": "J(w) = (w−3)²+1, w=0, α=0.2 ⇒ g=−6 ⇒ w₁ = 0 − 0.2(−6) = 1.2.",
+          "relatedProblems": [
+            "unit-3-descent-to-4",
+            "unit-3-descent-to-3",
+            "unit-3-descent-cost-one",
+            "unit-4-hours-gradient-descent"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-3-descent-to-4",
+              "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+              "path": "/problems/unit-03/descent-to-4",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-descent-to-3",
+              "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+              "path": "/problems/unit-03/descent-to-3",
+              "unit": 3
+            },
+            {
+              "id": "unit-3-descent-cost-one",
+              "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+              "path": "/problems/unit-03/descent-cost-one",
+              "unit": 3
+            },
+            {
+              "id": "unit-4-hours-gradient-descent",
+              "title": "Linear Regression Fitted with Gradient Descent",
+              "path": "/problems/unit-04/hours-gradient-descent",
+              "unit": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "slug": "unit-04",
+      "title": "Supervised Learning",
+      "oneMinuteSummary": "Fit linear models via 1D OLS or the matrix Normal Equation w = (XᵀX)⁻¹Xᵀy. Control overfitting with Ridge (L2 smooth shrinkage = Gaussian prior MAP with λ = σ²/σ_w²) or Lasso (L1 sparse zeroing). Classify with linear discriminants, Logistic Sigmoid + Cross-Entropy / Softmax, Naive Bayes (+ Laplace smoothing for zero counts), Maximum-Margin SVMs (Margin = 2/‖w‖), and Decision Trees (ID3 Information Gain via Entropy, CART Gini Reduction). Decorrelate trees into Random Forests (~36.8% OOB), select hyperparameters via K-Fold CV, and explain linear predictions via φⱼ = wⱼ(xⱼ − x̄ⱼ).",
+      "frequentlyTested": [
+        "OLS least-squares line & Normal Equation (XᵀX)⁻¹Xᵀy calculations",
+        "Ridge vs Lasso slope behavior as λ increases",
+        "Sigmoid probability, cross-entropy loss, and Softmax probabilities",
+        "Play Tennis Naive Bayes + Laplace smoothing & ID3 Entropy / Information Gain root split",
+        "Maximum-margin SVM hyperplane and 2/‖w‖ from support vectors",
+        "K-fold CV selection, OOB 36.8% derivation, and Grid Search model fit count"
+      ],
+      "shortMethods": [
+        {
+          "name": "ID3 Decision Tree Split",
+          "steps": [
+            "Compute parent Entropy H(S) using log₂.",
+            "For each candidate feature, compute each branch's Entropy.",
+            "Take size-weighted average ∑(|Sᵥ|/|S|)H(Sᵥ) and subtract from H(S).",
+            "Choose highest Information Gain; recurse only on impure branches."
+          ]
+        },
+        {
+          "name": "2-Support-Vector SVM",
+          "steps": [
+            "Direction w ∝ (x₊ − x₋); midpoint lies on wᵀx + b = 0.",
+            "Scale w and b so wᵀx₊ + b = +1 and wᵀx₋ + b = −1.",
+            "Verify Margin = 2/‖w‖ = ‖x₊ − x₋‖."
+          ]
+        }
+      ],
+      "comparisonTitle": "Core Supervised Models at a Glance",
+      "comparisonHeaders": [
+        "Model",
+        "Output / Loss",
+        "Needs Scaling?",
+        "Key Strength",
+        "Watch-Out"
+      ],
+      "comparisonRows": [
+        [
+          "Linear / Ridge / Lasso",
+          "Continuous / SSE (+L2/L1)",
+          "Yes (for L1/L2)",
+          "Interpretable, convex",
+          "Linearity assumption"
+        ],
+        [
+          "Logistic / Softmax",
+          "Probabilities / Cross-Entropy",
+          "Recommended",
+          "Calibrated probabilities",
+          "Linear boundary only"
+        ],
+        [
+          "Naive Bayes",
+          "Posterior P(y|x)",
+          "No (categorical)",
+          "Ultra-fast, small data",
+          "Zero-count → use Laplace"
+        ],
+        [
+          "SVM (Hard/Soft)",
+          "Margin sign(wᵀx+b)",
+          "YES (critical!)",
+          "Max margin + kernels",
+          "Sensitive to C & scale"
+        ],
+        [
+          "Decision Tree",
+          "Leaf majority / mean",
+          "No",
+          "Non-linear & readable",
+          "High variance → prune / RF"
+        ]
+      ],
+      "commonMistakes": [
+        "Forgetting the leading column of 1s in design matrix X for the Normal Equation.",
+        "Adding +1 in Naive Bayes Laplace numerator without adding +V (distinct values of that feature) in denominator.",
+        "Using unweighted average of child entropies instead of weighting by |Sᵥ| / |S|.",
+        "Computing SVM Margin = 2/‖w‖ before scaling (w, b) to canonical ±1 gutters."
+      ],
+      "quickNumeric": {
+        "prompt": "Quick check: Node has 6 Yes, 2 No. Find Gini impurity.",
+        "answer": "p₁ = 6/8 = 0.75, p₂ = 2/8 = 0.25 ⇒ Gini = 1 − (0.5625 + 0.0625) = 0.375."
+      },
+      "formulaIds": [
+        "ols-slope",
+        "normal-eq",
+        "ridge-cost",
+        "lasso-cost",
+        "sigmoid",
+        "softmax",
+        "laplace-smooth",
+        "svm-margin",
+        "entropy",
+        "info-gain",
+        "oob-fraction"
+      ],
+      "diagramKind": "svm-margin",
+      "accent": "#a87724",
+      "tint": "#f6ecd9",
+      "badge": "Supervised Models",
+      "totalProblems": 29,
+      "importantProblems": [
+        {
+          "id": "unit-4-bayes-one-weight",
+          "slug": "bayes-one-weight",
+          "title": "Bayesian Linear Regression Posterior vs Ordinary Least Squares",
+          "topicTitle": "Bayesian Linear Regression",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/bayes-one-weight",
+          "preview": "The data points are (1, 2) and (2, 3)."
+        },
+        {
+          "id": "unit-4-choose-depth",
+          "slug": "choose-depth",
+          "title": "Selecting Tree Depth via Cross-Validation (Underfit vs Overfit)",
+          "topicTitle": "Overfitting & Cross-Validation",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/choose-depth",
+          "preview": "Three decision trees are compared with cross-validation. The numbers are only for illustration. Average accuracy --- 0.81 0.88 0.83"
+        },
+        {
+          "id": "unit-4-discriminant-three-points",
+          "slug": "discriminant-three-points",
+          "title": "Classifying Points with Linear Discriminant 2x₁ − x₂ − 1 = 0",
+          "topicTitle": "Discriminant Functions & Logistic Regression",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/discriminant-three-points",
+          "preview": "A classifier uses g(x) = 2x₁ − x₂ − 1."
+        },
+        {
+          "id": "unit-4-glucose-sigmoid",
+          "slug": "glucose-sigmoid",
+          "title": "Logistic Risk Prediction: Diabetes Probability from Glucose",
+          "topicTitle": "Discriminant Functions & Logistic Regression",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/glucose-sigmoid",
+          "preview": "A model predicts diabetes with z = 0.05 × glucose − 6. Then find the loss for the patient with 140, if the patient is diabetic and if not. The nu"
+        },
+        {
+          "id": "unit-4-grid-search-count",
+          "slug": "grid-search-count",
+          "title": "Counting Total Model Fits in Grid Search + K-Fold CV",
+          "topicTitle": "Hyperparameter Tuning",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/grid-search-count",
+          "preview": "A grid search tries the depths 3, 5 and 7, and the learning rates 0.01 and 0.1. It uses 5-fold cross-validation. The table shows the validation a"
+        },
+        {
+          "id": "unit-4-hours-gradient-descent",
+          "slug": "hours-gradient-descent",
+          "title": "Linear Regression Fitted with Gradient Descent",
+          "topicTitle": "Linear Regression & Least Squares",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/hours-gradient-descent",
+          "preview": "Start with w₀ = w₁ = 0 and use α = 0.05. Do the first step."
+        },
+        {
+          "id": "unit-4-hours-least-squares",
+          "slug": "hours-least-squares",
+          "title": "Simple Linear Regression via Ordinary Least Squares (Hours vs Marks)",
+          "topicTitle": "Linear Regression & Least Squares",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/hours-least-squares",
+          "preview": "The table shows the hours studied by five students and their marks. Predict the marks for 6 hours of study. 1 3 5 --- --- --- 42 50 70 |"
+        },
+        {
+          "id": "unit-4-house-normal-equation",
+          "slug": "house-normal-equation",
+          "title": "Multiple Linear Regression via Normal Equation (House Price)",
+          "topicTitle": "Linear Regression & Least Squares",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/house-normal-equation",
+          "preview": "Then predict the price of a house of 2,500 sq. ft. with 3 bedrooms. Bedrooms x₂ --- 1 1 2 2 3"
+        },
+        {
+          "id": "unit-4-kfold-084",
+          "slug": "kfold-084",
+          "title": "5-Fold Cross-Validation Mean and Standard Deviation",
+          "topicTitle": "Overfitting & Cross-Validation",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/kfold-084",
+          "preview": "The accuracies in five rounds of 5-fold cross-validation are 0.82, 0.85, 0.80, 0.88 and 0.85."
+        },
+        {
+          "id": "unit-4-kfold-82",
+          "slug": "kfold-82",
+          "title": "5-Fold Cross-Validation Mean Accuracy & Spread",
+          "topicTitle": "Overfitting & Cross-Validation",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/kfold-82",
+          "preview": "In 5-fold cross-validation, the accuracies are 80%, 85%, 90%, 75% and 80%."
+        },
+        {
+          "id": "unit-4-laplace",
+          "slug": "laplace",
+          "title": "Laplace (Add-One) Smoothing for Zero-Frequency Features",
+          "topicTitle": "Naive Bayes",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/laplace",
+          "preview": "In the play tennis data, Outlook is never Overcast on a No day."
+        },
+        {
+          "id": "unit-4-node-impurity",
+          "slug": "node-impurity",
+          "title": "Computing Node Entropy and Gini Impurity (6 Yes, 2 No)",
+          "topicTitle": "Decision Trees",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/node-impurity",
+          "preview": "A node has 6 Yes samples and 2 No samples."
+        },
+        {
+          "id": "unit-4-one-patient",
+          "slug": "one-patient",
+          "title": "Linear Feature Attribution & SHAP-Style Contribution Analysis",
+          "topicTitle": "Interpretability",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/one-patient",
+          "preview": "A linear model of the risk of diabetes is z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age. The average patient has glucose 120, BMI 30 and age "
+        },
+        {
+          "id": "unit-4-oob-share",
+          "slug": "oob-share",
+          "title": "Deriving the 36.8% Out-of-Bag (OOB) Sample Fraction (1/e)",
+          "topicTitle": "Random Forests",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/oob-share",
+          "preview": "What share of the rows does a bootstrap sample leave out, on average?"
+        },
+        {
+          "id": "unit-4-play-tennis-bayes",
+          "slug": "play-tennis-bayes",
+          "title": "Naive Bayes Classification on the 14-Day Play Tennis Dataset",
+          "topicTitle": "Naive Bayes",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/play-tennis-bayes",
+          "preview": "The table shows 14 days, and if a person played tennis on each day. Today is sunny and cool, with high humidity and strong wind. Outlook Humidity"
+        },
+        {
+          "id": "unit-4-ridge-lasso-slope",
+          "slug": "ridge-lasso-slope",
+          "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+          "topicTitle": "Regularisation: Ridge & Lasso",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/ridge-lasso-slope",
+          "preview": "For the experience and salary data, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10."
+        },
+        {
+          "id": "unit-4-salary-least-squares",
+          "slug": "salary-least-squares",
+          "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+          "topicTitle": "Linear Regression & Least Squares",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/salary-least-squares",
+          "preview": "The table shows the years of experience (x) and the salary (y, in lakh rupees per year) of five people. 1 3 5 --- --- --- 2 5 5 |"
+        },
+        {
+          "id": "unit-4-salary-normal-equation",
+          "slug": "salary-normal-equation",
+          "title": "Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+          "topicTitle": "Linear Regression & Least Squares",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/salary-normal-equation",
+          "preview": "This time, use the normal equation w = (XᵀX)⁻¹Xᵀy."
+        },
+        {
+          "id": "unit-4-softmax",
+          "slug": "softmax",
+          "title": "Multi-Class Softmax Probabilities from Raw Logits",
+          "topicTitle": "Discriminant Functions & Logistic Regression",
+          "difficulty": "beginner",
+          "path": "/problems/unit-04/softmax",
+          "preview": "The scores for cat, dog and cow are 2, 1 and 0."
+        },
+        {
+          "id": "unit-4-spam-200",
+          "slug": "spam-200",
+          "title": "Complete 5-Metric Classification Audit on 200 Emails",
+          "topicTitle": "Evaluation Metrics",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/spam-200",
+          "preview": "We test a spam filter on 200 emails. 60 are spam and 140 are normal. Predicted spam Total --- --- TP = 40 60 Actual normal TN = 130"
+        },
+        {
+          "id": "unit-4-study-sigmoid",
+          "slug": "study-sigmoid",
+          "title": "Logistic Regression Sigmoid Probability & Cross-Entropy Loss",
+          "topicTitle": "Discriminant Functions & Logistic Regression",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/study-sigmoid",
+          "preview": "A model predicts if a student passes: z = 1.5 × hours − 6."
+        },
+        {
+          "id": "unit-4-svm-two-points",
+          "slug": "svm-two-points",
+          "title": "Maximum-Margin SVM Hyperplane from Two Support Vectors",
+          "topicTitle": "Support Vector Machines",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/svm-two-points",
+          "preview": "There are two support vectors: (3, 3) in class +1 and (1, 1) in class −1. Then classify (4, 2) and (4, 1)."
+        },
+        {
+          "id": "unit-4-tennis-branches",
+          "slug": "tennis-branches",
+          "title": "Completing Subtree Splits & Prediction on Play Tennis",
+          "topicTitle": "Decision Trees",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/tennis-branches",
+          "preview": "Outlook is the root of the play tennis tree."
+        },
+        {
+          "id": "unit-4-tennis-gini",
+          "slug": "tennis-gini",
+          "title": "Gini Impurity Reduction for Outlook Split (Play Tennis)",
+          "topicTitle": "Decision Trees",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-04/tennis-gini",
+          "preview": "In the play tennis data, how much does a split on Outlook reduce the Gini index?"
+        },
+        {
+          "id": "unit-4-tennis-root",
+          "slug": "tennis-root",
+          "title": "Information Gain Root-Split Selection (Play Tennis)",
+          "topicTitle": "Decision Trees",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-04/tennis-root",
+          "preview": "The play tennis data has 14 days: 9 Yes and 5 No. The naive Bayes (Unit 04) page shows the table."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "ols-slope",
+          "unit": 4,
+          "topic": "Linear Regression",
+          "concept": "Ordinary Least Squares (1D)",
+          "category": "Linear Models & SVM",
+          "name": "Closed-Form Least Squares Line",
+          "latex": "w_1 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}, \\qquad w_0 = \\bar{y} - w_1\\bar{x}",
+          "plainText": "w1 = sum((x_i - x_bar)(y_i - y_bar)) / sum((x_i - x_bar)²); w0 = y_bar - w1*x_bar",
+          "variables": [
+            {
+              "symbol": "\\bar{x}, \\bar{y}",
+              "definition": "Sample means of input x and target y"
+            }
+          ],
+          "meaning": "Unique global minimizer of SSE for single-variable linear regression.",
+          "whenToUse": "Fitting a straight line by hand from an (x, y) data table.",
+          "quickExample": "Σ(x−x̄)(y−ȳ) = 74, Σ(x−x̄)² = 10 ⇒ w₁ = 7.4, w₀ = 56 − 7.4(3) = 33.8.",
+          "relatedProblems": [
+            "unit-4-hours-least-squares",
+            "unit-4-salary-least-squares"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-hours-least-squares",
+              "title": "Simple Linear Regression via Ordinary Least Squares (Hours vs Marks)",
+              "path": "/problems/unit-04/hours-least-squares",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-salary-least-squares",
+              "title": "Least Squares Regression & Prediction (Experience vs Salary)",
+              "path": "/problems/unit-04/salary-least-squares",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "normal-eq",
+          "unit": 4,
+          "topic": "Linear Regression",
+          "concept": "Matrix Least Squares",
+          "category": "Linear Models & SVM",
+          "name": "Normal Equation",
+          "latex": "\\mathbf{w} = (\\mathbf{X}^T \\mathbf{X})^{-1} \\mathbf{X}^T \\mathbf{y}",
+          "plainText": "w = (X^T X)^(-1) X^T y",
+          "variables": [
+            {
+              "symbol": "\\mathbf{X}",
+              "definition": "n × (d+1) design matrix with leading column of 1s"
+            },
+            {
+              "symbol": "\\mathbf{y}",
+              "definition": "n × 1 target vector"
+            }
+          ],
+          "meaning": "Closed-form multi-feature least-squares weight vector requiring O(d³) matrix inversion.",
+          "whenToUse": "Solving 1D or multi-feature linear regression in matrix form.",
+          "quickExample": "For 2-feature house prices (size, rooms), XᵀX is 3×3 and yields [w₀, w₁, w₂]ᵀ directly.",
+          "relatedProblems": [
+            "unit-4-salary-normal-equation",
+            "unit-4-house-normal-equation"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-salary-normal-equation",
+              "title": "Normal Equation Matrix Solution w = (XᵀX)⁻¹Xᵀy (2 Parameters)",
+              "path": "/problems/unit-04/salary-normal-equation",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-house-normal-equation",
+              "title": "Multiple Linear Regression via Normal Equation (House Price)",
+              "path": "/problems/unit-04/house-normal-equation",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "ridge-cost",
+          "unit": 4,
+          "topic": "Regularisation",
+          "concept": "L2 Regularisation",
+          "category": "Linear Models & SVM",
+          "name": "Ridge Regression (L2) Objective & Closed Form",
+          "latex": "J_{\\text{Ridge}}(\\mathbf{w}) = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2 + \\lambda \\sum_{j=1}^{d} w_j^2, \\qquad \\mathbf{w} = (\\mathbf{X}^T\\mathbf{X} + \\lambda \\mathbf{I})^{-1}\\mathbf{X}^T\\mathbf{y}",
+          "plainText": "J_Ridge(w) = sum(y_i - y_hat_i)² + lambda * sum(w_j²)",
+          "variables": [
+            {
+              "symbol": "\\lambda \\ge 0",
+              "definition": "Regularisation strength shrinking slopes smoothly toward 0"
+            }
+          ],
+          "meaning": "Shrinks all slopes proportionally without setting them to exact zero and guarantees invertibility even under collinearity.",
+          "whenToUse": "Stabilizing regression weights when features are correlated or noisy.",
+          "quickExample": "Centered 1D: w = S_xy / (S_xx + λ) = 6 / (10 + 2) = 0.50.",
+          "relatedProblems": [
+            "unit-4-ridge-lasso-slope"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-ridge-lasso-slope",
+              "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+              "path": "/problems/unit-04/ridge-lasso-slope",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "lasso-cost",
+          "unit": 4,
+          "topic": "Regularisation",
+          "concept": "L1 Regularisation",
+          "category": "Linear Models & SVM",
+          "name": "Lasso Regression (L1) Objective",
+          "latex": "J_{\\text{Lasso}}(\\mathbf{w}) = \\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2 + \\lambda \\sum_{j=1}^{d} \\lvert w_j \\rvert",
+          "plainText": "J_Lasso(w) = sum(y_i - y_hat_i)² + lambda * sum(|w_j|)",
+          "variables": [
+            {
+              "symbol": "\\lvert w_j \\rvert",
+              "definition": "Absolute magnitude penalty producing sparse zero weights"
+            }
+          ],
+          "meaning": "Performs built-in feature selection by snapping weak weights cleanly to exact zero when λ is large enough.",
+          "whenToUse": "High-dimensional problems where only a subset of features truly matter.",
+          "quickExample": "When S_xy = 6 and λ = 12, soft-thresholding yields w_lasso = max(0, 6 − 6)/10 = 0.",
+          "relatedProblems": [
+            "unit-4-ridge-lasso-slope"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-ridge-lasso-slope",
+              "title": "Comparing Ridge (L2) vs Lasso (L1) Slope Shrinkage Across λ",
+              "path": "/problems/unit-04/ridge-lasso-slope",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "sigmoid",
+          "unit": 4,
+          "topic": "Logistic Regression",
+          "concept": "Probability Mapping",
+          "category": "Linear Models & SVM",
+          "name": "Logistic Sigmoid Function",
+          "latex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\qquad z = \\mathbf{w}^T\\mathbf{x} + b",
+          "plainText": "sigma(z) = 1 / (1 + exp(-z))",
+          "variables": [
+            {
+              "symbol": "z",
+              "definition": "Log-odds linear score"
+            },
+            {
+              "symbol": "\\sigma(z) \\in (0, 1)",
+              "definition": "Predicted probability P(y = 1 | x)"
+            }
+          ],
+          "meaning": "Squashes any real-valued score cleanly into a valid probability centered at σ(0) = 0.5.",
+          "whenToUse": "Binary logistic probability calculations.",
+          "quickExample": "z = 1.5(5) − 6 = 1.5 ⇒ σ(1.5) = 1/(1 + e⁻¹·⁵) ≈ 0.818.",
+          "relatedProblems": [
+            "unit-4-study-sigmoid",
+            "unit-4-glucose-sigmoid"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-study-sigmoid",
+              "title": "Logistic Regression Sigmoid Probability & Cross-Entropy Loss",
+              "path": "/problems/unit-04/study-sigmoid",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-glucose-sigmoid",
+              "title": "Logistic Risk Prediction: Diabetes Probability from Glucose",
+              "path": "/problems/unit-04/glucose-sigmoid",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "softmax",
+          "unit": 4,
+          "topic": "Logistic Regression",
+          "concept": "Multi-Class Probabilities",
+          "category": "Linear Models & SVM",
+          "name": "Softmax Function",
+          "latex": "P(y = i \\mid \\mathbf{x}) = \\frac{e^{z_i}}{\\sum_{k=1}^{K} e^{z_k}}",
+          "plainText": "P(y = i | x) = exp(z_i) / sum_k exp(z_k)",
+          "variables": [
+            {
+              "symbol": "z_i",
+              "definition": "Raw linear logit for class i"
+            },
+            {
+              "symbol": "K",
+              "definition": "Total number of mutually exclusive classes"
+            }
+          ],
+          "meaning": "Converts K arbitrary real scores into positive class probabilities summing to 1.",
+          "whenToUse": "Multi-class logistic regression and neural network classification heads.",
+          "quickExample": "Scores [2, 1, 0] → e²=7.39, e¹=2.72, e⁰=1.00 (sum 11.11) ⇒ [0.665, 0.245, 0.090].",
+          "relatedProblems": [
+            "unit-4-softmax"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-softmax",
+              "title": "Multi-Class Softmax Probabilities from Raw Logits",
+              "path": "/problems/unit-04/softmax",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "laplace-smooth",
+          "unit": 4,
+          "topic": "Naive Bayes",
+          "concept": "Zero-Frequency Fix",
+          "category": "Probability & Bayes",
+          "name": "Laplace (Add-One) Smoothing",
+          "latex": "P(x_j \\mid y) = \\frac{\\text{count}(x_j, y) + 1}{\\text{count}(y) + V_j}",
+          "plainText": "P(x_j | y) = (count(x_j, y) + 1) / (count(y) + V_j)",
+          "variables": [
+            {
+              "symbol": "V_j",
+              "definition": "Number of distinct possible values of feature j"
+            }
+          ],
+          "meaning": "Prevents a single zero count from collapsing an entire Naive Bayes product to 0 while preserving ∑ P = 1.",
+          "whenToUse": "Whenever an observed feature value never appeared with class y in training.",
+          "quickExample": "Overcast count = 0 in 5 No days, V = 3 outlooks ⇒ (0+1)/(5+3) = 1/8 = 0.125.",
+          "relatedProblems": [
+            "unit-4-laplace",
+            "unit-4-play-tennis-bayes"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-laplace",
+              "title": "Laplace (Add-One) Smoothing for Zero-Frequency Features",
+              "path": "/problems/unit-04/laplace",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-play-tennis-bayes",
+              "title": "Naive Bayes Classification on the 14-Day Play Tennis Dataset",
+              "path": "/problems/unit-04/play-tennis-bayes",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "svm-margin",
+          "unit": 4,
+          "topic": "Support Vector Machines",
+          "concept": "Geometric Margin",
+          "category": "Linear Models & SVM",
+          "name": "SVM Maximum Margin Width",
+          "latex": "\\text{Margin} = \\frac{2}{\\lVert \\mathbf{w} \\rVert} = \\frac{2}{\\sqrt{\\sum_{j=1}^{d} w_j^2}}",
+          "plainText": "Margin = 2 / ||w||",
+          "variables": [
+            {
+              "symbol": "\\lVert \\mathbf{w} \\rVert",
+              "definition": "Euclidean norm of canonical hyperplane weight vector (with yᵢ(wᵀxᵢ+b) = 1 on support vectors)"
+            }
+          ],
+          "meaning": "Total perpendicular separation between the +1 and −1 support-vector gutters; maximizing margin minimizes ‖w‖.",
+          "whenToUse": "Computing exact margin once canonical (w, b) is found.",
+          "quickExample": "Support vectors (3,3) and (1,1) give w = (0.5, 0.5), ‖w‖ = 1/√2 ⇒ Margin = 2√2 ≈ 2.83.",
+          "relatedProblems": [
+            "unit-4-svm-two-points"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-svm-two-points",
+              "title": "Maximum-Margin SVM Hyperplane from Two Support Vectors",
+              "path": "/problems/unit-04/svm-two-points",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "entropy",
+          "unit": 4,
+          "topic": "Decision Trees",
+          "concept": "Shannon Impurity",
+          "category": "Trees & Ensembles",
+          "name": "Shannon Entropy",
+          "latex": "H(S) = -\\sum_{i=1}^{c} p_i \\log_2(p_i)",
+          "plainText": "H(S) = -sum_i p_i * log2(p_i)",
+          "variables": [
+            {
+              "symbol": "p_i",
+              "definition": "Proportion of examples in node S belonging to class i (0 log₂ 0 := 0)"
+            }
+          ],
+          "meaning": "Measures expected bits of class uncertainty: 0 when pure, 1 bit for 50/50 binary split.",
+          "whenToUse": "ID3 / C4.5 decision-tree node impurity and Information Gain calculations.",
+          "quickExample": "6 Yes, 2 No ⇒ −(0.75 log₂ 0.75 + 0.25 log₂ 0.25) = 0.811 bits.",
+          "relatedProblems": [
+            "unit-4-node-impurity",
+            "unit-4-tennis-root",
+            "unit-4-tennis-branches"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-node-impurity",
+              "title": "Computing Node Entropy and Gini Impurity (6 Yes, 2 No)",
+              "path": "/problems/unit-04/node-impurity",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-tennis-root",
+              "title": "Information Gain Root-Split Selection (Play Tennis)",
+              "path": "/problems/unit-04/tennis-root",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-tennis-branches",
+              "title": "Completing Subtree Splits & Prediction on Play Tennis",
+              "path": "/problems/unit-04/tennis-branches",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "info-gain",
+          "unit": 4,
+          "topic": "Decision Trees",
+          "concept": "Split Criterion",
+          "category": "Trees & Ensembles",
+          "name": "Information Gain",
+          "latex": "\\text{Gain}(S, A) = H(S) - \\sum_{v \\in \\text{Values}(A)} \\frac{\\lvert S_v \\rvert}{\\lvert S \\rvert}\\, H(S_v)",
+          "plainText": "Gain(S, A) = H(S) - sum_v (|S_v| / |S|) * H(S_v)",
+          "variables": [
+            {
+              "symbol": "S_v",
+              "definition": "Subset of samples in S where attribute A equals value v"
+            }
+          ],
+          "meaning": "Expected reduction in entropy achieved by splitting node S on feature A; pick the feature with maximum Gain.",
+          "whenToUse": "Selecting root and internal split features in decision tree construction.",
+          "quickExample": "Play Tennis root: Gain(Outlook) = 0.246 beats Humidity (0.152), Wind (0.048), Temp (0.029).",
+          "relatedProblems": [
+            "unit-4-tennis-root",
+            "unit-4-tennis-branches"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-tennis-root",
+              "title": "Information Gain Root-Split Selection (Play Tennis)",
+              "path": "/problems/unit-04/tennis-root",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-tennis-branches",
+              "title": "Completing Subtree Splits & Prediction on Play Tennis",
+              "path": "/problems/unit-04/tennis-branches",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "oob-fraction",
+          "unit": 4,
+          "topic": "Random Forests",
+          "concept": "Bootstrap Probability",
+          "category": "Trees & Ensembles",
+          "name": "Out-of-Bag (OOB) Sample Fraction",
+          "latex": "P(\\text{row omitted}) = \\left(1 - \\frac{1}{n}\\right)^n \\xrightarrow{n \\to \\infty} \\frac{1}{e} \\approx 0.368",
+          "plainText": "P(OOB) = (1 - 1/n)^n -> 1/e ≈ 36.8%",
+          "variables": [
+            {
+              "symbol": "n",
+              "definition": "Number of training rows sampled with replacement"
+            }
+          ],
+          "meaning": "Roughly 36.8% of training rows are excluded from each bootstrap tree, providing a free validation set.",
+          "whenToUse": "Deriving OOB share in bagging and Random Forest questions.",
+          "quickExample": "For n = 5: (4/5)⁵ = 0.3277 (32.8%); for n = 1000: 0.3677 (36.8%).",
+          "relatedProblems": [
+            "unit-4-oob-share",
+            "unit-4-bootstrap",
+            "unit-5-bootstrap-six"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-4-oob-share",
+              "title": "Deriving the 36.8% Out-of-Bag (OOB) Sample Fraction (1/e)",
+              "path": "/problems/unit-04/oob-share",
+              "unit": 4
+            },
+            {
+              "id": "unit-4-bootstrap",
+              "title": "Generating Bootstrap Resamples with Replacement",
+              "path": "/problems/unit-04/bootstrap",
+              "unit": 4
+            },
+            {
+              "id": "unit-5-bootstrap-six",
+              "title": "Bootstrap Sampling: Repeated vs Out-of-Bag Rows (6 Examples)",
+              "path": "/problems/unit-05/bootstrap-six",
+              "unit": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "slug": "unit-05",
+      "title": "Ensembles & Unsupervised Learning",
+      "oneMinuteSummary": "Ensembles harness diversity: averaging L independent models cuts variance by 1/L (Bagging/Random Forest); sequential AdaBoost computes weighted error ε, β = ε/(1−ε), vote = ln(1/β), boosts misclassified weights so correct and wrong totals each renormalize to 0.50, and cuts bias; Stacking trains a meta-model on out-of-fold base predictions. Unsupervised K-Means alternates nearest-centroid assignment and mean update to minimize WCSS (pick K via Elbow or Silhouette (b−a)/max(a,b)). KNN predicts by K-nearest Euclidean/Manhattan/Hamming neighbours. GMM/EM replaces K-Means hard assignments with soft Gaussian responsibilities γₙₖ (E-step) and weighted parameter updates (M-step).",
+      "frequentlyTested": [
+        "Majority-vote accuracy of 3 independent classifiers & variance reduction σ²/L",
+        "Sum, Median, Min, Max, Product, and Weighted combining rules",
+        "AdaBoost Round-1 weight update, β, vote ln(1/β), and 3-round stump ensemble",
+        "1D/2D K-Means centroid convergence, WCSS, Elbow selection, and Silhouette score",
+        "KNN distance metrics & classification sensitivity to K = 1, 3, 5",
+        "1D Gaussian Mixture E-step responsibilities γₙₖ and M-step μₖ, πₖ updates"
+      ],
+      "shortMethods": [
+        {
+          "name": "AdaBoost Round Update",
+          "steps": [
+            "Sum weights of misclassified points → ε.",
+            "Compute β = ε/(1−ε) and vote = ln(1/β).",
+            "Multiply CORRECT weights by β, keep WRONG weights unchanged.",
+            "Normalize by total Z (= 2ε); verify correct sum = 0.5 and wrong sum = 0.5!"
+          ]
+        },
+        {
+          "name": "GMM EM One Iteration",
+          "steps": [
+            "E-step: compute πₖ·N(xₙ|μₖ,σₖ²) for every point & cluster; normalize each row to γₙₖ (sum=1).",
+            "M-step: sum each column → Nₖ; μₖ = (1/Nₖ)∑γₙₖxₙ; πₖ = Nₖ/N."
+          ]
+        }
+      ],
+      "comparisonTitle": "Ensembles & Clustering Master Comparison",
+      "comparisonHeaders": [
+        "Family",
+        "Method",
+        "Primary Effect / Assignment",
+        "Key Hyperparameter",
+        "Core Formula"
+      ],
+      "comparisonRows": [
+        [
+          "Ensemble",
+          "Bagging / RF",
+          "Parallel; reduces Variance",
+          "B trees, m features",
+          "Var = σ²/L (independent)"
+        ],
+        [
+          "Ensemble",
+          "AdaBoost",
+          "Sequential; reduces Bias",
+          "T rounds / stumps",
+          "β = ε/(1−ε), vote = ln(1/β)"
+        ],
+        [
+          "Ensemble",
+          "Stacking",
+          "Meta-learner on base preds",
+          "Meta-model + OOF CV",
+          "x_meta = [h₁(x), …, h_L(x)]"
+        ],
+        [
+          "Clustering",
+          "K-Means",
+          "Hard spherical assignment",
+          "K (Elbow / Silhouette)",
+          "min ∑‖x − μₖ‖²"
+        ],
+        [
+          "Clustering",
+          "GMM + EM",
+          "Soft elliptical probabilities",
+          "K components",
+          "γₙₖ = πₖNₖ / ∑πⱼNⱼ"
+        ]
+      ],
+      "commonMistakes": [
+        "Multiplying misclassified weights by β < 1 in AdaBoost (it's the CORRECT ones that shrink by β!).",
+        "Including point i itself in intra-cluster average a(i) when computing Silhouette score.",
+        "Dividing by N instead of Nₖ = ∑γₙₖ when computing updated cluster mean μₖ in EM's M-step.",
+        "Running KNN without feature scaling or using even K on binary data (risks ties)."
+      ],
+      "quickNumeric": {
+        "prompt": "Quick check: 3 independent learners each 70% accurate. Majority-vote accuracy?",
+        "answer": "0.7³ + 3(0.7²)(0.3) = 0.343 + 0.441 = 0.784 (78.4%)."
+      },
+      "formulaIds": [
+        "ensemble-var",
+        "majority-three",
+        "adaboost-vote",
+        "adaboost-reweight",
+        "kmeans-wcss",
+        "silhouette",
+        "distance-metrics",
+        "em-estep",
+        "em-mstep"
+      ],
+      "diagramKind": "kmeans-plot",
+      "accent": "#703468",
+      "tint": "#efe1ed",
+      "badge": "Ensembles & Clustering",
+      "totalProblems": 19,
+      "importantProblems": [
+        {
+          "id": "unit-5-adaboost-first-update",
+          "slug": "adaboost-first-update",
+          "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+          "topicTitle": "Boosting",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/adaboost-first-update",
+          "preview": "There are 10 training examples, so each one starts with the weight 0.1. The first learner classifies 3 of them wrongly."
+        },
+        {
+          "id": "unit-5-adaboost-three-rounds",
+          "slug": "adaboost-three-rounds",
+          "title": "Three Complete Rounds of AdaBoost with Decision Stumps",
+          "topicTitle": "Boosting",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/adaboost-three-rounds",
+          "preview": "There are ten examples, x = 0 to 9, in two classes. No single split can separate them. Run three rounds of AdaBoost with decision stumps. Then fi"
+        },
+        {
+          "id": "unit-5-classify-3-3",
+          "slug": "classify-3-3",
+          "title": "KNN Classification Sensitivity to K = 3 vs K = 5",
+          "topicTitle": "K-Nearest Neighbours",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-05/classify-3-3",
+          "preview": "The training points are (2, 3) in class A, (4, 4) in class B, (3, 5) in class A, (6, 3) in class B and (6, 7) in class B."
+        },
+        {
+          "id": "unit-5-classify-4-4",
+          "slug": "classify-4-4",
+          "title": "2D KNN Classification for K = 1, K = 3, and K = 5",
+          "topicTitle": "K-Nearest Neighbours",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-05/classify-4-4",
+          "preview": "Category A has the points (1, 2), (2, 3), (3, 1) and (3, 3). Category B has the points (5, 4), (6, 6), (7, 7) and (8, 6)."
+        },
+        {
+          "id": "unit-5-combining-rules",
+          "slug": "combining-rules",
+          "title": "Combining Classifier Scores: Sum, Median, Min, Max, Product & Weighted",
+          "topicTitle": "Ensemble Learning",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/combining-rules",
+          "preview": "Three learners give their outputs for three classes. Combine them with the sum, median, minimum, maximum and product rules. Then use a weighted s"
+        },
+        {
+          "id": "unit-5-distances",
+          "slug": "distances",
+          "title": "Euclidean, Manhattan and Hamming Distance Metrics",
+          "topicTitle": "K-Nearest Neighbours",
+          "difficulty": "beginner",
+          "path": "/problems/unit-05/distances",
+          "preview": "1. 2."
+        },
+        {
+          "id": "unit-5-elbow-seven",
+          "slug": "elbow-seven",
+          "title": "WCSS Elbow Method Analysis on 7 2D Points",
+          "topicTitle": "K-Means Clustering",
+          "difficulty": "beginner",
+          "path": "/problems/unit-05/elbow-seven",
+          "preview": "For the seven points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5), the table shows the smallest WCSS for each K. 1 3 5 ---"
+        },
+        {
+          "id": "unit-5-em-1235",
+          "slug": "em-1235",
+          "title": "EM Algorithm on Two 1D Gaussians (Data: 1, 2, 3, 5)",
+          "topicTitle": "Gaussian Mixture Models & EM",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/em-1235",
+          "preview": "The data points are 1, 2, 3 and 5. Start with the means μ₁ = 1 and μ₂ = 5, both variances equal to 1, and both mixing coefficients equal to 0.5. "
+        },
+        {
+          "id": "unit-5-em-345",
+          "slug": "em-345",
+          "title": "1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5)",
+          "topicTitle": "Gaussian Mixture Models & EM",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/em-345",
+          "preview": "The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5. Do the E-step. Then find th"
+        },
+        {
+          "id": "unit-5-majority-of-three",
+          "slug": "majority-of-three",
+          "title": "Condorcet Ensemble Gain: Majority Vote of 3 Independent Learners",
+          "topicTitle": "Ensemble Learning",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-05/majority-of-three",
+          "preview": "Three independent classifiers are each correct with probability 0.7."
+        },
+        {
+          "id": "unit-5-seven-points",
+          "slug": "seven-points",
+          "title": "2D K-Means Clustering Until Centroid Convergence (7 Points)",
+          "topicTitle": "K-Means Clustering",
+          "difficulty": "exam-level",
+          "path": "/problems/unit-05/seven-points",
+          "preview": "The starting centroids are C₁ = (1, 1) and C₂ = (5, 7)."
+        },
+        {
+          "id": "unit-5-silhouette",
+          "slug": "silhouette",
+          "title": "Computing Silhouette Score s(i) = (b − a) / max(a, b)",
+          "topicTitle": "K-Means Clustering",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-05/silhouette",
+          "preview": "The clusters are 2, 3, 4 and 10, 11, 12."
+        },
+        {
+          "id": "unit-5-six-numbers",
+          "slug": "six-numbers",
+          "title": "1D K-Means Clustering & Final WCSS on Six Numbers",
+          "topicTitle": "K-Means Clustering",
+          "difficulty": "beginner",
+          "path": "/problems/unit-05/six-numbers",
+          "preview": "The starting centroids are 2 and 3."
+        },
+        {
+          "id": "unit-5-stacking-row",
+          "slug": "stacking-row",
+          "title": "Stacking Meta-Learner Training Row Construction",
+          "topicTitle": "Ensemble Learning",
+          "difficulty": "beginner",
+          "path": "/problems/unit-05/stacking-row",
+          "preview": "The base models are a decision tree, an SVM and KNN. For one training example, they predict 1, 0 and 1. The true class is 1."
+        },
+        {
+          "id": "unit-5-variance-of-average",
+          "slug": "variance-of-average",
+          "title": "Variance Reduction of Averaging L Independent Learners",
+          "topicTitle": "Ensemble Learning",
+          "difficulty": "beginner",
+          "path": "/problems/unit-05/variance-of-average",
+          "preview": "Each learner has a variance of 0.04. We take the average of 10 independent learners."
+        },
+        {
+          "id": "unit-5-vote-sizes",
+          "slug": "vote-sizes",
+          "title": "AdaBoost Learner Weight α / ln(1/β) Across Error Rates",
+          "topicTitle": "Boosting",
+          "difficulty": "intermediate",
+          "path": "/problems/unit-05/vote-sizes",
+          "preview": "Four learners have the errors 0.1, 0.3, 0.4 and 0.5."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "ensemble-var",
+          "unit": 5,
+          "topic": "Ensemble Learning",
+          "concept": "Independent Averaging",
+          "category": "Trees & Ensembles",
+          "name": "Variance of L Independent Learners",
+          "latex": "\\mathbb{E}[\\bar{y}] = \\mathbb{E}[d_j], \\qquad \\mathrm{Var}(\\bar{y}) = \\frac{1}{L}\\,\\mathrm{Var}(d_j)",
+          "plainText": "Var(average of L independent learners) = Var(d_j) / L",
+          "variables": [
+            {
+              "symbol": "L",
+              "definition": "Number of independent base models averaged"
+            },
+            {
+              "symbol": "\\mathrm{Var}(d_j)",
+              "definition": "Individual learner prediction variance"
+            }
+          ],
+          "meaning": "Averaging L independent identically distributed predictors preserves bias while dividing variance by L.",
+          "whenToUse": "Quantifying bagging and Random Forest variance reduction.",
+          "quickExample": "10 independent learners with variance 0.04 each ⇒ ensemble variance = 0.04/10 = 0.004.",
+          "relatedProblems": [
+            "unit-5-variance-of-average",
+            "unit-4-loan-votes"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-variance-of-average",
+              "title": "Variance Reduction of Averaging L Independent Learners",
+              "path": "/problems/unit-05/variance-of-average",
+              "unit": 5
+            },
+            {
+              "id": "unit-4-loan-votes",
+              "title": "Random Forest Majority Voting & Regression Averaging (Loan)",
+              "path": "/problems/unit-04/loan-votes",
+              "unit": 4
+            }
+          ]
+        },
+        {
+          "id": "majority-three",
+          "unit": 5,
+          "topic": "Ensemble Learning",
+          "concept": "Condorcet Majority Voting",
+          "category": "Trees & Ensembles",
+          "name": "Majority Vote Accuracy of 3 Independent Classifiers",
+          "latex": "P(\\text{majority right}) = p^3 + \\binom{3}{2}\\,p^2(1 - p) = 3p^2 - 2p^3",
+          "plainText": "P(majority of 3 right) = p³ + 3 * p² * (1 - p)",
+          "variables": [
+            {
+              "symbol": "p",
+              "definition": "Individual accuracy of each independent classifier"
+            }
+          ],
+          "meaning": "Whenever p > 0.5, majority voting strictly improves accuracy (e.g., 0.70 → 0.784).",
+          "whenToUse": "Ensemble voting probability calculations.",
+          "quickExample": "p = 0.7: 0.343 + 3(0.49)(0.3) = 0.343 + 0.441 = 0.784 (78.4%).",
+          "relatedProblems": [
+            "unit-5-majority-of-three"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-majority-of-three",
+              "title": "Condorcet Ensemble Gain: Majority Vote of 3 Independent Learners",
+              "path": "/problems/unit-05/majority-of-three",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "adaboost-vote",
+          "unit": 5,
+          "topic": "Boosting",
+          "concept": "AdaBoost Learner Weight",
+          "category": "Trees & Ensembles",
+          "name": "AdaBoost Beta & Learner Vote Weight",
+          "latex": "\\varepsilon_t = \\sum_{i:\\, h_t(x_i) \\ne y_i} w_i, \\qquad \\beta_t = \\frac{\\varepsilon_t}{1 - \\varepsilon_t}, \\qquad \\text{vote}_t = \\ln\\!\\left(\\frac{1}{\\beta_t}\\right) = \\ln\\!\\left(\\frac{1 - \\varepsilon_t}{\\varepsilon_t}\\right)",
+          "plainText": "beta = eps / (1 - eps); vote = ln(1 / beta) = ln((1 - eps) / eps)",
+          "variables": [
+            {
+              "symbol": "\\varepsilon_t",
+              "definition": "Weighted training error of weak learner t (0 < ε_t < 0.5)"
+            },
+            {
+              "symbol": "\\beta_t",
+              "definition": "Error odds ratio in (0, 1)"
+            }
+          ],
+          "meaning": "Gives high-accuracy stumps large voting power and random guessers (ε = 0.5) zero voting power.",
+          "whenToUse": "Computing AdaBoost learner weights across rounds.",
+          "quickExample": "ε = 0.1 ⇒ β = 1/9, vote = ln(9) = 2.197; ε = 0.5 ⇒ β = 1, vote = 0.",
+          "relatedProblems": [
+            "unit-5-vote-sizes",
+            "unit-5-adaboost-first-update",
+            "unit-5-adaboost-three-rounds"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-vote-sizes",
+              "title": "AdaBoost Learner Weight α / ln(1/β) Across Error Rates",
+              "path": "/problems/unit-05/vote-sizes",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-adaboost-first-update",
+              "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+              "path": "/problems/unit-05/adaboost-first-update",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-adaboost-three-rounds",
+              "title": "Three Complete Rounds of AdaBoost with Decision Stumps",
+              "path": "/problems/unit-05/adaboost-three-rounds",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "adaboost-reweight",
+          "unit": 5,
+          "topic": "Boosting",
+          "concept": "AdaBoost Sample Reweighting",
+          "category": "Trees & Ensembles",
+          "name": "AdaBoost Weight Update & Renormalisation",
+          "latex": "w_i^{(t+1)} = \\frac{1}{Z_t} \\begin{cases} w_i^{(t)} \\cdot \\beta_t & \\text{if } h_t(x_i) = y_i \\text{ (correct)} \\\\ w_i^{(t)} & \\text{if } h_t(x_i) \\ne y_i \\text{ (misclassified)} \\end{cases}",
+          "plainText": "Correct weights multiply by beta; wrong weights keep w_i; divide all by Z so sum = 1",
+          "variables": [
+            {
+              "symbol": "Z_t",
+              "definition": "Normalization sum ensuring ∑ w_i^(t+1) = 1 (equals 2ε_t)"
+            }
+          ],
+          "meaning": "Focuses the next weak learner on hard misclassified examples so correct and wrong groups each carry exact total weight 0.50.",
+          "whenToUse": "Updating example weights between AdaBoost rounds.",
+          "quickExample": "10 points (w=0.1), 3 wrong (ε=0.3, β=3/7): wrong jump to 0.167, correct drop to 0.071.",
+          "relatedProblems": [
+            "unit-5-adaboost-first-update",
+            "unit-5-adaboost-three-rounds"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-adaboost-first-update",
+              "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+              "path": "/problems/unit-05/adaboost-first-update",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-adaboost-three-rounds",
+              "title": "Three Complete Rounds of AdaBoost with Decision Stumps",
+              "path": "/problems/unit-05/adaboost-three-rounds",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "kmeans-wcss",
+          "unit": 5,
+          "topic": "K-Means Clustering",
+          "concept": "Clustering Objective",
+          "category": "Clustering & Distances",
+          "name": "K-Means WCSS (Within-Cluster Sum of Squares)",
+          "latex": "E = \\text{WCSS} = \\sum_{k=1}^{K} \\sum_{x \\in C_k} \\lVert x - \\mu_k \\rVert^2, \\qquad \\mu_k = \\frac{1}{\\lvert C_k \\rvert}\\sum_{x \\in C_k} x",
+          "plainText": "WCSS = sum_{k=1..K} sum_{x in C_k} ||x - mu_k||²",
+          "variables": [
+            {
+              "symbol": "C_k",
+              "definition": "Set of points assigned to cluster k"
+            },
+            {
+              "symbol": "\\mu_k",
+              "definition": "Centroid (mean) of cluster k"
+            }
+          ],
+          "meaning": "Measures total squared compactness around centroids; strictly decreases or holds constant every K-Means round.",
+          "whenToUse": "Computing final K-Means error and interpreting Elbow curves.",
+          "quickExample": "Clusters {2,3,4} (μ=3) and {10,11,12} (μ=11) ⇒ WCSS = (1+0+1) + (1+0+1) = 4.",
+          "relatedProblems": [
+            "unit-5-six-numbers",
+            "unit-5-seven-points",
+            "unit-5-elbow-six",
+            "unit-5-elbow-seven"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-six-numbers",
+              "title": "1D K-Means Clustering & Final WCSS on Six Numbers",
+              "path": "/problems/unit-05/six-numbers",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-seven-points",
+              "title": "2D K-Means Clustering Until Centroid Convergence (7 Points)",
+              "path": "/problems/unit-05/seven-points",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-elbow-six",
+              "title": "Choosing Optimal K via the Elbow Curve (1D Dataset)",
+              "path": "/problems/unit-05/elbow-six",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-elbow-seven",
+              "title": "WCSS Elbow Method Analysis on 7 2D Points",
+              "path": "/problems/unit-05/elbow-seven",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "silhouette",
+          "unit": 5,
+          "topic": "K-Means Clustering",
+          "concept": "Cluster Quality Metric",
+          "category": "Clustering & Distances",
+          "name": "Silhouette Score",
+          "latex": "s(i) = \\frac{b(i) - a(i)}{\\max\\!\\left(a(i),\\, b(i)\\right)} \\in [-1, +1]",
+          "plainText": "s(i) = (b(i) - a(i)) / max(a(i), b(i))",
+          "variables": [
+            {
+              "symbol": "a(i)",
+              "definition": "Mean distance from point i to all OTHER points in its own cluster"
+            },
+            {
+              "symbol": "b(i)",
+              "definition": "Minimum mean distance from point i to all points in any OTHER cluster"
+            }
+          ],
+          "meaning": "Near +1 = tight & well-separated; ~0 = boundary point; < 0 = likely assigned to the wrong cluster.",
+          "whenToUse": "Evaluating clustering quality without ground-truth labels.",
+          "quickExample": "Point 4 in {2,3,4} vs {10,11,12}: a = (2+1)/2 = 1.5, b = (6+7+8)/3 = 7 ⇒ s = 5.5/7 = 0.786.",
+          "relatedProblems": [
+            "unit-5-silhouette"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-silhouette",
+              "title": "Computing Silhouette Score s(i) = (b − a) / max(a, b)",
+              "path": "/problems/unit-05/silhouette",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "distance-metrics",
+          "unit": 5,
+          "topic": "K-Nearest Neighbours",
+          "concept": "Distance Measures",
+          "category": "Clustering & Distances",
+          "name": "Euclidean, Manhattan & Hamming Distance",
+          "latex": "d_2(\\mathbf{x}, \\mathbf{y}) = \\sqrt{\\sum_{i=1}^{d}(x_i - y_i)^2}, \\quad d_1(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\lvert x_i - y_i \\rvert, \\quad d_H(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\mathbb{1}[x_i \\ne y_i]",
+          "plainText": "Euclidean = sqrt(sum (x_i-y_i)²); Manhattan = sum |x_i-y_i|; Hamming = count(x_i != y_i)",
+          "variables": [
+            {
+              "symbol": "\\mathbb{1}[x_i \\ne y_i]",
+              "definition": "Indicator equal to 1 if coordinate i differs, 0 if identical"
+            }
+          ],
+          "meaning": "Core similarity measures for KNN, K-Means, and categorical comparison.",
+          "whenToUse": "Distance calculations between numeric or categorical feature vectors.",
+          "quickExample": "Between (1, 2) and (4, 6): Euclidean = √(9+16) = 5; Manhattan = 3 + 4 = 7.",
+          "relatedProblems": [
+            "unit-5-distances",
+            "unit-5-classify-3-3",
+            "unit-5-classify-4-4",
+            "unit-5-knn-regression"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-distances",
+              "title": "Euclidean, Manhattan and Hamming Distance Metrics",
+              "path": "/problems/unit-05/distances",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-classify-3-3",
+              "title": "KNN Classification Sensitivity to K = 3 vs K = 5",
+              "path": "/problems/unit-05/classify-3-3",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-classify-4-4",
+              "title": "2D KNN Classification for K = 1, K = 3, and K = 5",
+              "path": "/problems/unit-05/classify-4-4",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-knn-regression",
+              "title": "KNN Regression Prediction by Neighbour Averaging",
+              "path": "/problems/unit-05/knn-regression",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "em-estep",
+          "unit": 5,
+          "topic": "Gaussian Mixture Models & EM",
+          "concept": "Expectation Step",
+          "category": "Clustering & Distances",
+          "name": "EM E-Step: Posterior Responsibilities",
+          "latex": "\\gamma_{nk} = \\frac{\\pi_k\\,\\mathcal{N}(\\mathbf{x}_n \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)}{\\sum_{j=1}^{K} \\pi_j\\,\\mathcal{N}(\\mathbf{x}_n \\mid \\boldsymbol{\\mu}_j, \\boldsymbol{\\Sigma}_j)}",
+          "plainText": "gamma_nk = pi_k * N(x_n | mu_k, Sigma_k) / sum_j pi_j * N(x_n | mu_j, Sigma_j)",
+          "variables": [
+            {
+              "symbol": "\\gamma_{nk} \\in [0, 1]",
+              "definition": "Soft responsibility of component k for point xₙ (∑ₖ γₙₖ = 1)"
+            }
+          ],
+          "meaning": "Applies Bayes' rule to assign each point fractional soft memberships across all K Gaussian components.",
+          "whenToUse": "First half of every EM iteration.",
+          "quickExample": "Point halfway between two equal-variance Gaussians gets γ₁ = 0.5, γ₂ = 0.5.",
+          "relatedProblems": [
+            "unit-5-em-345",
+            "unit-5-em-1235"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-em-345",
+              "title": "1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5)",
+              "path": "/problems/unit-05/em-345",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-em-1235",
+              "title": "EM Algorithm on Two 1D Gaussians (Data: 1, 2, 3, 5)",
+              "path": "/problems/unit-05/em-1235",
+              "unit": 5
+            }
+          ]
+        },
+        {
+          "id": "em-mstep",
+          "unit": 5,
+          "topic": "Gaussian Mixture Models & EM",
+          "concept": "Maximization Step",
+          "category": "Clustering & Distances",
+          "name": "EM M-Step: Parameter Updates",
+          "latex": "N_k = \\sum_{n=1}^{N} \\gamma_{nk}, \\quad \\boldsymbol{\\mu}_k = \\frac{1}{N_k}\\sum_{n=1}^{N} \\gamma_{nk}\\,\\mathbf{x}_n, \\quad \\boldsymbol{\\Sigma}_k = \\frac{1}{N_k}\\sum_{n=1}^{N} \\gamma_{nk}(\\mathbf{x}_n - \\boldsymbol{\\mu}_k)(\\mathbf{x}_n - \\boldsymbol{\\mu}_k)^T, \\quad \\pi_k = \\frac{N_k}{N}",
+          "plainText": "N_k = sum gamma_nk; mu_k = (1/N_k) sum gamma_nk * x_n; pi_k = N_k / N",
+          "variables": [
+            {
+              "symbol": "N_k",
+              "definition": "Effective number of data points owned by component k"
+            }
+          ],
+          "meaning": "Re-estimates each Gaussian's mean, variance, and prior weight using soft responsibility weights.",
+          "whenToUse": "Second half of every EM iteration.",
+          "quickExample": "If N₁ = 1.5 and Σ γₙ₁xₙ = 4.65 ⇒ updated μ₁ = 4.65 / 1.5 = 3.10.",
+          "relatedProblems": [
+            "unit-5-em-345",
+            "unit-5-em-1235"
+          ],
+          "relatedProblemLinks": [
+            {
+              "id": "unit-5-em-345",
+              "title": "1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5)",
+              "path": "/problems/unit-05/em-345",
+              "unit": 5
+            },
+            {
+              "id": "unit-5-em-1235",
+              "title": "EM Algorithm on Two 1D Gaussians (Data: 1, 2, 3, 5)",
+              "path": "/problems/unit-05/em-1235",
+              "unit": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

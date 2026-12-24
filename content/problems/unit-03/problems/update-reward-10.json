@@ -1,0 +1,272 @@
+{
+  "id": "unit-3-update-reward-10",
+  "slug": "update-reward-10",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 22,
+  "title": "Q-Learning vs SARSA Update (Large Reward R = 10)",
+  "originalTitle": "A large reward: Q(s, a) before and after",
+  "topicSlug": "reinforcement-learning",
+  "topicTitle": "Reinforcement Learning",
+  "lessonPath": "/learn/unit-3/reinforcement-learning",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute one temporal-difference backup for Q-Learning (off-policy: uses max_a' Q(s', a'))",
+      "Compute one temporal-difference backup for SARSA (on-policy: uses actual next action Q(s', a'))",
+      "Interpret the role of learning rate α and discount factor γ in balancing immediate vs future reward"
+    ],
+    "prerequisites": [
+      "Weighted averages",
+      "States, actions, and rewards"
+    ],
+    "realWorldRelevance": "Temporal-difference learning (Q-Learning, DQN, SARSA, PPO) drives robotics control, game-playing AI (AlphaZero/Atari), traffic-signal optimization, and LLM RLHF."
+  },
+  "statement": {
+    "fullMarkdown": "Suppose Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. In the next state, the best Q-value is 5. But the action chosen by the current policy has a Q-value of 3. Find the new Q(s, a) with Q-learning and with SARSA.",
+    "given": "Suppose Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. In the next state, the best Q-value is 5. But the action chosen by the current policy has a Q-value of 3.",
+    "find": "Find the new Q(s, a) with Q-learning and with SARSA.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Q-Learning (off-policy) updates action-value Q(s, a) toward the Bellman optimal target R + γ max_{a'} Q(s', a'), assuming optimal future play. SARSA (on-policy) updates toward R + γ Q(s', a') using the action a' actually selected by the agent's current exploratory policy.",
+    "terminology": [
+      {
+        "term": "TD Target",
+        "meaning": "Observed reward R plus discounted estimated future value: R + γ max Q(s', a') for Q-Learning."
+      },
+      {
+        "term": "TD Error (δ)",
+        "meaning": "Difference between TD Target and old estimate Q(s, a)."
+      },
+      {
+        "term": "Learning Rate (α ∈ (0, 1])",
+        "meaning": "Step size determining how much new information overrides the old Q-value."
+      },
+      {
+        "term": "Discount Factor (γ ∈ [0, 1))",
+        "meaning": "How strongly future rewards are valued relative to immediate rewards."
+      }
+    ],
+    "intuition": "Q-Learning learns the value of the bravest optimal path even while wandering carefully; SARSA learns the value of the path it ACTUALLY walks (so near a cliff, SARSA stays safely back from the edge!).",
+    "howItWorks": "1) Compute TD Target = R + γ · V_next (where V_next = max Q for Q-Learning, or chosen Q(s', a') for SARSA). 2) Compute TD Error = Target − Q_old. 3) New Q = Q_old + α · (TD Error).",
+    "whyUsed": "Learns optimal sequential policies directly from trial-and-error transitions without needing a transition model of the environment.",
+    "whenToApply": "Every Q-Learning vs SARSA numerical update exam question."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Both rules start with the old value and move it by α × (target − old value). They use a different value for the *next state*:\n\n- *Q-learning* uses the *best* Q-value in the next state.\n- *SARSA* uses the Q-value of the action that the agent *will take*.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Q-learning",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The best next value is 5.\n   - Target: 10 + 0.9 × 5 = 14.5\n   - Target − old value: 14.5 − 2 = 12.5\n   - New Q(s, a) = 2 + 0.5 × 12.5 = 8.25",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "SARSA",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The value of the action taken is 3.\n   - Target: 10 + 0.9 × 3 = 12.7\n   - Target − old value: 12.7 − 2 = 10.7\n   - New Q(s, a) = 2 + 0.5 × 10.7 = 7.35",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Q-learning gives *8.25* and SARSA gives *7.35*. Q-learning is more *optimistic*, because it always uses the best next value. SARSA is more *cautious*.",
+      "result": "Q-learning gives 8.25 and SARSA gives 7.35. Q-learning is more optimistic, because it always uses the best next value. SARSA is more cautious."
+    }
+  ],
+  "conclusion": "Q-learning gives *8.25* and SARSA gives *7.35*. Q-learning is more *optimistic*, because it always uses the best next value. SARSA is more *cautious*.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Bars — Q-Learning vs SARSA Update (Large Reward R = 10)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Q-Learning vs SARSA Update (Large Reward R = 10).",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/diagrams/reinforcement-learning-loop.png",
+      "alt": "Reinforcement learning agent-environment feedback loop with states, actions, and rewards",
+      "caption": "Agent–Environment interaction loop: actions change the environment state and yield scalar rewards.",
+      "type": "diagram",
+      "license": "CC0"
+    }
+  },
+  "video": {
+    "id": "nOBm4aYEYR4",
+    "title": "What is Q-Learning (Back to Basics)",
+    "source": "Reinforcement Learning Lecture",
+    "url": "https://www.youtube.com/watch?v=nOBm4aYEYR4",
+    "teaches": "Derives Q-functions, the Bellman optimality backup, and temporal-difference updates step by step.",
+    "timestamps": [
+      {
+        "time": "07:00",
+        "seconds": 420,
+        "label": "Q-Functions"
+      },
+      {
+        "time": "19:00",
+        "seconds": 1140,
+        "label": "The Bellman Equation"
+      },
+      {
+        "time": "26:00",
+        "seconds": 1560,
+        "label": "How to learn the Q-Function"
+      }
+    ]
+  },
+  "workedExample": {
+    "title": "Comparing Q-Learning and SARSA on a Single Transition",
+    "given": "Old Q(s, a) = 4.0, reward R = 2, α = 0.5, γ = 0.8. At next state s', Q(s', up) = 10 and Q(s', down) = 5. Policy chooses a' = down.",
+    "required": "Compute the updated Q(s, a) under Q-Learning and under SARSA.",
+    "steps": [
+      {
+        "label": "Step 1: Q-Learning target (uses max = 10)",
+        "detail": "Target = 2 + 0.8 × 10 = 10.0. TD error = 10.0 − 4.0 = +6.0."
+      },
+      {
+        "label": "Step 2: Q-Learning update",
+        "detail": "Q_new = 4.0 + 0.5 × 6.0 = 7.0."
+      },
+      {
+        "label": "Step 3: SARSA target (uses chosen a' = down → 5)",
+        "detail": "Target = 2 + 0.8 × 5 = 6.0. TD error = 6.0 − 4.0 = +2.0."
+      },
+      {
+        "label": "Step 4: SARSA update",
+        "detail": "Q_new = 4.0 + 0.5 × 2.0 = 5.0."
+      }
+    ],
+    "finalAnswer": "Q-Learning gives Q_new = 7.0; SARSA gives Q_new = 5.0.",
+    "explanation": "Q-Learning updates faster toward the optimistic best action (10), whereas SARSA reflects the actual exploratory action taken (5)."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Multiplying the immediate reward R by γ (only the FUTURE Q-value is discounted by γ, NEVER R!).",
+      "Forgetting to subtract the old Q(s, a) inside the brackets when computing the TD error."
+    ],
+    "examTips": [
+      "Sanity check: when α = 0.5, the new Q-value MUST be the exact midpoint between Q_old and the TD Target!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on reinforcement learning and look for Find the new Q(s, a) with Q-learning and with SARSA.",
+    "approachSummary": "1) Compute TD Target = R + γ · V_next (where V_next = max Q for Q-Learning, or chosen Q(s', a') for SARSA). 2) Compute TD Error = Target − Q_old. 3) New Q = Q_old + α · (TD Error)."
+  },
+  "practice": [
+    {
+      "id": "unit-3-update-reward-10-q1",
+      "difficulty": "beginner",
+      "question": "In Q(s, a) ← Q(s, a) + α[R + γ max Q(s', a') − Q(s, a)], what happens if α = 0?",
+      "options": [
+        "Q(s, a) becomes 0",
+        "Q(s, a) stays completely unchanged (no learning)",
+        "Only future rewards count",
+        "Q(s, a) equals R"
+      ],
+      "answerIndex": 1,
+      "hint": "Substitute α = 0 into the update.",
+      "explanation": "With α = 0, the update adds 0, so the agent retains its prior Q-value and learns nothing."
+    },
+    {
+      "id": "unit-3-update-reward-10-q2",
+      "difficulty": "intermediate",
+      "question": "Given Q_old = 5, R = 0, α = 0.2, γ = 0.5, and max Q(s', a') = 10, what is the new Q-Learning value?",
+      "options": [
+        "5.0",
+        "6.0",
+        "7.0",
+        "10.0"
+      ],
+      "answerIndex": 0,
+      "hint": "Compute Target = 0 + 0.5 × 10 first.",
+      "explanation": "Target = 0 + 0.5(10) = 5. TD error = 5 − 5 = 0. Thus Q_new = 5 + 0.2(0) = 5.0 (already converged!)."
+    },
+    {
+      "id": "unit-3-update-reward-10-q3",
+      "difficulty": "exam-level",
+      "question": "Why is Q-Learning classified as 'off-policy' while SARSA is 'on-policy'?",
+      "options": [
+        "Q-Learning updates toward the greedy max action regardless of which exploratory action the agent takes next; SARSA updates using the action actually chosen by its policy",
+        "SARSA does not use a learning rate α",
+        "Q-Learning requires a complete model of the environment",
+        "SARSA uses γ = 1 always"
+      ],
+      "answerIndex": 0,
+      "hint": "Look at the term inside the TD target: max_{a'} Q(s', a') vs Q(s', a').",
+      "explanation": "Q-Learning decouples the target greedy policy from the behavior policy; SARSA evaluates and improves the same policy it uses to pick a'."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "q-learning",
+      "name": "Q-Learning Update Rule",
+      "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\left[ R + \\gamma \\max_{a'} Q(s', a') - Q(s, a) \\right]",
+      "meaning": "Off-policy temporal-difference update converging toward optimal Q*(s, a) regardless of exploration actions."
+    },
+    {
+      "id": "sarsa",
+      "name": "SARSA Update Rule",
+      "latex": "Q(s, a) \\leftarrow Q(s, a) + \\alpha \\left[ R + \\gamma\\, Q(s', a') - Q(s, a) \\right]",
+      "meaning": "On-policy TD backup accounting for exploration risk by bootstrapping from the chosen next action a'."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Computing MSE and RMSE on House Prices",
+      "path": "/problems/unit-03/three-houses",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+      "path": "/problems/unit-03/update-robot",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-update-robot",
+      "slug": "update-robot",
+      "unitSlug": "unit-03",
+      "title": "Q-Learning vs SARSA Update (Small Reward R = 1)",
+      "difficulty": "intermediate",
+      "topicTitle": "Reinforcement Learning",
+      "path": "/problems/unit-03/update-robot"
+    },
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    },
+    {
+      "id": "unit-3-descent-cost-one",
+      "slug": "descent-cost-one",
+      "unitSlug": "unit-03",
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "difficulty": "intermediate",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-cost-one"
+    },
+    {
+      "id": "unit-3-descent-to-3",
+      "slug": "descent-to-3",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-3"
+    }
+  ]
+}

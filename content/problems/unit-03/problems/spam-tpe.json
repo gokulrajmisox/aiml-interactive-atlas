@@ -1,0 +1,226 @@
+{
+  "id": "unit-3-spam-tpe",
+  "slug": "spam-tpe",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 20,
+  "title": "Mitchell's Well-Posed Learning Formulation (T, P, E)",
+  "originalTitle": "spam tpe",
+  "topicSlug": "what-is-machine-learning",
+  "topicTitle": "What is Machine Learning",
+  "lessonPath": "/learn/unit-3/what-is-machine-learning",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Frame any learning problem cleanly using Tom Mitchell's (T, P, E) definition",
+      "Distinguish measurable performance P from the underlying task T and historical training experience E",
+      "Connect (T, P, E) to supervised, unsupervised, and reinforcement learning paradigms"
+    ],
+    "prerequisites": [
+      "Basic concept of data-driven systems"
+    ],
+    "realWorldRelevance": "Every ML project brief starts by locking down the exact prediction task T, business/statistical metric P, and available dataset E before choosing a model."
+  },
+  "statement": {
+    "fullMarkdown": "A spam filter learns to find spam. What are its task T, performance measure P and experience E?",
+    "given": "A spam filter learns to find spam.",
+    "find": "What are its task T, performance measure P and experience E?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Tom Mitchell (1997) defines Machine Learning formally: 'A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E.'",
+    "terminology": [
+      {
+        "term": "Task (T)",
+        "meaning": "The specific decision or prediction the system performs (e.g., classifying emails, diagnosing X-rays)."
+      },
+      {
+        "term": "Performance Measure (P)",
+        "meaning": "Quantitative score evaluating success (e.g., F1-score, RMSE, win rate)."
+      },
+      {
+        "term": "Experience (E)",
+        "meaning": "Training data, historical labels, or environment interactions the learner improves from."
+      }
+    ],
+    "intuition": "Ask three plain questions: What job is it doing (T)? How do we grade it (P)? What examples did it study from (E)?",
+    "howItWorks": "Write one crisp, concrete sentence for each of T, P, and E; verify that P actually measures T and that E supplies feedback relevant to improving P.",
+    "whyUsed": "Prevents building models optimized for the wrong metric or trained on irrelevant data.",
+    "whenToApply": "Introductory ML formulation questions and distinguishing ML from hard-coded rules."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Use Mitchell's definition. Ask three questions:\n\n- *Task (T)*: what must the program do?\n- *Performance measure (P)*: how do we measure success?\n- *Experience (E)*: what does the program learn from?",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Part | For the spam filter |\n| --- | --- |\n| *T* | Classify emails as spam or not spam |\n| *P* | The percentage of emails that are classified correctly |\n| *E* | A set of emails that people have already labelled |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The spam filter *learns* if its percentage of correct emails (P) at classifying emails (T) improves when it sees more labelled emails (E).",
+      "result": "The spam filter learns if its percentage of correct emails (P) at classifying emails (T) improves when it sees more labelled emails (E)."
+    }
+  ],
+  "conclusion": "The spam filter *learns* if its percentage of correct emails (P) at classifying emails (T) improves when it sees more labelled emails (E).",
+  "diagram": {
+    "kind": "agent-loop",
+    "title": "Visual Explanation — Mitchell's Well-Posed Learning Formulation (T, P, E)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Mitchell's Well-Posed Learning Formulation (T, P, E).",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/deep-learning/diagrams/neural-network-layers.png",
+      "alt": "Multi-layer artificial neural network diagram showing input, hidden, and output layers",
+      "caption": "A feedforward neural network transforms raw inputs through weighted hidden layers into predictions.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "Kdsp6soqA7o",
+    "title": "Machine Learning Fundamentals: The Confusion Matrix",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+    "teaches": "Breaks down TP, FP, TN, FN and shows why accuracy alone misleads on imbalanced datasets."
+  },
+  "workedExample": {
+    "title": "Mitchell's (T, P, E) for Handwritten Digit Recognition",
+    "given": "An optical character recognizer reads postal ZIP codes from scanned envelopes.",
+    "required": "Specify T, P, and E.",
+    "steps": [
+      {
+        "label": "Task (T)",
+        "detail": "Recognizing and classifying handwritten digit images into classes 0 through 9."
+      },
+      {
+        "label": "Performance Measure (P)",
+        "detail": "Percentage of unseen envelope digits classified correctly (accuracy / macro-F1)."
+      },
+      {
+        "label": "Experience (E)",
+        "detail": "A labelled dataset of thousands of handwritten digit images paired with their true digits (such as MNIST)."
+      }
+    ],
+    "finalAnswer": "T = digit classification; P = test classification accuracy; E = labelled handwritten digit dataset.",
+    "explanation": "Because accuracy improves as the model sees more labelled digits, the system satisfies Mitchell's definition of learning."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Listing the algorithm ('learning to classify') as the Task T instead of the actual operational job ('classifying emails as spam or not spam').",
+      "Writing a vague Performance P like 'getting smarter' instead of a measurable metric."
+    ],
+    "examTips": [
+      "Quote Mitchell's exact 3-part sentence before filling in T, P, and E for full university marks."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on what is machine learning and look for What are its task T, performance measure P and experience E?",
+    "approachSummary": "Write one crisp, concrete sentence for each of T, P, and E; verify that P actually measures T and that E supplies feedback relevant to improving P."
+  },
+  "practice": [
+    {
+      "id": "unit-3-spam-tpe-q1",
+      "difficulty": "beginner",
+      "question": "In Mitchell's (T, P, E) definition for a chess-playing program, what is the Experience (E)?",
+      "options": [
+        "Playing chess",
+        "Percentage of games won",
+        "History of self-play and grandmaster games played",
+        "The chessboard size"
+      ],
+      "answerIndex": 2,
+      "hint": "Experience is what the learner trains on.",
+      "explanation": "Playing chess is T, win percentage is P, and the history of games played is E."
+    },
+    {
+      "id": "unit-3-spam-tpe-q2",
+      "difficulty": "intermediate",
+      "question": "A house-price predictor trains on 50,000 past sales. Which of these is a valid Performance measure (P)?",
+      "options": [
+        "50,000 past sales records",
+        "Predicting house sale prices",
+        "Root Mean Squared Error (RMSE) in dollars on held-out sales",
+        "Linear regression"
+      ],
+      "answerIndex": 2,
+      "hint": "P must be a measurable score.",
+      "explanation": "RMSE quantitatively measures how close predicted prices are to actual sale prices."
+    },
+    {
+      "id": "unit-3-spam-tpe-q3",
+      "difficulty": "exam-level",
+      "question": "A static lookup table sorts names alphabetically using a fixed algorithm. Does it satisfy Mitchell's definition of machine learning?",
+      "options": [
+        "Yes, because it processes data",
+        "No, because its sorting performance does not improve with experience E",
+        "Yes, because sorting is a task T",
+        "Only if written in Python"
+      ],
+      "answerIndex": 1,
+      "hint": "Check whether P improves as E increases.",
+      "explanation": "Fixed deterministic algorithms do not improve their task performance from experience E."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Confusion Matrix Metrics: Accuracy, Precision, Recall & F1",
+      "path": "/problems/unit-03/spam-confusion",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Computing MSE and RMSE on House Prices",
+      "path": "/problems/unit-03/three-houses",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    },
+    {
+      "id": "unit-3-descent-cost-one",
+      "slug": "descent-cost-one",
+      "unitSlug": "unit-03",
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "difficulty": "intermediate",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-cost-one"
+    },
+    {
+      "id": "unit-3-descent-to-3",
+      "slug": "descent-to-3",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-3"
+    },
+    {
+      "id": "unit-3-descent-to-4",
+      "slug": "descent-to-4",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-4"
+    }
+  ]
+}

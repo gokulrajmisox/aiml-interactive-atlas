@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import data from "../data/studyGuideData.json";
+import { ALL_PROBLEM_SUMMARIES, PROBLEMS_INDEX } from "../data/problemsRegistry";
 import { loadIndexedDBState, loadLocalSnapshot, persistAll } from "./persistence";
 
 export const UNIT_THEMES = {
@@ -116,6 +117,131 @@ export function LearningProvider({ children }) {
     }));
   }, []);
 
+  // ---- Problems Hub persistence actions ----
+  const markProblemComplete = useCallback((problemId) => {
+    setState((prev) => {
+      if (prev.problemCompleted.includes(problemId)) return prev;
+      return {
+        ...prev,
+        problemCompleted: [...prev.problemCompleted, problemId],
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const toggleProblemComplete = useCallback((problemId) => {
+    setState((prev) => {
+      const exists = prev.problemCompleted.includes(problemId);
+      return {
+        ...prev,
+        problemCompleted: exists
+          ? prev.problemCompleted.filter((id) => id !== problemId)
+          : [...prev.problemCompleted, problemId],
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const toggleProblemBookmark = useCallback((problemId) => {
+    setState((prev) => {
+      const exists = prev.problemBookmarks.includes(problemId);
+      return {
+        ...prev,
+        problemBookmarks: exists
+          ? prev.problemBookmarks.filter((id) => id !== problemId)
+          : [...prev.problemBookmarks, problemId],
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const recordProblemVisit = useCallback((problemId) => {
+    setState((prev) => {
+      if (prev.problemRecent[0] === problemId) return prev;
+      const next = [problemId, ...prev.problemRecent.filter((id) => id !== problemId)].slice(0, 12);
+      return { ...prev, problemRecent: next, updatedAt: Date.now() };
+    });
+  }, []);
+
+  const saveProblemReadingPosition = useCallback((problemId, scrollY, scrollPct) => {
+    setState((prev) => {
+      const existing = prev.problemReadingPositions[problemId];
+      if (existing && Math.abs(existing.scrollY - scrollY) < 40) return prev;
+      return {
+        ...prev,
+        problemReadingPositions: {
+          ...prev.problemReadingPositions,
+          [problemId]: {
+            scrollY: Math.round(scrollY),
+            scrollPct: Math.round(scrollPct),
+            updatedAt: Date.now(),
+          },
+        },
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const recordPracticeAttempt = useCallback((attempt) => {
+    setState((prev) => {
+      const existing = prev.practiceAttempts[attempt.questionId];
+      return {
+        ...prev,
+        practiceAttempts: {
+          ...prev.practiceAttempts,
+          [attempt.questionId]: {
+            ...attempt,
+            attempts: (existing?.attempts || 0) + 1,
+            updatedAt: Date.now(),
+          },
+        },
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const recordRevisionActivity = useCallback(({ mode, unitNumber, problemId } = {}) => {
+    setState((prev) => {
+      const curr = prev.revisionHistory || {
+        lastVisitedAt: 0,
+        reviewedUnits: [],
+        reviewedProblems: [],
+        lastMode: "all",
+      };
+      const reviewedUnits =
+        unitNumber && !curr.reviewedUnits.includes(unitNumber)
+          ? [...curr.reviewedUnits, unitNumber]
+          : curr.reviewedUnits;
+      const reviewedProblems =
+        problemId && !curr.reviewedProblems.includes(problemId)
+          ? [...curr.reviewedProblems, problemId]
+          : curr.reviewedProblems;
+      return {
+        ...prev,
+        revisionHistory: {
+          lastVisitedAt: Date.now(),
+          reviewedUnits,
+          reviewedProblems,
+          lastMode: mode || curr.lastMode,
+        },
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const toggleFormulaBookmark = useCallback((formulaId) => {
+    setState((prev) => {
+      const exists = prev.formulaBookmarks.includes(formulaId);
+      return {
+        ...prev,
+        formulaBookmarks: exists
+          ? prev.formulaBookmarks.filter((id) => id !== formulaId)
+          : [...prev.formulaBookmarks, formulaId],
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
   const glossaryMap = useMemo(() => {
     const map = {};
     for (const g of data.glossary) map[g.id] = g;
@@ -145,6 +271,35 @@ export function LearningProvider({ children }) {
         const done = uTopics.filter((t) => state.completed.includes(t.id)).length;
         return uTopics.length ? Math.round((done / uTopics.length) * 100) : 0;
       },
+      // Problems Hub state & helpers
+      problemCompleted: state.problemCompleted,
+      problemBookmarks: state.problemBookmarks,
+      problemRecent: state.problemRecent,
+      problemReadingPositions: state.problemReadingPositions,
+      practiceAttempts: state.practiceAttempts,
+      revisionHistory: state.revisionHistory,
+      formulaBookmarks: state.formulaBookmarks,
+      markProblemComplete,
+      toggleProblemComplete,
+      toggleProblemBookmark,
+      recordProblemVisit,
+      saveProblemReadingPosition,
+      recordPracticeAttempt,
+      recordRevisionActivity,
+      toggleFormulaBookmark,
+      problemOverallPercent: Math.round(
+        (state.problemCompleted.length / Math.max(PROBLEMS_INDEX.totalProblems, 1)) * 100
+      ),
+      problemUnitPercent: (unitNum) => {
+        const uProbs = ALL_PROBLEM_SUMMARIES.filter((p) => p.unit === unitNum);
+        const done = uProbs.filter((p) => state.problemCompleted.includes(p.id)).length;
+        return uProbs.length ? Math.round((done / uProbs.length) * 100) : 0;
+      },
+      problemUnitCompletedCount: (unitNum) => {
+        return ALL_PROBLEM_SUMMARIES.filter(
+          (p) => p.unit === unitNum && state.problemCompleted.includes(p.id)
+        ).length;
+      },
     }),
     [
       state,
@@ -156,6 +311,14 @@ export function LearningProvider({ children }) {
       saveReadingPosition,
       recordQuizScore,
       setAutoNext,
+      markProblemComplete,
+      toggleProblemComplete,
+      toggleProblemBookmark,
+      recordProblemVisit,
+      saveProblemReadingPosition,
+      recordPracticeAttempt,
+      recordRevisionActivity,
+      toggleFormulaBookmark,
     ]
   );
 

@@ -1,0 +1,239 @@
+{
+  "id": "unit-2-rule-chain",
+  "slug": "rule-chain",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 23,
+  "title": "Forward-Chaining Rule Inference (A → B → C)",
+  "originalTitle": "rule chain",
+  "topicSlug": "knowledge-representation",
+  "topicTitle": "Knowledge Representation & Reasoning",
+  "lessonPath": "/learn/unit-2/knowledge-representation",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "important": false,
+  "introduction": {
+    "whatYouLearn": [
+      "Trace forward chaining over IF-THEN production rules step by step",
+      "Build semantic networks with IS-A (class inheritance) and HAS-A / property edges",
+      "Derive implicit facts via transitive inheritance along IS-A chains"
+    ],
+    "prerequisites": [
+      "Directed graphs",
+      "Basic IF-THEN logic"
+    ],
+    "realWorldRelevance": "Rule engines and knowledge graphs (Google Knowledge Graph, clinical ontologies like SNOMED-CT, business-rule engines) use forward chaining and semantic inheritance to infer unstated facts."
+  },
+  "statement": {
+    "fullMarkdown": "The knowledge base has the fact A. The rules are \"if A then B\" and \"if B then C\". What does one pass of the inference engine find? How can we get C?",
+    "given": "The knowledge base has the fact A. The rules are \"if A then B\" and \"if B then C\".",
+    "find": "What does one pass of the inference engine find? How can we get C?",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Rule-based systems store knowledge as facts plus IF-THEN production rules, firing matched rules in forward chaining to derive new facts. Semantic networks represent objects and concepts as nodes connected by labeled relational edges (such as IS-A and HAS-A), enabling property inheritance.",
+    "terminology": [
+      {
+        "term": "Knowledge Base (KB)",
+        "meaning": "Collection of known facts and rules."
+      },
+      {
+        "term": "Inference Engine",
+        "meaning": "Control loop matching rules against facts (forward or backward chaining)."
+      },
+      {
+        "term": "IS-A Link",
+        "meaning": "Taxonomic edge allowing a subtype or instance to inherit all properties of its supertype."
+      },
+      {
+        "term": "Fixed Point",
+        "meaning": "State where no remaining rule can derive any new fact."
+      }
+    ],
+    "intuition": "Forward chaining works like dominoes—known facts trigger matching rules, producing new facts that trigger further rules until the target conclusion drops out.",
+    "howItWorks": "For rule chains, list facts at Pass 0, fire every rule whose premise is satisfied to form Pass 1, and repeat until no new facts appear. For semantic networks, draw concepts as ovals, label directed arrows, and follow IS-A paths upward to inherit properties.",
+    "whyUsed": "Makes domain knowledge modular, human-inspectable, and auditable compared to black-box models.",
+    "whenToApply": "Use for production-rule forward-chaining passes and semantic-network inheritance questions."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "In one pass, check every rule against the *stored facts*. If the condition of a rule is a stored fact, its conclusion is a new fact.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Pass | Stored facts | Rule 1: if A then B | Rule 2: if B then C | New fact |\n| --- | --- | --- | --- | --- |\n| 1 | {A} | A is stored, so it gives B | B is not stored, so it gives nothing | B |\n| 2 | {A, B} | B is already known | B is stored, so it gives C | C |\n| 3 | {A, B, C} | Nothing new | Nothing new | None. Stop. |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "After each pass, add the new fact to the stored facts",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "After each pass, add the new fact to the stored facts.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "One pass finds only *B*. We must *add B to the facts* and run a second pass to get *C*.",
+      "result": "One pass finds only B. We must add B to the facts and run a second pass to get C."
+    }
+  ],
+  "conclusion": "One pass finds only *B*. We must *add B to the facts* and run a second pass to get *C*.",
+  "diagram": {
+    "kind": "semantic-network",
+    "title": "Rule Chain — Forward-Chaining Rule Inference (A → B → C)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Forward-Chaining Rule Inference (A → B → C).",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/logical-conjunction.png",
+      "alt": "Venn diagram illustrating logical intersection A and B",
+      "caption": "Propositional and first-order logic map truth assignments over sets of models.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "PNKj529yY5c",
+    "title": "2. Reasoning: Goal Trees and Problem Solving (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=PNKj529yY5c",
+    "teaches": "Explains state-space problem decomposition, goal trees, and systematic operator selection."
+  },
+  "workedExample": {
+    "title": "Semantic Network & Inheritance for a Penguin",
+    "given": "Facts: Pingu IS-A Penguin; Penguin IS-A Bird; Bird HAS-A Feathers; Bird CAN Fly; Penguin CANNOT Fly (exception).",
+    "required": "Draw the inheritance path from Pingu and determine whether Pingu has feathers and whether Pingu can fly.",
+    "steps": [
+      {
+        "label": "Step 1: Follow IS-A chain",
+        "detail": "Pingu —[IS-A]→ Penguin —[IS-A]→ Bird."
+      },
+      {
+        "label": "Step 2: Inherit Feathers",
+        "detail": "Neither Pingu nor Penguin overrides Feathers, so Pingu inherits HAS-A Feathers from Bird."
+      },
+      {
+        "label": "Step 3: Check Fly with exception overriding",
+        "detail": "Penguin explicitly specifies CANNOT Fly, which is closer to Pingu than Bird's default CAN Fly—so the specific exception overrides the general default."
+      }
+    ],
+    "finalAnswer": "Pingu has feathers (inherited from Bird), and Pingu cannot fly (local exception at Penguin overrides Bird).",
+    "explanation": "Specific node properties always take precedence over more general ancestors in defeasible semantic networks."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Firing a rule whose premise has not yet been derived in the current pass when asked what ONE single pass finds.",
+      "Drawing undirected lines instead of directed arrows in a semantic network (IS-A is NOT symmetric!)."
+    ],
+    "examTips": [
+      "Always label arrow directions clearly: Instance/Subclass → Superclass for IS-A.",
+      "Show the exact set of facts in Working Memory after each pass of forward chaining."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on knowledge representation & reasoning and look for What does one pass of the inference engine find? How can we get C?",
+    "approachSummary": "For rule chains, list facts at Pass 0, fire every rule whose premise is satisfied to form Pass 1, and repeat until no new facts appear. For semantic networks, draw concepts as ovals, label directed arrows, and follow IS-A paths upward to inherit properties."
+  },
+  "practice": [
+    {
+      "id": "unit-2-rule-chain-q1",
+      "difficulty": "beginner",
+      "question": "KB has fact P and rules (P → Q), (Q → R), (R → S). Starting from {P}, which fact is derived on Pass 1 of forward chaining?",
+      "options": [
+        "Only Q",
+        "Q and R",
+        "Q, R, and S",
+        "None"
+      ],
+      "answerIndex": 0,
+      "hint": "On Pass 1, only P is initially in working memory.",
+      "explanation": "Only (P → Q) has its premise satisfied at the start of Pass 1, adding Q. Pass 2 derives R, and Pass 3 derives S."
+    },
+    {
+      "id": "unit-2-rule-chain-q2",
+      "difficulty": "intermediate",
+      "question": "In a semantic network, 'Sparrow IS-A Bird' and 'Bird HAS-A Wings'. Which conclusion follows by inheritance?",
+      "options": [
+        "Wings IS-A Sparrow",
+        "Bird IS-A Sparrow",
+        "Sparrow HAS-A Wings",
+        "No conclusion follows"
+      ],
+      "answerIndex": 2,
+      "hint": "Properties flow downward along IS-A links.",
+      "explanation": "Because Sparrow is a subtype of Bird, it inherits the HAS-A Wings property."
+    },
+    {
+      "id": "unit-2-rule-chain-q3",
+      "difficulty": "exam-level",
+      "question": "When is backward chaining generally more efficient than forward chaining?",
+      "options": [
+        "When there are many facts and many rules, but we only want to prove ONE specific goal query",
+        "When we want to discover every possible consequence of new sensor data",
+        "When there are no rules",
+        "Backward chaining is always slower"
+      ],
+      "answerIndex": 0,
+      "hint": "Think goal-driven vs data-driven.",
+      "explanation": "Backward chaining only explores rules relevant to the target query, avoiding deriving thousands of irrelevant facts."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Rejection Sampling for Conditional Queries",
+      "path": "/problems/unit-02/rejection",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Semantic Network Inheritance: Tom the Cat",
+      "path": "/problems/unit-02/semantic-network",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-semantic-network",
+      "slug": "semantic-network",
+      "unitSlug": "unit-02",
+      "title": "Semantic Network Inheritance: Tom the Cat",
+      "difficulty": "beginner",
+      "topicTitle": "Knowledge Representation & Reasoning",
+      "path": "/problems/unit-02/semantic-network"
+    },
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    },
+    {
+      "id": "unit-2-contingency",
+      "slug": "contingency",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Classification: Contingency P → (P ∧ Q)",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/contingency"
+    },
+    {
+      "id": "unit-2-contradiction",
+      "slug": "contradiction",
+      "unitSlug": "unit-02",
+      "title": "Truth Table Proof: Contradiction (P ∧ Q) ∧ ¬P",
+      "difficulty": "beginner",
+      "topicTitle": "Propositional Logic",
+      "path": "/problems/unit-02/contradiction"
+    }
+  ]
+}

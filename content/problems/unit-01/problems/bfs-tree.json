@@ -1,0 +1,259 @@
+{
+  "id": "unit-1-bfs-tree",
+  "slug": "bfs-tree",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 11,
+  "title": "Breadth-First Search (BFS) on a Tree",
+  "originalTitle": "BFS on a tree",
+  "topicSlug": "uninformed-search",
+  "topicTitle": "Uninformed Search",
+  "lessonPath": "/learn/unit-1/uninformed-search",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Execute Breadth-First Search cleanly with a FIFO queue and explored set",
+      "Distinguish expansion order (nodes popped) from the reconstructed shortest path",
+      "Evaluate BFS completeness, optimality for unit step costs, and O(b^d) time/space complexity"
+    ],
+    "prerequisites": [
+      "Queues (FIFO: enqueue at back, dequeue from front)",
+      "Graphs vs trees"
+    ],
+    "realWorldRelevance": "BFS powers shortest-hop network routing, social-graph degrees of separation, web crawling by depth, and unweighted grid pathfinding."
+  },
+  "statement": {
+    "fullMarkdown": "Use BFS to search the tree below from the root S to the goal K. Write the order in which the nodes are visited.",
+    "given": "Use BFS to search the tree below from the root S to the goal K.",
+    "find": "Use BFS to search the tree below from the root S to the goal K. Write the order in which the nodes are visited.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Breadth-First Search (BFS) is an uninformed search strategy that expands the shallowest unexpanded node first by storing the frontier in a First-In, First-Out (FIFO) queue.",
+    "terminology": [
+      {
+        "term": "Frontier (Open Queue)",
+        "meaning": "FIFO queue holding generated nodes waiting to be expanded."
+      },
+      {
+        "term": "Explored (Closed Set)",
+        "meaning": "Set of already-visited nodes kept in graph search to avoid revisiting cycles."
+      },
+      {
+        "term": "Branching Factor (b)",
+        "meaning": "Maximum number of successors of any node."
+      },
+      {
+        "term": "Goal Depth (d)",
+        "meaning": "Number of edges on the shortest path from the root to the shallowest goal."
+      }
+    ],
+    "intuition": "BFS spreads outward from the start like ripples on a pond—every node at distance 1 is checked before any node at distance 2, guaranteeing the fewest-edge path.",
+    "howItWorks": "Initialize the FIFO queue with the start node. Repeatedly dequeue the front node; if it is the goal, trace parent pointers back to start. Otherwise enqueue all unvisited neighbors in deterministic order (usually alphabetical/left-to-right).",
+    "whyUsed": "BFS is complete (guaranteed to find a goal if branching factor is finite) and optimal whenever every step has equal cost.",
+    "whenToApply": "Use when step costs are uniform and the solution is relatively shallow so storing O(b^d) nodes in memory is feasible."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Use a *FIFO queue*. Remove the node at the front. If it is not the goal, add its children to the back, from left to right.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Remove from queue | Add to queue | Queue now |\n| --- | --- | --- | --- |\n| 1 | S | A, B | [A, B] |\n| 2 | A | C, D | [B, C, D] |\n| 3 | B | G, H | [C, D, G, H] |\n| 4 | C | E, F | [D, G, H, E, F] |\n| 5 | D | Nothing | [G, H, E, F] |\n| 6 | G | I | [H, E, F, I] |\n| 7 | H | K | [E, F, I, K] |\n| 8 | E | Nothing | [F, I, K] |\n| 9 | F | Nothing | [I, K] |\n| 10 | I | Nothing | [K] |\n| 11 | K | *This is the goal.* | [ ] |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute Step 3",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "The figure checks for the goal a little earlier, when a node is added to the queue. So it stops sooner, but the path is the same.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The order is *S → A → B → C → D → G → H → E → F → I → K*. The path to the goal is *S → B → H → K*.",
+      "result": "The order is S → A → B → C → D → G → H → E → F → I → K. The path to the goal is S → B → H → K."
+    }
+  ],
+  "conclusion": "The order is *S → A → B → C → D → G → H → E → F → I → K*. The path to the goal is *S → B → H → K*.",
+  "diagram": {
+    "kind": "graph-search",
+    "title": "Graph Search — Breadth-First Search (BFS) on a Tree",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Breadth-First Search (BFS) on a Tree.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/search-algorithms/gifs/bfs-traversal.gif",
+      "alt": "Animated Breadth-First Search traversing a tree level by level",
+      "caption": "Breadth-First Search (BFS) explores every node at depth d before expanding depth d+1.",
+      "type": "gif",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "pcKY4hjDrxk",
+    "title": "5.1 Graph Traversals — BFS & DFS",
+    "source": "Abdul Bari",
+    "url": "https://www.youtube.com/watch?v=pcKY4hjDrxk",
+    "teaches": "Walks through FIFO queue operations in BFS and LIFO stack/recursion in DFS step by step on graphs and trees."
+  },
+  "workedExample": {
+    "title": "BFS on a 6-Node Undirected Graph (A to F)",
+    "given": "Graph edges: A–B, A–C, B–D, B–E, C–E, D–F, E–F. Start = A, Goal = F. Neighbors enqueued alphabetically.",
+    "required": "Show the FIFO queue after every step, the visit order, and the shortest path from A to F.",
+    "steps": [
+      {
+        "label": "Step 1: Initialize",
+        "detail": "Queue = [A], Visited = {A}."
+      },
+      {
+        "label": "Step 2: Dequeue A",
+        "detail": "Unvisited neighbors of A are B, C. Enqueue B, C → Queue = [B, C], Visited = {A, B, C}."
+      },
+      {
+        "label": "Step 3: Dequeue B",
+        "detail": "Unvisited neighbors of B are D, E. Enqueue D, E → Queue = [C, D, E], Visited = {A, B, C, D, E}."
+      },
+      {
+        "label": "Step 4: Dequeue C",
+        "detail": "Neighbors A, E are already visited → Queue = [D, E]."
+      },
+      {
+        "label": "Step 5: Dequeue D",
+        "detail": "Unvisited neighbor is F. Enqueue F → Queue = [E, F], parent(F) = D."
+      },
+      {
+        "label": "Step 6: Dequeue E, then F",
+        "detail": "E has no unvisited neighbors. Dequeue F → Goal reached! Trace parents: F ← D ← B ← A."
+      }
+    ],
+    "finalAnswer": "Visit order: A → B → C → D → E → F. Shortest path: A → B → D → F (length 3).",
+    "explanation": "Marking nodes visited when enqueued prevents E and F from being added twice, keeping the queue compact."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Confusing the traversal/visit order (every node expanded) with the final solution path (parent chain from start to goal).",
+      "Forgetting the visited set on a graph with cycles, causing duplicate queue entries or infinite loops.",
+      "Removing from the back of the queue (which turns BFS into DFS!) instead of the front."
+    ],
+    "examTips": [
+      "Draw a 4-column trace table: Step | Dequeued | Enqueued | Queue State. It is crystal clear to grade.",
+      "State clearly whether you apply the goal test on generation (stops earlier) or on expansion (standard textbook convention); both give the same shortest path."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on uninformed search and look for Use BFS to search the tree below from the root S to the goal K. Write the order in which the nodes are visited.",
+    "approachSummary": "Initialize the FIFO queue with the start node. Repeatedly dequeue the front node; if it is the goal, trace parent pointers back to start. Otherwise enqueue all unvisited neighbors in deterministic order (usually alphabetical/left-to-right)."
+  },
+  "practice": [
+    {
+      "id": "unit-1-bfs-tree-q1",
+      "difficulty": "beginner",
+      "question": "Which data structure drives Breadth-First Search (BFS)?",
+      "options": [
+        "LIFO Stack",
+        "FIFO Queue",
+        "Min-Heap ordered by path cost",
+        "Hash map only"
+      ],
+      "answerIndex": 1,
+      "hint": "Shallow nodes generated earlier must be expanded before deeper nodes generated later.",
+      "explanation": "A First-In, First-Out (FIFO) queue ensures level-by-level expansion."
+    },
+    {
+      "id": "unit-1-bfs-tree-q2",
+      "difficulty": "intermediate",
+      "question": "In a weighted graph where edge S→G costs 10 and path S→A→G costs 2 + 2 = 4, which path does standard BFS return?",
+      "options": [
+        "S → A → G (cost 4)",
+        "S → G (cost 10)",
+        "Both simultaneously",
+        "Neither; BFS fails on weighted graphs"
+      ],
+      "answerIndex": 1,
+      "hint": "BFS minimizes number of edges (depth), ignoring edge weights.",
+      "explanation": "S → G has depth 1 while S → A → G has depth 2. BFS is optimal only for unit/uniform step costs; weighted graphs require Uniform-Cost Search."
+    },
+    {
+      "id": "unit-1-bfs-tree-q3",
+      "difficulty": "exam-level",
+      "question": "For a tree with branching factor b = 3 and shallowest goal at depth d = 4, what is the worst-case space complexity order of BFS?",
+      "options": [
+        "O(bd) = O(12)",
+        "O(b^d) = O(81)",
+        "O(d^b) = O(64)",
+        "O(b + d)"
+      ],
+      "answerIndex": 1,
+      "hint": "BFS must retain every node of the current frontier level in memory.",
+      "explanation": "BFS stores all nodes at depth d (or d+1 with late goal test), requiring exponential O(b^d) memory—memory exhaustion is BFS's biggest practical bottleneck."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "bfs-nodes",
+      "name": "Nodes Generated by BFS",
+      "latex": "N_{\\text{BFS}} = b + b^2 + b^3 + \\cdots + b^d = \\sum_{k=1}^{d} b^k = O(b^d)",
+      "meaning": "Counts total nodes generated level by level up to the goal depth d in a uniform search tree."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Breadth-First Search (BFS) on a Graph",
+      "path": "/problems/unit-01/bfs-graph",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Cryptarithmetic CSP: CROSS + ROADS = DANGER",
+      "path": "/problems/unit-01/cross-roads",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-bfs-graph",
+      "slug": "bfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Breadth-First Search (BFS) on a Graph",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/bfs-graph"
+    },
+    {
+      "id": "unit-1-depth-limited",
+      "slug": "depth-limited",
+      "unitSlug": "unit-01",
+      "title": "Depth-Limited Search (DLS) on a Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/depth-limited"
+    },
+    {
+      "id": "unit-1-dfs-graph",
+      "slug": "dfs-graph",
+      "unitSlug": "unit-01",
+      "title": "Depth-First Search (DFS) on a Graph",
+      "difficulty": "intermediate",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/dfs-graph"
+    },
+    {
+      "id": "unit-1-dfs-tree-2",
+      "slug": "dfs-tree-2",
+      "unitSlug": "unit-01",
+      "title": "DFS Traversal on the BFS Reference Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Uninformed Search",
+      "path": "/problems/unit-01/dfs-tree-2"
+    }
+  ]
+}

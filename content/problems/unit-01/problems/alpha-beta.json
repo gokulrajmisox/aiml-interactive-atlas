@@ -1,0 +1,279 @@
+{
+  "id": "unit-1-alpha-beta",
+  "slug": "alpha-beta",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 5,
+  "title": "Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+  "originalTitle": "Alpha-beta pruning step by step",
+  "topicSlug": "adversarial-search",
+  "topicTitle": "Adversarial Search",
+  "lessonPath": "/learn/unit-1/adversarial-search",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 15,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Track α (MAX's best guaranteed lower bound) and β (MIN's best guaranteed upper bound) top-down and bottom-up",
+      "Trigger cutoffs accurately whenever α ≥ β and list the exact pruned leaves",
+      "Quantify the speed-up from O(b^m) down to O(b^(m/2)) under optimal move ordering"
+    ],
+    "prerequisites": [
+      "Minimax algorithm",
+      "Depth-first left-to-right tree traversal"
+    ],
+    "realWorldRelevance": "Alpha-beta pruning allowed IBM Deep Blue (1997) and modern Stockfish engines to search nearly twice as deep in the same time budget without changing the exact minimax answer."
+  },
+  "statement": {
+    "fullMarkdown": "A is a MAX node. B and C are MIN nodes. D, E, F and G are MAX nodes. The leaves are D: 2, 3, E: 5, 9, F: 0, 1 and G: 7, 5. Find the value of A with alpha-beta pruning.",
+    "given": "A is a MAX node. B and C are MIN nodes. D, E, F and G are MAX nodes. The leaves are D: 2, 3, E: 5, 9, F: 0, 1 and G: 7, 5.",
+    "find": "Find the value of A with alpha-beta pruning.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Alpha-Beta Pruning is an exact optimization of Minimax that tracks two bounds along the current DFS path: α (highest value MAX can already guarantee) and β (lowest value MIN can already guarantee). Any subtree where α ≥ β cannot influence the root decision and is pruned immediately.",
+    "terminology": [
+      {
+        "term": "α (Alpha)",
+        "meaning": "Best (highest) value MAX has found so far along the path from the root. Initialized to −∞; updated ONLY at MAX nodes."
+      },
+      {
+        "term": "β (Beta)",
+        "meaning": "Best (lowest) value MIN has found so far along the path from the root. Initialized to +∞; updated ONLY at MIN nodes."
+      },
+      {
+        "term": "Cutoff Condition (α ≥ β)",
+        "meaning": "Condition proving the current branch is strictly worse than (or no better than) an already guaranteed alternative."
+      },
+      {
+        "term": "Move Ordering",
+        "meaning": "Inspecting strong moves first maximizes pruning, cutting complexity toward O(b^(m/2))."
+      }
+    ],
+    "intuition": "If you already found one move guaranteeing you at least +5 (α = 5), and while inspecting a second move your opponent already has a reply limiting you to +2 (β = 2), there is zero reason to inspect the opponent's remaining replies—you'd never pick that second move anyway!",
+    "howItWorks": "Pass (α, β) down from parent to child. At a MAX node update v = max(v, child) and α = max(α, v); if α ≥ β prune remaining children. At a MIN node update v = min(v, child) and β = min(β, v); if α ≥ β prune remaining children.",
+    "whyUsed": "Returns the EXACT same root value and move as full Minimax while skipping huge swaths of irrelevant branches.",
+    "whenToApply": "Every adversarial-search exam problem asking which leaves are pruned and what final α/β bounds occur."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Pass α and β *down* the tree. Pass node values *up* the tree. MAX nodes change α and MIN nodes change β. *Prune when α ≥ β.*",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Step | Node | What happens | α | β |\n| --- | --- | --- | --- | --- |\n| 1 | A | Start. Pass α and β down to B, and then to D. | −∞ | +∞ |\n| 2 | D (MAX) | max(2, 3) = 3. The value of D is *3*. | 3 | +∞ |\n| 3 | B (MIN) | min(+∞, 3) = 3. Pass α and β down to E. | −∞ | 3 |\n| 4 | E (MAX) | The first child is 5, so α = 5. Now α ≥ β, so *prune 9*. The value of E is 5. | 5 | 3 |\n| 5 | B (MIN) | min(3, 5) = 3. The value of B is *3*. | −∞ | 3 |\n| 6 | A (MAX) | max(−∞, 3) = 3. Pass α and β down to C, and then to F. | 3 | +∞ |\n| 7 | F (MAX) | max(0, 1) = 1. The value of F is *1*. α stays 3. | 3 | +∞ |\n| 8 | C (MIN) | min(+∞, 1) = 1. Now α ≥ β, so *prune G*. The value of C is *1*. | 3 | 1 |\n| 9 | A (MAX) | max(3, 1) = 3. The value of A is *3*. | 3 | +∞ |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The value of A is *3*, and the best move for MAX is to go to *B*. Three leaves (9, 7 and 5) were never checked.",
+      "result": "The value of A is 3, and the best move for MAX is to go to B. Three leaves (9, 7 and 5) were never checked."
+    }
+  ],
+  "conclusion": "The value of A is *3*, and the best move for MAX is to go to *B*. Three leaves (9, 7 and 5) were never checked.",
+  "diagram": {
+    "kind": "game-tree",
+    "title": "Game Tree — Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Alpha-Beta Pruning: Complete Trace on a 3-Ply Tree.",
+    "barData": [
+      {
+        "label": "2",
+        "value": 3
+      },
+      {
+        "label": "3",
+        "value": 3
+      },
+      {
+        "label": "4",
+        "value": 3
+      },
+      {
+        "label": "5",
+        "value": 3
+      },
+      {
+        "label": "6",
+        "value": 3
+      },
+      {
+        "label": "7",
+        "value": 3
+      },
+      {
+        "label": "8",
+        "value": 1
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/gaming-ai/diagrams/alpha-beta-pruning.png",
+      "alt": "Alpha-beta pruning game tree diagram showing pruned branches",
+      "caption": "Alpha-beta pruning cuts off subtrees that cannot improve the current player's guaranteed score.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "STjW3eH0Cik",
+    "title": "6. Search: Games, Minimax, and Alpha-Beta (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=STjW3eH0Cik",
+    "teaches": "Derives minimax value propagation for two-player zero-sum games and demonstrates alpha-beta cutoffs."
+  },
+  "workedExample": {
+    "title": "Alpha-Beta Trace on a 2-Ply Tree with 3 Branches",
+    "given": "Root A (MAX) has MIN children B, C, D. Leaves: B:(6, 9, 4), C:(3, 10, 12), D:(7, 5, 8).",
+    "required": "Trace α and β left-to-right, find the root value, and identify every pruned leaf.",
+    "steps": [
+      {
+        "label": "Step 1: Evaluate B (MIN) with α=−∞, β=+∞",
+        "detail": "Check 6 (β=6), check 9 (β=6), check 4 (β=4). B returns 4 → Root A updates α = max(−∞, 4) = 4."
+      },
+      {
+        "label": "Step 2: Enter C (MIN) with α=4, β=+∞",
+        "detail": "Check first leaf 3 → β = min(+∞, 3) = 3. Now α = 4 ≥ β = 3! PRUNE leaves 10 and 12 immediately. C returns 3."
+      },
+      {
+        "label": "Step 3: Enter D (MIN) with α=4, β=+∞",
+        "detail": "Check 7 (β=7), check 5 (β=5), check 8 (β=5). Since β never dropped to ≤ 4, no pruning occurs in D. D returns 5."
+      },
+      {
+        "label": "Step 4: Root A finishes",
+        "detail": "A = max(4, 3, 5) = 5 (α updated to 5). Optimal move: A → D."
+      }
+    ],
+    "finalAnswer": "Root value = 5 (move D). Pruned leaves: 10 and 12 (7 of 9 leaves checked).",
+    "explanation": "Notice we did NOT prune in D because 7 > 4 and 5 > 4 — β must satisfy β ≤ α to cut off."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Updating α at a MIN node or β at a MAX node—remember MAX updates ONLY α, MIN updates ONLY β!",
+      "Forgetting to pass updated (α, β) bounds DOWN to newly entered children (or accidentally passing child updates sideways to siblings without going through the parent).",
+      "Using strict inequality α > β instead of α ≥ β (standard alpha-beta prunes on α ≥ β!)."
+    ],
+    "examTips": [
+      "Draw a red slash across pruned edges and explicitly list 'Pruned leaves: …' at the end of your solution.",
+      "Double-check your final root answer with plain Minimax—Alpha-Beta MUST produce the exact same root value!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on adversarial search and look for Find the value of A with alpha-beta pruning.",
+    "approachSummary": "Pass (α, β) down from parent to child. At a MAX node update v = max(v, child) and α = max(α, v); if α ≥ β prune remaining children. At a MIN node update v = min(v, child) and β = min(β, v); if α ≥ β prune remaining children."
+  },
+  "practice": [
+    {
+      "id": "unit-1-alpha-beta-q1",
+      "difficulty": "beginner",
+      "question": "Which condition triggers pruning inside Alpha-Beta search?",
+      "options": [
+        "α < β",
+        "α ≥ β",
+        "α + β = 0",
+        "α = −∞"
+      ],
+      "answerIndex": 1,
+      "hint": "Pruning happens when MAX's guaranteed floor meets or exceeds MIN's guaranteed ceiling.",
+      "explanation": "Whenever α ≥ β (or v ≥ β at MAX / v ≤ α at MIN), remaining siblings cannot alter the optimal choice."
+    },
+    {
+      "id": "unit-1-alpha-beta-q2",
+      "difficulty": "intermediate",
+      "question": "At a MIN node called with α = 6, β = +∞, the children's leaves are (8, 5, 11, 2). Which leaves are pruned?",
+      "options": [
+        "None",
+        "Only 2",
+        "11 and 2",
+        "5, 11, and 2"
+      ],
+      "answerIndex": 2,
+      "hint": "Update β after each leaf left-to-right and check α ≥ β.",
+      "explanation": "After 8: β = 8 (6 < 8, continue). After 5: β = 5. Now α = 6 ≥ β = 5 → prune remaining leaves 11 and 2!"
+    },
+    {
+      "id": "unit-1-alpha-beta-q3",
+      "difficulty": "exam-level",
+      "question": "With optimal move ordering, roughly how much deeper can Alpha-Beta search compared to plain Minimax in the same number of node evaluations?",
+      "options": [
+        "10% deeper",
+        "About twice as deep (effective branching factor √b)",
+        "Four times as deep",
+        "Same depth"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare O(b^m) against O(b^(m/2)).",
+      "explanation": "O(b^(m/2)) = O((√b)^m) reduces the effective branching factor from b to √b, roughly doubling searchable depth."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "minimax-value",
+      "name": "Minimax Value Function",
+      "latex": "\\text{MINIMAX}(s) = \\begin{cases} \\text{UTILITY}(s) & \\text{if TERMINAL}(s) \\\\ \\max_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MAX} \\\\ \\min_{a \\in A(s)} \\text{MINIMAX}(\\text{RESULT}(s, a)) & \\text{if PLAYER}(s) = \\text{MIN} \\end{cases}",
+      "meaning": "Recursively backs up optimal payoffs assuming MAX maximizes and opponent MIN minimizes at alternating plies."
+    },
+    {
+      "id": "alphabeta-complexity",
+      "name": "Alpha-Beta Cutoff & Best-Case Complexity",
+      "latex": "\\text{Prune when } \\alpha \\ge \\beta, \\qquad T_{\\text{best}} = O\\!\\left(b^{m/2}\\right) = O\\!\\left((\\sqrt{b})^m\\right)",
+      "meaning": "Cuts off subtrees that cannot beat an already-found alternative, roughly doubling searchable ply depth under optimal move ordering."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Alpha-Beta Pruning on a Two-Level Tree",
+      "path": "/problems/unit-01/alpha-beta-short",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Arc Consistency on Inequality Constraint (X > Y)",
+      "path": "/problems/unit-01/arc-greater",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-alpha-beta-short",
+      "slug": "alpha-beta-short",
+      "unitSlug": "unit-01",
+      "title": "Alpha-Beta Pruning on a Two-Level Tree",
+      "difficulty": "intermediate",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/alpha-beta-short"
+    },
+    {
+      "id": "unit-1-minimax",
+      "slug": "minimax",
+      "unitSlug": "unit-01",
+      "title": "Minimax Algorithm on a Two-Level Game Tree",
+      "difficulty": "beginner",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/minimax"
+    },
+    {
+      "id": "unit-1-tic-tac-toe",
+      "slug": "tic-tac-toe",
+      "unitSlug": "unit-01",
+      "title": "Endgame Game Tree Analysis: Tic-Tac-Toe",
+      "difficulty": "intermediate",
+      "topicTitle": "Adversarial Search",
+      "path": "/problems/unit-01/tic-tac-toe"
+    },
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    }
+  ]
+}

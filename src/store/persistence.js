@@ -1,6 +1,8 @@
 /**
  * Multi-layer persistence for AI & ML Atlas:
- * - IndexedDB (versioned schema v1) for structured progress, quiz scores, and per-lesson reading positions
+ * - IndexedDB (versioned schema v1, backward-compatible v2 payload) for structured progress,
+ *   quiz scores, per-lesson & per-problem reading positions, practice attempts, revision history,
+ *   and formula bookmarks
  * - LocalStorage for synchronous first-paint hydration and lightweight UI preferences
  * - Minimal preference cookie (< 200 bytes, no personal data) for autoNext & lastLesson
  */
@@ -13,7 +15,7 @@ const LS_KEY = "aiml-atlas-progress-v2";
 const COOKIE_NAME = "aiml_prefs";
 
 export const DEFAULT_STATE = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   updatedAt: 0,
   completed: [],
   bookmarks: [],
@@ -23,6 +25,19 @@ export const DEFAULT_STATE = {
   preferences: {
     autoNext: true,
   },
+  // Problems Hub persistence
+  problemCompleted: [],
+  problemBookmarks: [],
+  problemRecent: [],
+  problemReadingPositions: {}, // { [problemId]: { scrollY: number, scrollPct: number, updatedAt: number } }
+  practiceAttempts: {}, // { [questionId]: { problemId, unit, difficulty, question, selectedIndex, correctIndex, isCorrect, attempts, updatedAt } }
+  revisionHistory: {
+    lastVisitedAt: 0,
+    reviewedUnits: [],
+    reviewedProblems: [],
+    lastMode: "all",
+  },
+  formulaBookmarks: [],
 };
 
 function openDB() {
@@ -46,8 +61,9 @@ function openDB() {
 export function normalizeState(raw) {
   if (!raw || typeof raw !== "object") return { ...DEFAULT_STATE };
   const dedupe = (arr) => (Array.isArray(arr) ? [...new Set(arr)] : []);
+  const rev = raw.revisionHistory && typeof raw.revisionHistory === "object" ? raw.revisionHistory : {};
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: typeof raw.updatedAt === "number" ? raw.updatedAt : Date.now(),
     completed: dedupe(raw.completed),
     bookmarks: dedupe(raw.bookmarks),
@@ -59,6 +75,22 @@ export function normalizeState(raw) {
       autoNext:
         typeof raw.preferences?.autoNext === "boolean" ? raw.preferences.autoNext : true,
     },
+    problemCompleted: dedupe(raw.problemCompleted),
+    problemBookmarks: dedupe(raw.problemBookmarks),
+    problemRecent: dedupe(raw.problemRecent).slice(0, 12),
+    problemReadingPositions:
+      raw.problemReadingPositions && typeof raw.problemReadingPositions === "object"
+        ? raw.problemReadingPositions
+        : {},
+    practiceAttempts:
+      raw.practiceAttempts && typeof raw.practiceAttempts === "object" ? raw.practiceAttempts : {},
+    revisionHistory: {
+      lastVisitedAt: typeof rev.lastVisitedAt === "number" ? rev.lastVisitedAt : 0,
+      reviewedUnits: dedupe(rev.reviewedUnits),
+      reviewedProblems: dedupe(rev.reviewedProblems),
+      lastMode: typeof rev.lastMode === "string" ? rev.lastMode : "all",
+    },
+    formulaBookmarks: dedupe(raw.formulaBookmarks),
   };
 }
 

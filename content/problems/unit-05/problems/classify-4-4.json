@@ -1,0 +1,278 @@
+{
+  "id": "unit-5-classify-4-4",
+  "slug": "classify-4-4",
+  "unit": 5,
+  "unitSlug": "unit-05",
+  "unitTitle": "Ensemble techniques and unsupervised learning",
+  "order": 5,
+  "title": "2D KNN Classification for K = 1, K = 3, and K = 5",
+  "originalTitle": "The new point and its neighbours",
+  "topicSlug": "k-nearest-neighbours",
+  "topicTitle": "K-Nearest Neighbours",
+  "lessonPath": "/learn/unit-5/k-nearest-neighbours",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 11,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute Euclidean, Manhattan, and Hamming distances between feature vectors cleanly",
+      "Sort training points by distance and classify via K-nearest majority vote (or average for regression)",
+      "Explain how small K (overfits noise) vs large K (oversmooths) controls bias and variance"
+    ],
+    "prerequisites": [
+      "Pythagorean distance formula",
+      "Sorting and majority voting"
+    ],
+    "realWorldRelevance": "KNN and approximate nearest-neighbour search (HNSW/FAISS) power modern vector databases, RAG semantic retrieval, and recommendation engines."
+  },
+  "statement": {
+    "fullMarkdown": "Category A has the points (1, 2), (2, 3), (3, 1) and (3, 3). Category B has the points (5, 4), (6, 6), (7, 7) and (8, 6). Classify the new point (4, 4) with K = 1, 3 and 5.",
+    "given": "Category A has the points (1, 2), (2, 3), (3, 1) and (3, 3). Category B has the points (5, 4), (6, 6), (7, 7) and (8, 6).",
+    "find": "Classify the new point (4, 4) with K = 1, 3 and 5.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "K-Nearest Neighbours is a non-parametric, lazy learning algorithm: it stores the training set without fitting parameters and predicts for any query x by finding its K closest training points—taking majority vote for classification or arithmetic mean for regression.",
+    "terminology": [
+      {
+        "term": "Euclidean Distance (L2)",
+        "meaning": "Straight-line distance √Σ(xᵢ − yᵢ)²."
+      },
+      {
+        "term": "Manhattan Distance (L1)",
+        "meaning": "Grid/city-block distance Σ|xᵢ − yᵢ|."
+      },
+      {
+        "term": "Hamming Distance",
+        "meaning": "Count of positions where two categorical/binary tuples differ."
+      },
+      {
+        "term": "Lazy Learner",
+        "meaning": "O(1) training time, but O(Nd) query time since distances are computed at prediction time."
+      }
+    ],
+    "intuition": "'Tell me who your K closest neighbours are, and I'll tell you what class you belong to.' Using K = 1 trusts one noisy neighbour; using huge K just votes for the biggest class globally!",
+    "howItWorks": "1) Compute exact distance from query point to every training point. 2) Sort ascending by distance. 3) Pick the top K rows. 4) Count class votes (classification) or average target values (regression).",
+    "whyUsed": "Naturally forms flexible non-linear decision boundaries with zero model-form assumptions.",
+    "whenToApply": "Distance metric comparisons, 2D KNN classification across multiple K values, and KNN regression."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "1. Find the Euclidean distance from (4, 4) to every training point.\n2. Put the points in order of distance.\n3. Take the K nearest points, and count their categories.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "1. Find the distances, and put them in order.\n\n| Rank | Point | Distance to (4, 4) | Category |\n| --- | --- | --- | --- |\n| 1 | (5, 4) | √(1 + 0) = 1.00 | B |\n| 2 | (3, 3) | √(1 + 1) = 1.41 | A |\n| 3 | (2, 3) | √(4 + 1) = 2.24 | A |\n| 4 | (6, 6) | √(4 + 4) = 2.83 | B |\n| 5 | (3, 1) | √(1 + 9) = 3.16 | A |\n| 6 | (1, 2) | √(9 + 4) = 3.61 | A |\n| 7 | (7, 7) | √(9 + 9) = 4.24 | B |\n| 8 | (8, 6) | √(16 + 4) = 4.47 | B |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "K = 1: the nearest point is B",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "2. K = 1: the nearest point is B.\n3. K = 3: the neighbours are B, A and A. A has 2 votes and B has 1.\n4. K = 5: the neighbours are B, A, A, B and A. A has 3 votes and B has 2.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "With K = 1 the answer is *B*. With K = 3 and K = 5, the answer is *A\\*. With K = 1, one close point decides everything, so the result is sensitive to noise.",
+      "result": "With K = 1 the answer is B. With K = 3 and K = 5, the answer is A\\. With K = 1, one close point decides everything, so the result is sensitive to noise."
+    }
+  ],
+  "conclusion": "With K = 1 the answer is *B*. With K = 3 and K = 5, the answer is *A\\*. With K = 1, one close point decides everything, so the result is sensitive to noise.",
+  "diagram": {
+    "kind": "knn-plot",
+    "title": "Plot — 2D KNN Classification for K = 1, K = 3, and K = 5",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in 2D KNN Classification for K = 1, K = 3, and K = 5.",
+    "barData": [
+      {
+        "label": "1",
+        "value": 1
+      },
+      {
+        "label": "2",
+        "value": 1
+      },
+      {
+        "label": "3",
+        "value": 4
+      },
+      {
+        "label": "4",
+        "value": 4
+      },
+      {
+        "label": "5",
+        "value": 1
+      },
+      {
+        "label": "6",
+        "value": 9
+      },
+      {
+        "label": "7",
+        "value": 9
+      },
+      {
+        "label": "8",
+        "value": 16
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/diagrams/knn-classification.png",
+      "alt": "K-nearest neighbours diagram showing classification changing between k=3 and k=5",
+      "caption": "K-nearest neighbours classifies a query point by majority vote among its K closest training neighbours.",
+      "type": "diagram",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "HVXime0nQeI",
+    "title": "StatQuest: K-Nearest Neighbors, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=HVXime0nQeI",
+    "teaches": "Shows distance computation, choosing odd K, tie-breaking, and how K controls boundary smoothness."
+  },
+  "workedExample": {
+    "title": "Euclidean, Manhattan, and Hamming Distances + KNN Prediction",
+    "given": "Points A(0,0)→Red, B(3,0)→Blue, C(0,4)→Blue, D(2,2)→Red. Query q = (1, 1).",
+    "required": "Compute Euclidean & Manhattan distance from q=(1,1) to C(0,4), and classify q with K = 3 (Euclidean).",
+    "steps": [
+      {
+        "label": "Step 1: Distances from (1,1) to all points",
+        "detail": "d(A)=√(1+1)=1.41 (Red); d(D)=√(1+1)=1.41 (Red); d(B)=√(4+1)=2.24 (Blue); d(C)=√(1+9)=3.16 (Blue)."
+      },
+      {
+        "label": "Step 2: Manhattan distance to C(0,4)",
+        "detail": "|1−0| + |1−4| = 1 + 3 = 4 (vs Euclidean 3.16)."
+      },
+      {
+        "label": "Step 3: Top K = 3 nearest neighbours",
+        "detail": "A (1.41, Red), D (1.41, Red), B (2.24, Blue) → 2 Red vs 1 Blue ⇒ Predict Red!"
+      }
+    ],
+    "finalAnswer": "To C: Euclidean = 3.16, Manhattan = 4. For K = 3, query (1, 1) is classified as Red.",
+    "explanation": "Choosing an odd K (like 3 or 5) prevents 50/50 ties in binary classification."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to scale features before running KNN—a feature in thousands (salary) will drown out a feature in units (age)!",
+      "Forgetting to sort ALL training points before picking the K nearest."
+    ],
+    "examTips": [
+      "For binary KNN, always note why odd K (1, 3, 5) is preferred to avoid voting ties."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on k-nearest neighbours and look for Classify the new point (4, 4) with K = 1, 3 and 5.",
+    "approachSummary": "1) Compute exact distance from query point to every training point. 2) Sort ascending by distance. 3) Pick the top K rows. 4) Count class votes (classification) or average target values (regression)."
+  },
+  "practice": [
+    {
+      "id": "unit-5-classify-4-4-q1",
+      "difficulty": "beginner",
+      "question": "What is the Hamming distance between categorical vectors (sunny, hot, high) and (sunny, cool, normal)?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 2,
+      "hint": "Count how many positions do NOT match.",
+      "explanation": "Position 1 matches (sunny = sunny); positions 2 and 3 differ → Hamming distance = 2."
+    },
+    {
+      "id": "unit-5-classify-4-4-q2",
+      "difficulty": "intermediate",
+      "question": "In KNN regression, the 4 nearest houses to a query have prices 30, 34, 38, and 42 lakh. What price does K = 4 KNN predict?",
+      "options": [
+        "34 lakh",
+        "36 lakh",
+        "38 lakh",
+        "144 lakh"
+      ],
+      "answerIndex": 1,
+      "hint": "Take the arithmetic mean of the 4 neighbour targets.",
+      "explanation": "(30 + 34 + 38 + 42) / 4 = 144 / 4 = 36 lakh."
+    },
+    {
+      "id": "unit-5-classify-4-4-q3",
+      "difficulty": "exam-level",
+      "question": "How do Bias and Variance change as K increases from K = 1 toward K = N in KNN?",
+      "options": [
+        "Bias decreases, Variance increases",
+        "Bias increases (smoother, simpler boundary), Variance decreases (less sensitive to noise)",
+        "Both decrease to 0",
+        "Neither changes"
+      ],
+      "answerIndex": 1,
+      "hint": "At K = 1, training error is 0 (wiggly overfit boundary); at K = N, every query predicts the same majority class.",
+      "explanation": "Larger K averages more neighbours, shrinking variance while raising bias."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "distance-metrics",
+      "name": "Euclidean, Manhattan & Hamming Distance",
+      "latex": "d_2(\\mathbf{x}, \\mathbf{y}) = \\sqrt{\\sum_{i=1}^{d}(x_i - y_i)^2}, \\quad d_1(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\lvert x_i - y_i \\rvert, \\quad d_H(\\mathbf{x}, \\mathbf{y}) = \\sum_{i=1}^{d} \\mathbb{1}[x_i \\ne y_i]",
+      "meaning": "Core similarity measures for KNN, K-Means, and categorical comparison."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "KNN Classification Sensitivity to K = 3 vs K = 5",
+      "path": "/problems/unit-05/classify-3-3",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Combining Classifier Scores: Sum, Median, Min, Max, Product & Weighted",
+      "path": "/problems/unit-05/combining-rules",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-05"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-5-classify-3-3",
+      "slug": "classify-3-3",
+      "unitSlug": "unit-05",
+      "title": "KNN Classification Sensitivity to K = 3 vs K = 5",
+      "difficulty": "intermediate",
+      "topicTitle": "K-Nearest Neighbours",
+      "path": "/problems/unit-05/classify-3-3"
+    },
+    {
+      "id": "unit-5-distances",
+      "slug": "distances",
+      "unitSlug": "unit-05",
+      "title": "Euclidean, Manhattan and Hamming Distance Metrics",
+      "difficulty": "beginner",
+      "topicTitle": "K-Nearest Neighbours",
+      "path": "/problems/unit-05/distances"
+    },
+    {
+      "id": "unit-5-knn-regression",
+      "slug": "knn-regression",
+      "unitSlug": "unit-05",
+      "title": "KNN Regression Prediction by Neighbour Averaging",
+      "difficulty": "beginner",
+      "topicTitle": "K-Nearest Neighbours",
+      "path": "/problems/unit-05/knn-regression"
+    },
+    {
+      "id": "unit-5-adaboost-first-update",
+      "slug": "adaboost-first-update",
+      "unitSlug": "unit-05",
+      "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+      "difficulty": "exam-level",
+      "topicTitle": "Boosting",
+      "path": "/problems/unit-05/adaboost-first-update"
+    }
+  ]
+}

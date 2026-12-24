@@ -1,0 +1,241 @@
+{
+  "id": "unit-1-peas-taxi",
+  "slug": "peas-taxi",
+  "unit": 1,
+  "unitSlug": "unit-01",
+  "unitTitle": "Problem solving",
+  "order": 30,
+  "title": "PEAS Formulation: Automated Taxi",
+  "originalTitle": "peas taxi",
+  "topicSlug": "intelligent-agents",
+  "topicTitle": "Intelligent Agents",
+  "lessonPath": "/learn/unit-1/intelligent-agents",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Formally specify an intelligent agent's task environment using PEAS (Performance, Environment, Actuators, Sensors)",
+      "Distinguish rationality (maximizing expected performance given percept history) from omniscience",
+      "Classify environment properties such as observability, determinism, and dynamism"
+    ],
+    "prerequisites": [
+      "Basic definition of an intelligent agent",
+      "Difference between percepts and actions"
+    ],
+    "realWorldRelevance": "Before writing a single line of robotics or autonomous-vehicle software, systems engineers write a PEAS specification to align safety metrics, sensor hardware, and control actuators."
+  },
+  "statement": {
+    "fullMarkdown": "Write the PEAS description of an *automated taxi* (a self-driving car).",
+    "given": "Write the PEAS description of an automated taxi (a self-driving car).",
+    "find": "Write the PEAS description of an automated taxi (a self-driving car).",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "An intelligent agent perceives its environment through sensors and acts upon that environment through actuators. A rational agent chooses whichever action maximizes its expected performance measure given its percept sequence and built-in knowledge.",
+    "terminology": [
+      {
+        "term": "Performance Measure (P)",
+        "meaning": "External numerical criterion scoring how desirable the resulting sequence of environment states is."
+      },
+      {
+        "term": "Environment (E)",
+        "meaning": "The physical or virtual world in which the agent operates and faces uncertainty."
+      },
+      {
+        "term": "Actuators (A)",
+        "meaning": "Mechanisms through which the agent executes actions to change the world."
+      },
+      {
+        "term": "Sensors (S)",
+        "meaning": "Devices or inputs supplying percepts about the current state."
+      }
+    ],
+    "intuition": "Think of PEAS as the engineering contract for an AI system: P defines 'what does winning look like?', E defines 'where does it live?', A defines 'what hands/outputs does it have?', and S defines 'what eyes/inputs can it read?'.",
+    "howItWorks": "Write concrete, measurable items under each of the four headings. For rationality analysis, simulate the agent step by step from the initial state, track percepts, actions, and points earned, and compare against alternative policies.",
+    "whyUsed": "Clear PEAS specifications prevent ambiguous objectives (e.g., maximizing speed while ignoring safety) and directly determine which AI algorithm family fits the task.",
+    "whenToApply": "Use at the beginning of every agent design exam question or when evaluating whether an agent's behavior is rational under a given scoring rule."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Ask one question for each letter. How do we measure success? Where does the agent work? What does it use to act? What does it use to sense?",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Part | Automated taxi |\n| --- | --- |\n| *Performance measure* | Safe, fast, legal, comfortable trip; maximum profit |\n| *Environment* | Roads, other traffic, pedestrians, customers |\n| *Actuators* | Steering, accelerator, brake, signal, horn, display |\n| *Sensors* | Cameras, sonar, speedometer, GPS, odometer, engine sensors, keyboard |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The table is the PEAS description. Some goals conflict: a *faster* trip can be less *safe*. So the performance measure must say how important each one is.",
+      "result": "The table is the PEAS description. Some goals conflict: a faster trip can be less safe. So the performance measure must say how important each one is."
+    }
+  ],
+  "conclusion": "The table is the PEAS description. Some goals conflict: a *faster* trip can be less *safe*. So the performance measure must say how important each one is.",
+  "diagram": {
+    "kind": "agent-loop",
+    "title": "Visual Explanation — PEAS Formulation: Automated Taxi",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in PEAS Formulation: Automated Taxi.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/diagrams/reinforcement-learning-loop.png",
+      "alt": "Reinforcement learning agent-environment feedback loop with states, actions, and rewards",
+      "caption": "Agent–Environment interaction loop: actions change the environment state and yield scalar rewards.",
+      "type": "diagram",
+      "license": "CC0"
+    }
+  },
+  "video": {
+    "id": "TjZBTDzGeGg",
+    "title": "1. Introduction and Scope (MIT 6.034)",
+    "source": "MIT OpenCourseWare · Prof. Patrick Winston",
+    "url": "https://www.youtube.com/watch?v=TjZBTDzGeGg",
+    "teaches": "Frames intelligent agents, goal-driven reasoning, and how AI problem formulation works from first principles."
+  },
+  "workedExample": {
+    "title": "PEAS Specification for a Medical Diagnosis System",
+    "given": "Design a PEAS description for a clinical decision-support system that assists doctors in diagnosing respiratory illnesses.",
+    "required": "Identify Performance measure, Environment, Actuators, and Sensors, plus key environment properties.",
+    "steps": [
+      {
+        "label": "Performance Measure (P)",
+        "detail": "Diagnostic accuracy, patient recovery rate, minimizing false negatives on critical conditions, low testing cost, and legal/clinical safety compliance."
+      },
+      {
+        "label": "Environment (E)",
+        "detail": "Patients, hospital EHR databases, laboratory instruments, attending physicians, and medical guidelines."
+      },
+      {
+        "label": "Actuators (A)",
+        "detail": "Display ranked differential diagnoses, recommend confirmatory lab tests, highlight drug interactions, and output confidence explanations."
+      },
+      {
+        "label": "Sensors (S)",
+        "detail": "Keyboard/EHR intake of symptoms, vital-sign monitors, blood-panel results, and chest X-ray / CT imaging feeds."
+      },
+      {
+        "label": "Environment Properties",
+        "detail": "Partially observable (hidden internal physiology), stochastic (uncertain treatment outcomes), sequential, dynamic, and continuous."
+      }
+    ],
+    "finalAnswer": "PEAS cleanly separates clinical goals (P) from hospital context (E), recommendation outputs (A), and diagnostic measurements (S).",
+    "explanation": "Notice that the doctor and patient are part of the environment—never put 'software code' or 'CPU' inside Sensors or Actuators."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Confusing rationality with perfection or omniscience: a rational agent only uses information in its percept history, not future crystal-ball outcomes.",
+      "Listing internal algorithms (like 'neural network') under Actuators or Sensors instead of physical/interface inputs and outputs.",
+      "Writing vague performance measures such as 'work well' instead of measurable objectives like safety, time, cost, and accuracy."
+    ],
+    "examTips": [
+      "Present PEAS in a crisp 4-row table—examiners award marks directly per letter (P, E, A, S).",
+      "Always pair rationality questions with explicit state-by-state score arithmetic so every point gained or spent is visible."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on intelligent agents and look for Write the PEAS description of an automated taxi (a self-driving car).",
+    "approachSummary": "Write concrete, measurable items under each of the four headings. For rationality analysis, simulate the agent step by step from the initial state, track percepts, actions, and points earned, and compare against alternative policies."
+  },
+  "practice": [
+    {
+      "id": "unit-1-peas-taxi-q1",
+      "difficulty": "beginner",
+      "question": "In a PEAS specification for an automated chess-playing robot arm, which item belongs under Actuators?",
+      "options": [
+        "Overhead board camera",
+        "Win/loss Elo rating",
+        "Mechanical gripper moving chess pieces",
+        "The opponent player"
+      ],
+      "answerIndex": 2,
+      "hint": "Actuators are what physically or digitally change the environment.",
+      "explanation": "The mechanical gripper executes moves on the board (Actuator). The camera is a Sensor, the rating is Performance, and the opponent is part of the Environment."
+    },
+    {
+      "id": "unit-1-peas-taxi-q2",
+      "difficulty": "intermediate",
+      "question": "A vacuum agent earns +10 per clean square per step and pays −1 per movement step. Starting on clean square A when square B is dirty, what is the rational first action?",
+      "options": [
+        "Suck on A",
+        "NoOp on A forever",
+        "Move Right to B",
+        "Randomly choose between Suck and Left"
+      ],
+      "answerIndex": 2,
+      "hint": "Compare cumulative score over the next 2+ steps.",
+      "explanation": "Moving Right costs −1 once, then sucking B cleans both squares so every subsequent step earns +20 instead of +10, quickly beating staying idle."
+    },
+    {
+      "id": "unit-1-peas-taxi-q3",
+      "difficulty": "exam-level",
+      "question": "Why can a rational agent still take an action that leads to an unexpectedly bad outcome?",
+      "options": [
+        "Because rationality only maximizes expected performance given available percepts, not actual future outcomes",
+        "Because rational agents ignore their performance measure",
+        "Because all environments are deterministic",
+        "Because rational agents cannot learn from percepts"
+      ],
+      "answerIndex": 0,
+      "hint": "Recall the distinction between rationality and omniscience.",
+      "explanation": "Omniscience knows the true outcome in advance and is impossible in stochastic or partially observable environments; rationality maximizes expected utility based on current percept history."
+    }
+  ],
+  "formulas": [],
+  "navigation": {
+    "prev": {
+      "title": "Missionaries and Cannibals River Crossing",
+      "path": "/problems/unit-01/missionaries",
+      "difficulty": "intermediate"
+    },
+    "next": {
+      "title": "Constraint Propagation (MAC / Arc Consistency) on Map",
+      "path": "/problems/unit-01/propagation-map",
+      "difficulty": "exam-level"
+    },
+    "unitPath": "/problems/unit-01"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-1-rational-vacuum",
+      "slug": "rational-vacuum",
+      "unitSlug": "unit-01",
+      "title": "Rational Vacuum Cleaner Agent Analysis",
+      "difficulty": "beginner",
+      "topicTitle": "Intelligent Agents",
+      "path": "/problems/unit-01/rational-vacuum"
+    },
+    {
+      "id": "unit-1-a-star-graph",
+      "slug": "a-star-graph",
+      "unitSlug": "unit-01",
+      "title": "A* Search from S to G (Step-by-Step Open List)",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-graph"
+    },
+    {
+      "id": "unit-1-a-star-romania",
+      "slug": "a-star-romania",
+      "unitSlug": "unit-01",
+      "title": "A* vs Greedy Search on the Romania Road Map",
+      "difficulty": "exam-level",
+      "topicTitle": "Informed Search",
+      "path": "/problems/unit-01/a-star-romania"
+    },
+    {
+      "id": "unit-1-ac3-chain",
+      "slug": "ac3-chain",
+      "unitSlug": "unit-01",
+      "title": "AC-3 Algorithm on Constraint Chain X < Y < Z",
+      "difficulty": "exam-level",
+      "topicTitle": "Constraint Satisfaction Problems",
+      "path": "/problems/unit-01/ac3-chain"
+    }
+  ]
+}

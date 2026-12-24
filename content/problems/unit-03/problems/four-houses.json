@@ -1,0 +1,279 @@
+{
+  "id": "unit-3-four-houses",
+  "slug": "four-houses",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 9,
+  "title": "Full Regression Error Audit: MAE, MSE, RMSE & R²",
+  "originalTitle": "Actual and predicted prices",
+  "topicSlug": "regression-and-classification",
+  "topicTitle": "Regression and Classification",
+  "lessonPath": "/learn/unit-3/regression-and-classification",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 10,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute MAE, MSE, RMSE, and R² cleanly from actual (y) and predicted (ŷ) tables",
+      "Interpret why MSE/RMSE penalize large outliers more severely than MAE",
+      "Understand R² as the fraction of target variance explained relative to predicting the mean ȳ"
+    ],
+    "prerequisites": [
+      "Summation notation Σ",
+      "Mean and variance"
+    ],
+    "realWorldRelevance": "Regression loss metrics govern demand forecasting, real-estate valuation, battery-life prediction, and model selection."
+  },
+  "statement": {
+    "fullMarkdown": "A model predicts the prices of four houses, in lakhs of rupees. Find the MAE, MSE, RMSE and R².\n\n| House | Actual price y | Predicted price ŷ |\n| --- | --- | --- |\n| 1 | 50 | 52 |\n| 2 | 60 | 57 |\n| 3 | 70 | 71 |\n| 4 | 80 | 78 |",
+    "given": "A model predicts the prices of four houses, in lakhs of rupees. Actual price y --- 50 60 70 80",
+    "find": "Find the MAE, MSE, RMSE and R².",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Regression metrics quantify numerical prediction residuals eᵢ = yᵢ − ŷᵢ. MAE averages |eᵢ|, MSE averages eᵢ², RMSE = √MSE restores original units, and R² = 1 − SSE / SST measures variance explained over a constant-mean baseline.",
+    "terminology": [
+      {
+        "term": "Residual (eᵢ = yᵢ − ŷᵢ)",
+        "meaning": "Difference between true target yᵢ and model prediction ŷᵢ."
+      },
+      {
+        "term": "MSE & RMSE",
+        "meaning": "Mean Squared Error averages squared residuals; RMSE takes its square root back to original units."
+      },
+      {
+        "term": "MAE",
+        "meaning": "Mean Absolute Error averages |yᵢ − ŷᵢ|; more robust to single extreme outliers."
+      },
+      {
+        "term": "R² (Coefficient of Determination)",
+        "meaning": "1 − Σ(yᵢ − ŷᵢ)² / Σ(yᵢ − ȳ)²; 1 is perfect, 0 equals guessing the mean ȳ."
+      }
+    ],
+    "intuition": "Squaring errors turns a 10-unit mistake into 100 (100× a 1-unit mistake!), so RMSE acts like an alarm bell for big misses, whereas MAE treats every unit of error equally.",
+    "howItWorks": "Compute residual (yᵢ − ŷᵢ), |yᵢ − ŷᵢ|, (yᵢ − ŷᵢ)², and (yᵢ − ȳ)² in a neat column table, sum each column, divide by n for MAE/MSE, take √MSE for RMSE, and compute 1 − SSE/SST for R².",
+    "whyUsed": "Gives an objective yardstick to compare competing regression models in both original units (RMSE/MAE) and dimensionless variance-explained scale (R²).",
+    "whenToApply": "Every continuous-target evaluation question."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Find the error y − ŷ for each house. Then use the formulas. Here n = 4 is the number of houses, and ȳ is the mean of the actual prices.\n\n- MAE = total of the error sizes ÷ n\n- MSE = total of the squared errors ÷ n\n- RMSE = √MSE\n- R² = 1 − (total of the squared errors) ÷ (total of (y − ȳ)²)",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "1. Fill in the table of errors.\n\n| y | ŷ | Error y − ŷ | Size of error | Squared error |\n| --- | --- | --- | --- | --- |\n| 50 | 52 | −2 | 2 | 4 |\n| 60 | 57 | 3 | 3 | 9 |\n| 70 | 71 | −1 | 1 | 1 |\n| 80 | 78 | 2 | 2 | 4 |\n| *Total* | | | *8* | *18* |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 3,
+      "title": "MAE = 8 ÷ 4 = 2",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "2. MAE = 8 ÷ 4 = 2.\n3. MSE = 18 ÷ 4 = 4.5.\n4. RMSE = √4.5 = 2.12.\n5. The mean price is ȳ = (50 + 60 + 70 + 80) ÷ 4 = 65.\n6. Total of (y − ȳ)² = (−15)² + (−5)² + 5² + 15² = 500.\n7. R² = 1 − 18 ÷ 500 = 0.964.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "MAE = *2*, MSE = *4.5*, RMSE = *2.12* and R² = *0.964*. The predictions are wrong by about 2 lakhs, and the model explains about 96% of the variation in price.",
+      "result": "MAE = 2, MSE = 4.5, RMSE = 2.12 and R² = 0.964. The predictions are wrong by about 2 lakhs, and the model explains about 96% of the variation in price."
+    }
+  ],
+  "conclusion": "MAE = *2*, MSE = *4.5*, RMSE = *2.12* and R² = *0.964*. The predictions are wrong by about 2 lakhs, and the model explains about 96% of the variation in price.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Plot — Full Regression Error Audit: MAE, MSE, RMSE & R²",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Full Regression Error Audit: MAE, MSE, RMSE & R².",
+    "barData": [
+      {
+        "label": "1",
+        "value": 52
+      },
+      {
+        "label": "2",
+        "value": 57
+      },
+      {
+        "label": "3",
+        "value": 71
+      },
+      {
+        "label": "4",
+        "value": 78
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/machine-learning/diagrams/linear-regression.png",
+      "alt": "Linear regression scatter plot with ordinary least squares best-fit line",
+      "caption": "Linear regression fits the line minimizing the sum of squared vertical residuals.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+    "teaches": "Explains ordinary least squares line fitting, squared residuals, and R² goodness-of-fit."
+  },
+  "workedExample": {
+    "title": "Evaluating Predictions on 3 Delivery Times (Minutes)",
+    "given": "Actual times y = [20, 30, 40] (mean ȳ = 30). Predicted times ŷ = [22, 27, 41].",
+    "required": "Compute MAE, MSE, RMSE, and R².",
+    "steps": [
+      {
+        "label": "Step 1: Compute residuals",
+        "detail": "e = [20−22, 30−27, 40−41] = [−2, +3, −1]."
+      },
+      {
+        "label": "Step 2: MAE",
+        "detail": "MAE = (|−2| + |3| + |−1|) / 3 = 6 / 3 = 2.0 minutes."
+      },
+      {
+        "label": "Step 3: MSE and RMSE",
+        "detail": "SSE = (−2)² + 3² + (−1)² = 4 + 9 + 1 = 14. MSE = 14 / 3 ≈ 4.67 min². RMSE = √4.67 ≈ 2.16 minutes."
+      },
+      {
+        "label": "Step 4: SST and R²",
+        "detail": "SST = (20−30)² + (30−30)² + (40−30)² = 100 + 0 + 100 = 200. R² = 1 − 14/200 = 1 − 0.07 = 0.93 (93%)."
+      }
+    ],
+    "finalAnswer": "MAE = 2.0 min, MSE = 4.67 min², RMSE = 2.16 min, R² = 0.93.",
+    "explanation": "The model explains 93% of delivery-time variance with typical error around 2 minutes."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Forgetting to take the square root of MSE when reporting RMSE.",
+      "Dividing SSE by n − 1 instead of n (standard ML MSE divides by n).",
+      "Assuming R² can never be negative—on a test set, a terrible model worse than predicting ȳ yields SSE > SST and R² < 0!"
+    ],
+    "examTips": [
+      "Check that RMSE ≥ MAE ALWAYS holds (by Jensen's inequality)—if your RMSE came out smaller than MAE, re-check your arithmetic!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on regression and classification and look for Find the MAE, MSE, RMSE and R².",
+    "approachSummary": "Compute residual (yᵢ − ŷᵢ), |yᵢ − ŷᵢ|, (yᵢ − ŷᵢ)², and (yᵢ − ȳ)² in a neat column table, sum each column, divide by n for MAE/MSE, take √MSE for RMSE, and compute 1 − SSE/SST for R²."
+  },
+  "practice": [
+    {
+      "id": "unit-3-four-houses-q1",
+      "difficulty": "beginner",
+      "question": "If three residuals are 0, 3, and −3, what is the MSE?",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "18"
+      ],
+      "answerIndex": 2,
+      "hint": "Square each residual, add them, and divide by 3.",
+      "explanation": "MSE = (0² + 3² + (−3)²) / 3 = (0 + 9 + 9) / 3 = 18 / 3 = 6."
+    },
+    {
+      "id": "unit-3-four-houses-q2",
+      "difficulty": "intermediate",
+      "question": "Why is RMSE always greater than or equal to MAE for any set of errors?",
+      "options": [
+        "Because squaring weights larger errors disproportionately before averaging and taking the square root",
+        "Because RMSE divides by n − 1",
+        "Because MAE can be negative",
+        "It is only true when R² > 0"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare (0, 4) → MAE = 2, RMSE = √8 ≈ 2.83.",
+      "explanation": "By Cauchy–Schwarz / Jensen's inequality, √(mean(e²)) ≥ mean(|e|), with equality only when all |eᵢ| are identical."
+    },
+    {
+      "id": "unit-3-four-houses-q3",
+      "difficulty": "exam-level",
+      "question": "A model achieves SSE = 250 on a test set whose total variance around the mean is SST = 200. What is its test R²?",
+      "options": [
+        "+0.25",
+        "−0.25",
+        "+0.80",
+        "0.00"
+      ],
+      "answerIndex": 1,
+      "hint": "Plug into R² = 1 − SSE / SST.",
+      "explanation": "R² = 1 − 250 / 200 = 1 − 1.25 = −0.25, meaning the model performs worse than simply guessing the mean ȳ for every point."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "mse-loss",
+      "name": "Mean Squared Error (MSE)",
+      "latex": "\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2, \\qquad \\text{SSE} = \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2",
+      "meaning": "Average squared residual; smooth, differentiable, and penalizes large errors quadratically."
+    },
+    {
+      "id": "rmse-mae",
+      "name": "Root Mean Squared Error (RMSE) & MAE",
+      "latex": "\\text{RMSE} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}, \\qquad \\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n}\\lvert y_i - \\hat{y}_i \\rvert",
+      "meaning": "Both report error in the original target units; always satisfies MAE ≤ RMSE."
+    },
+    {
+      "id": "r-squared",
+      "name": "Coefficient of Determination (R²)",
+      "latex": "R^2 = 1 - \\frac{\\text{SSE}}{\\text{SST}} = 1 - \\frac{\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}",
+      "meaning": "Fraction of target variance explained by the model (1 = perfect fit; 0 = no better than predicting ȳ)."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Association Rules: Support, Confidence & Lift (5 Baskets)",
+      "path": "/problems/unit-03/five-transactions",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Why Accuracy Misleads on Imbalanced Fraud Data",
+      "path": "/problems/unit-03/fraud-accuracy",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-fraud-accuracy",
+      "slug": "fraud-accuracy",
+      "unitSlug": "unit-03",
+      "title": "Why Accuracy Misleads on Imbalanced Fraud Data",
+      "difficulty": "beginner",
+      "topicTitle": "Regression and Classification",
+      "path": "/problems/unit-03/fraud-accuracy"
+    },
+    {
+      "id": "unit-3-spam-confusion",
+      "slug": "spam-confusion",
+      "unitSlug": "unit-03",
+      "title": "Confusion Matrix Metrics: Accuracy, Precision, Recall & F1",
+      "difficulty": "beginner",
+      "topicTitle": "Regression and Classification",
+      "path": "/problems/unit-03/spam-confusion"
+    },
+    {
+      "id": "unit-3-three-houses",
+      "slug": "three-houses",
+      "unitSlug": "unit-03",
+      "title": "Computing MSE and RMSE on House Prices",
+      "difficulty": "beginner",
+      "topicTitle": "Regression and Classification",
+      "path": "/problems/unit-03/three-houses"
+    },
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    }
+  ]
+}

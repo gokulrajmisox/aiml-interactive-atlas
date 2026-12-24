@@ -1,0 +1,254 @@
+{
+  "id": "unit-3-eight-baskets",
+  "slug": "eight-baskets",
+  "unit": 3,
+  "unitSlug": "unit-03",
+  "unitTitle": "Introduction to machine learning",
+  "order": 5,
+  "title": "Interpreting Lift > 1 vs Lift < 1 in Market Baskets",
+  "originalTitle": "Butter with and without bread",
+  "topicSlug": "unsupervised-learning",
+  "topicTitle": "Unsupervised Learning",
+  "lessonPath": "/learn/unit-3/unsupervised-learning",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 9,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Calculate Support, Confidence, and Lift for an association rule X → Y directly from transaction baskets",
+      "Interpret Lift > 1 (positive correlation), Lift = 1 (independence), and Lift < 1 (negative correlation)",
+      "Recognize why high Confidence alone can be misleading when item Y is already very common"
+    ],
+    "prerequisites": [
+      "Basic fractions and conditional probability"
+    ],
+    "realWorldRelevance": "Association rule mining drives supermarket product placement, e-commerce 'Frequently Bought Together' widgets, and co-prescribed drug interaction mining."
+  },
+  "statement": {
+    "fullMarkdown": "A shop has 8 baskets. Find the support, confidence and lift of the rule *bread → butter*.\n\n| Basket | Items |\n| --- | --- |\n| 1 | bread, milk |\n| 2 | bread, butter, eggs, milk |\n| 3 | butter, eggs, milk |\n| 4 | bread, butter, milk |\n| 5 | bread, butter, eggs |\n| 6 | bread, butter, milk |\n| 7 | bread, eggs |\n| 8 | butter, milk |",
+    "given": "A shop has 8 baskets. Items --- bread, milk 2 butter, eggs, milk 4 bread, butter, eggs 6 bread, eggs 8",
+    "find": "Find the support, confidence and lift of the rule bread → butter.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "For an association rule X → Y over N transactions: Support(X → Y) = P(X ∩ Y) measures how often both occur together; Confidence(X → Y) = P(Y | X) = Support(X ∩ Y) / Support(X); Lift(X → Y) = Confidence(X → Y) / Support(Y) = P(X ∩ Y) / [P(X)P(Y)].",
+    "terminology": [
+      {
+        "term": "Support",
+        "meaning": "Fraction of all transactions containing the itemset."
+      },
+      {
+        "term": "Confidence",
+        "meaning": "Conditional probability that a basket containing X also contains Y."
+      },
+      {
+        "term": "Lift",
+        "meaning": "Ratio comparing observed co-occurrence against what random independence predicts."
+      }
+    ],
+    "intuition": "If 80% of all shoppers buy milk anyway, then 'diapers → milk' having 80% confidence means NOTHING (Lift = 1.0)! Only Lift > 1 proves buying X genuinely boosts buying Y.",
+    "howItWorks": "Count N total baskets, count(X), count(Y), and count(X ∩ Y). Compute Support(X), Support(Y), Support(X ∩ Y), Confidence = count(X ∩ Y)/count(X), and Lift = Confidence / Support(Y).",
+    "whyUsed": "Discovers non-obvious item affinities while filtering out trivial high-frequency items via Lift.",
+    "whenToApply": "Market-basket / Apriori rule evaluation problems."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "Count the baskets with both items, with bread, and with butter. Then use the same three formulas.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Step 2 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Bread and butter are together in baskets 2, 4, 5 and 6. Support = 4 ÷ 8 = 0.5.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Bread is in baskets 1, 2, 4, 5, 6 and 7. Confidence = 4 ÷ 6 = 0.67.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step 4 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Butter is in baskets 2, 3, 4, 5, 6 and 8. P(butter) = 6 ÷ 8 = 0.75.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step 5 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Lift = 0.67 ÷ 0.75 = 0.89.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "Support = *0.5*, confidence = *0.67* and lift = *0.89*. The confidence looks high, but the lift is less than 1. In this shop, bread customers buy butter a little *less* often than all customers do. So *check the lift*, not only the confidence.",
+      "result": "Support = 0.5, confidence = 0.67 and lift = 0.89. The confidence looks high, but the lift is less than 1. In this shop, bread customers buy butter a little less often than all cust"
+    }
+  ],
+  "conclusion": "Support = *0.5*, confidence = *0.67* and lift = *0.89*. The confidence looks high, but the lift is less than 1. In this shop, bread customers buy butter a little *less* often than all customers do. So *check the lift*, not only the confidence.",
+  "diagram": {
+    "kind": "bar-chart",
+    "title": "Bars — Interpreting Lift > 1 vs Lift < 1 in Market Baskets",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Interpreting Lift > 1 vs Lift < 1 in Market Baskets.",
+    "barData": null,
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/gifs/kmeans-convergence.gif",
+      "alt": "Animated K-means clustering showing Voronoi regions and centroids converging",
+      "caption": "Animated K-means convergence: alternating cluster assignment and centroid recalculation until stable.",
+      "type": "gif",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "video": {
+    "id": "9wCnvr7Xw4E",
+    "title": "Bayes' Theorem, Clearly Explained",
+    "source": "StatQuest with Josh Starmer",
+    "url": "https://www.youtube.com/watch?v=9wCnvr7Xw4E",
+    "teaches": "Works cleanly through conditional probability, priors, likelihoods, and normalization with concrete numbers."
+  },
+  "workedExample": {
+    "title": "Support, Confidence, and Lift for {Coffee} → {Pastry}",
+    "given": "Out of 10 café orders: 5 include Coffee, 4 include Pastry, and 3 include both Coffee and Pastry.",
+    "required": "Compute Support, Confidence, and Lift of Coffee → Pastry.",
+    "steps": [
+      {
+        "label": "Step 1: Individual & joint supports",
+        "detail": "Support(Coffee) = 5/10 = 0.50; Support(Pastry) = 4/10 = 0.40; Support(Coffee ∩ Pastry) = 3/10 = 0.30."
+      },
+      {
+        "label": "Step 2: Confidence",
+        "detail": "Confidence(Coffee → Pastry) = 0.30 / 0.50 = 3/5 = 0.60 (60%)."
+      },
+      {
+        "label": "Step 3: Lift",
+        "detail": "Lift = Confidence / Support(Pastry) = 0.60 / 0.40 = 1.50."
+      }
+    ],
+    "finalAnswer": "Support = 0.30, Confidence = 0.60, Lift = 1.50 (positive association!).",
+    "explanation": "Because Lift = 1.50 > 1, customers buying coffee are 1.5× more likely to buy a pastry than the overall customer average."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Assuming Confidence(X → Y) = Confidence(Y → X) (Confidence is asymmetric; Support and Lift are symmetric!).",
+      "Concluding a rule with 75% confidence is useful without checking Lift against Support(Y)."
+    ],
+    "examTips": [
+      "Always write a one-line interpretation of Lift at the end: Lift > 1 positive, Lift = 1 independent, Lift < 1 negative."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on unsupervised learning and look for Find the support, confidence and lift of the rule bread → butter.",
+    "approachSummary": "Count N total baskets, count(X), count(Y), and count(X ∩ Y). Compute Support(X), Support(Y), Support(X ∩ Y), Confidence = count(X ∩ Y)/count(X), and Lift = Confidence / Support(Y)."
+  },
+  "practice": [
+    {
+      "id": "unit-3-eight-baskets-q1",
+      "difficulty": "beginner",
+      "question": "If Support(A) = 0.4, Support(B) = 0.5, and Support(A ∩ B) = 0.2, what is Lift(A → B)?",
+      "options": [
+        "0.5",
+        "1.0 (independent)",
+        "1.25",
+        "2.0"
+      ],
+      "answerIndex": 1,
+      "hint": "Lift = Support(A ∩ B) / [Support(A) × Support(B)].",
+      "explanation": "0.2 / (0.4 × 0.5) = 0.2 / 0.2 = 1.0, meaning A and B occur independently."
+    },
+    {
+      "id": "unit-3-eight-baskets-q2",
+      "difficulty": "intermediate",
+      "question": "In 20 baskets, 8 contain Tea, 10 contain Sugar, and 6 contain both. What is Confidence(Tea → Sugar)?",
+      "options": [
+        "0.30",
+        "0.60",
+        "0.75",
+        "1.50"
+      ],
+      "answerIndex": 2,
+      "hint": "Confidence(Tea → Sugar) = count(Tea & Sugar) / count(Tea).",
+      "explanation": "6 / 8 = 0.75 (75%)."
+    },
+    {
+      "id": "unit-3-eight-baskets-q3",
+      "difficulty": "exam-level",
+      "question": "A rule X → Y has Confidence = 0.60 while Support(Y) = 0.80. What is Lift(X → Y) and what does it mean?",
+      "options": [
+        "Lift = 0.75 < 1: buying X makes buying Y LESS likely than baseline",
+        "Lift = 1.33 > 1: strong positive association",
+        "Lift = 0.48: X and Y are independent",
+        "Impossible because Confidence cannot be less than Support(Y)"
+      ],
+      "answerIndex": 0,
+      "hint": "Divide 0.60 by 0.80.",
+      "explanation": "Lift = 0.60 / 0.80 = 0.75 < 1, indicating negative correlation despite 60% confidence."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "assoc-rules",
+      "name": "Support, Confidence & Lift",
+      "latex": "\\text{Supp}(X \\to Y) = P(X \\cap Y), \\quad \\text{Conf}(X \\to Y) = \\frac{\\text{Supp}(X \\cap Y)}{\\text{Supp}(X)}, \\quad \\text{Lift}(X \\to Y) = \\frac{\\text{Conf}(X \\to Y)}{\\text{Supp}(Y)}",
+      "meaning": "Lift > 1 proves genuine positive association beyond baseline popularity of Y."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Three Gradient Descent Steps on J(w) = (w − 4)²",
+      "path": "/problems/unit-03/descent-to-4",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "End-to-End Preprocessing: Impute, Normalise & Standardise",
+      "path": "/problems/unit-03/fill-and-scale",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-03"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-3-five-transactions",
+      "slug": "five-transactions",
+      "unitSlug": "unit-03",
+      "title": "Association Rules: Support, Confidence & Lift (5 Baskets)",
+      "difficulty": "beginner",
+      "topicTitle": "Unsupervised Learning",
+      "path": "/problems/unit-03/five-transactions"
+    },
+    {
+      "id": "unit-3-coin-mle",
+      "slug": "coin-mle",
+      "unitSlug": "unit-03",
+      "title": "Maximum Likelihood Estimation (MLE) for a Biased Coin",
+      "difficulty": "intermediate",
+      "topicTitle": "Probability & Statistics for ML",
+      "path": "/problems/unit-03/coin-mle"
+    },
+    {
+      "id": "unit-3-descent-cost-one",
+      "slug": "descent-cost-one",
+      "unitSlug": "unit-03",
+      "title": "Gradient Descent with Non-Zero Minimum J(w) = (w − 3)² + 1",
+      "difficulty": "intermediate",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-cost-one"
+    },
+    {
+      "id": "unit-3-descent-to-3",
+      "slug": "descent-to-3",
+      "unitSlug": "unit-03",
+      "title": "Three Gradient Descent Steps on J(w) = (w − 3)²",
+      "difficulty": "beginner",
+      "topicTitle": "Gradient Descent & SGD",
+      "path": "/problems/unit-03/descent-to-3"
+    }
+  ]
+}

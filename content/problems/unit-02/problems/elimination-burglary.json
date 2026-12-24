@@ -1,0 +1,294 @@
+{
+  "id": "unit-2-elimination-burglary",
+  "slug": "elimination-burglary",
+  "unit": 2,
+  "unitSlug": "unit-02",
+  "unitTitle": "Knowledge representation and reasoning",
+  "order": 6,
+  "title": "Variable Elimination for P(Burglary | JohnCalls)",
+  "originalTitle": "Variable elimination on the burglary network",
+  "topicSlug": "exact-inference",
+  "topicTitle": "Exact Inference in Bayesian Networks",
+  "lessonPath": "/learn/unit-2/exact-inference",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 16,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Push summations as far right as possible to eliminate hidden variables via local factor products",
+      "Prune irrelevant leaf variables whose sums collapse identically to 1 (e.g., ∑_m P(m | a) = 1)",
+      "Pass forward and backward messages in chain networks (Belief Propagation) and verify invariance to elimination order"
+    ],
+    "prerequisites": [
+      "Bayesian networks",
+      "Law of total probability",
+      "Pointwise factor multiplication"
+    ],
+    "realWorldRelevance": "Variable elimination and belief propagation power turbo/LDPC error-correcting codes in 5G phones, Hidden Markov Model decoding (Forward-Backward), and graphical-model inference."
+  },
+  "statement": {
+    "fullMarkdown": "John has called. How likely is it that there was a burglary? Find P(B | j) in the burglary network.\n\n| Node | CPT |\n| --- | --- |\n| Burglary | P(b) = 0.001 |\n| Earthquake | P(e) = 0.002 |\n| Alarm | P(a | b, e) = 0.95, P(a | b, ¬e) = 0.94, P(a | ¬b, e) = 0.29, P(a | ¬b, ¬e) = 0.001 |\n| JohnCalls | P(j | a) = 0.90, P(j | ¬a) = 0.05 |\n| MaryCalls | P(m | a) = 0.70, P(m | ¬a) = 0.01 |",
+    "given": "John has called.",
+    "find": "How likely is it that there was a burglary? Find P(B Node --- Burglary P(e) = 0.002 Alarm b, e) = 0.95, P(a ¬b, e) = 0.29, P(a P(j ¬a) = 0.05 MaryCalls a) = 0.70, P(m",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "Variable Elimination computes exact conditional queries P(Q | e) in a Bayesian network by converting CPTs into factors, restricting evidence variables, and summing out hidden variables one by one in an efficient order to avoid recomputing identical sub-expressions.",
+    "terminology": [
+      {
+        "term": "Factor f(X, Y)",
+        "meaning": "A numerical table indexed by the un-summed variables remaining in a partial product."
+      },
+      {
+        "term": "Pointwise Product",
+        "meaning": "Multiplying two factors on every consistent assignment to their union of variables."
+      },
+      {
+        "term": "Summing Out",
+        "meaning": "Eliminating variable Z from a factor by adding its Z=true and Z=false rows."
+      },
+      {
+        "term": "Irrelevant Variable",
+        "meaning": "Any unobserved variable that is not an ancestor of Q or evidence E—sums to 1 and drops out immediately."
+      }
+    ],
+    "intuition": "Just like factoring a·b + a·c = a(b + c) saves multiplications in algebra, pushing sums inside products prevents summing the same sub-table over and over.",
+    "howItWorks": "1) Drop irrelevant non-ancestor variables. 2) Restrict factors to observed evidence. 3) Choose an elimination order for remaining hidden variables. 4) For each hidden variable Z, multiply only factors mentioning Z, then sum out Z to produce a new smaller factor. 5) Multiply final factors over Q and normalize.",
+    "whyUsed": "Runs in linear time on polytrees (chains/trees) where brute-force enumeration takes exponential O(2ⁿ) time.",
+    "whenToApply": "Use for exact inference queries on Burglary–Alarm, Fever chain W → S → F, elimination ordering, and belief propagation."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "The hidden variables are Earthquake (E), Alarm (A) and MaryCalls (M). Write the query as a product of the CPTs. Move each sum as far to the right as possible. Then work from right to left.\n\n\n:::math\nP(B \\mid j) = \\alpha \\, P(B) \\sum_{e} P(e) \\sum_{a} P(a \\mid B, e) \\, P(j \\mid a) \\sum_{m} P(m \\mid a)\n:::\n\n\nHere α is the number that makes the answers add up to 1.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Eliminate M",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "For any value of A, P(m | a) + P(¬m | a) = 1. So M has no effect on the answer.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Eliminate A",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Multiply P(a | B, E) by P(j | a), and add the cases a and ¬a. This gives a new factor, f₁(B, E).",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| B | E | Calculation | f₁(B, E) |\n| --- | --- | --- | --- |\n| true | true | 0.95 × 0.90 + 0.05 × 0.05 | 0.8575 |\n| true | false | 0.94 × 0.90 + 0.06 × 0.05 | 0.8490 |\n| false | true | 0.29 × 0.90 + 0.71 × 0.05 | 0.2965 |\n| false | false | 0.001 × 0.90 + 0.999 × 0.05 | 0.05085 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "3. *Eliminate E.* Multiply f₁ by P(e), and add the cases e and ¬e. This gives f₂(B).\n\n| B | Calculation | f₂(B) |\n| --- | --- | --- |\n| true | 0.002 × 0.8575 + 0.998 × 0.8490 | 0.84902 |\n| false | 0.002 × 0.2965 + 0.998 × 0.05085 | 0.05134 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Execute Step 6",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "4. *Multiply by the prior.* Burglary: 0.001 × 0.84902 = 0.00085. No burglary: 0.999 × 0.05134 = 0.05129.\n5. *Normalise.* The total is 0.00085 + 0.05129 = 0.05214. So P(b | j) = 0.00085 ÷ 0.05214 = 0.016.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "P(b | j) ≈ *0.016*, or 1.6%. John's call makes a burglary 16 times as likely as before (0.1%). It is still unlikely, because John also calls by mistake 5% of the time. If Mary calls too, the probability rises to 0.284.",
+      "result": "P(b | j) ≈ 0.016, or 1.6%. John's call makes a burglary 16 times as likely as before (0.1%). It is still unlikely, because John also calls by mistake 5% of the time. If Mary calls "
+    }
+  ],
+  "conclusion": "P(b | j) ≈ *0.016*, or 1.6%. John's call makes a burglary 16 times as likely as before (0.1%). It is still unlikely, because John also calls by mistake 5% of the time. If Mary calls too, the probability rises to 0.284.",
+  "diagram": {
+    "kind": "bayes-net",
+    "title": "Bayes Net — Variable Elimination for P(Burglary | JohnCalls)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in Variable Elimination for P(Burglary | JohnCalls).",
+    "barData": [
+      {
+        "label": "Burglary",
+        "value": 0.001
+      },
+      {
+        "label": "Earthquake",
+        "value": 0.002
+      },
+      {
+        "label": "Alarm",
+        "value": 0.001
+      },
+      {
+        "label": "JohnCalls",
+        "value": 0.05
+      },
+      {
+        "label": "MaryCalls",
+        "value": 0.01
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/probability-logic/diagrams/simple-bayes-net.png",
+      "alt": "Simple Bayesian network diagram linking Rain, Sprinkler, and Wet Grass",
+      "caption": "Classic Rain–Sprinkler–Grass Wet Bayesian network factoring joint probability into compact local tables.",
+      "type": "diagram",
+      "license": "Public domain"
+    }
+  },
+  "video": {
+    "id": "dkeUDOzoC30",
+    "title": "Bayesian Networks: Inference Using Variable Elimination",
+    "source": "NPTEL · University AI Course",
+    "url": "https://www.youtube.com/watch?v=dkeUDOzoC30",
+    "teaches": "Demonstrates factor multiplication, summing out hidden variables, and elimination ordering step by step."
+  },
+  "workedExample": {
+    "title": "Variable Elimination on Chain A → B → C for P(C = 1)",
+    "given": "P(a)=0.4, P(b|a)=0.7, P(b|¬a)=0.2, P(c|b)=0.9, P(c|¬b)=0.1.",
+    "required": "Find P(C = 1) by eliminating A first, then B.",
+    "steps": [
+      {
+        "label": "Step 1: Push sum over A inward",
+        "detail": "P(C) = ∑_b P(C | b) · [∑_a P(a) P(b | a)]."
+      },
+      {
+        "label": "Step 2: Eliminate A into factor f₁(B)",
+        "detail": "f₁(b) = 0.4(0.7) + 0.6(0.2) = 0.28 + 0.12 = 0.40; f₁(¬b) = 1 − 0.40 = 0.60."
+      },
+      {
+        "label": "Step 3: Eliminate B to get P(C = 1)",
+        "detail": "P(c) = f₁(b)P(c|b) + f₁(¬b)P(c|¬b) = 0.40(0.9) + 0.60(0.1) = 0.36 + 0.06 = 0.42."
+      }
+    ],
+    "finalAnswer": "P(C = 1) = 0.42 (and P(C = 0) = 0.58).",
+    "explanation": "Notice no factor ever exceeded size 2 (single variable), whereas brute-force enumeration computes all 4 combinations of (A, B) for each C."
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Thinking a different elimination order changes the FINAL probability—it ONLY changes intermediate factor sizes and computation cost; the final answer is mathematically identical!",
+      "Forgetting to normalize the final factor over Q at the very end when evidence is present."
+    ],
+    "examTips": [
+      "Spot leaf nodes with no evidence first (like MaryCalls when only JohnCalls is observed): explicitly write '∑_m P(m | a) = 1, so M drops out immediately!' to save pages of algebra."
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on exact inference in bayesian networks and look for How likely is it that there was a burglary? Find P(B Node --- Burglary P(e) = 0.002 Alarm b, e) = 0.95, P(a ¬b, e) = 0.2",
+    "approachSummary": "1) Drop irrelevant non-ancestor variables. 2) Restrict factors to observed evidence. 3) Choose an elimination order for remaining hidden variables. 4) For each hidden variable Z, multiply only factors mentioning Z, then sum out Z to produce a new smaller factor. 5) Multiply final factors over Q and normalize."
+  },
+  "practice": [
+    {
+      "id": "unit-2-elimination-burglary-q1",
+      "difficulty": "beginner",
+      "question": "In the Burglary network, when computing P(B | j), why can MaryCalls (M) be eliminated immediately with zero calculation?",
+      "options": [
+        "Mary never calls",
+        "M is an unobserved leaf, so ∑_m P(m | A) = P(m | A) + P(¬m | A) = 1 for every value of A",
+        "M is independent of Alarm",
+        "P(m | a) = 0"
+      ],
+      "answerIndex": 1,
+      "hint": "Sum the two probabilities for M = true and M = false given A.",
+      "explanation": "Every conditional probability distribution sums to 1 over its own variable, so an unobserved leaf collapses to the constant factor 1."
+    },
+    {
+      "id": "unit-2-elimination-burglary-q2",
+      "difficulty": "intermediate",
+      "question": "Does changing the variable elimination order change the final posterior distribution P(Q | e)?",
+      "options": [
+        "Yes, significantly",
+        "No — the final answer is exact and identical; only intermediate factor sizes and runtime change",
+        "Only on cyclic networks",
+        "Yes, unless all priors are 0.5"
+      ],
+      "answerIndex": 1,
+      "hint": "Addition and multiplication of real numbers are associative and commutative.",
+      "explanation": "Variable elimination is an exact algebraic reorganization of the same sum of products; ordering affects computational efficiency (treewidth), never the final numerical result."
+    },
+    {
+      "id": "unit-2-elimination-burglary-q3",
+      "difficulty": "exam-level",
+      "question": "In chain W → S → F, given evidence F = 1, what is the backward message λ(S) sent from F to S?",
+      "options": [
+        "P(S | W)",
+        "The likelihood vector [P(F = 1 | S = 1), P(F = 1 | S = 0)]",
+        "P(W = 1)",
+        "1 for all states"
+      ],
+      "answerIndex": 1,
+      "hint": "What information does observing child F = 1 pass upward to parent S?",
+      "explanation": "The backward (diagnostic) message from observed child F = 1 to S is the likelihood λ(s) = P(F = 1 | S = s), which multiplies S's forward prior π(s) before normalizing."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "var-elim",
+      "name": "Exact Inference by Summing Out Hidden Variables",
+      "latex": "P(Q \\mid \\mathbf{e}) = \\alpha \\sum_{z_1} \\sum_{z_2} \\cdots \\sum_{z_k} \\prod_{i=1}^{n} P\\!\\left(X_i \\mid \\text{Parents}(X_i)\\right)",
+      "meaning": "Pushing sums right inside the product avoids redundant arithmetic and yields exact posteriors in any elimination order."
+    },
+    {
+      "id": "belief-prop",
+      "name": "Belief Propagation Factor Message",
+      "latex": "m_{i \\to j}(S) = \\sum_{C_i \\setminus S} \\phi_{C_i}(X_{C_i}), \\qquad P(S \\mid e) \\propto \\pi(S)\\,\\lambda(S)",
+      "meaning": "Combines upstream prior belief π(S) with downstream evidence likelihood λ(S) to get exact marginals in trees/chains."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "Bayesian Spam Filtering: 'Discount' Keyword Posterior",
+      "path": "/problems/unit-02/discount-email",
+      "difficulty": "beginner"
+    },
+    "next": {
+      "title": "Variable Elimination on the Chain W → S → F",
+      "path": "/problems/unit-02/elimination-fever",
+      "difficulty": "intermediate"
+    },
+    "unitPath": "/problems/unit-02"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-2-elimination-fever",
+      "slug": "elimination-fever",
+      "unitSlug": "unit-02",
+      "title": "Variable Elimination on the Chain W → S → F",
+      "difficulty": "intermediate",
+      "topicTitle": "Exact Inference in Bayesian Networks",
+      "path": "/problems/unit-02/elimination-fever"
+    },
+    {
+      "id": "unit-2-elimination-order",
+      "slug": "elimination-order",
+      "unitSlug": "unit-02",
+      "title": "Effect of Elimination Order on Factor Sizes",
+      "difficulty": "exam-level",
+      "topicTitle": "Exact Inference in Bayesian Networks",
+      "path": "/problems/unit-02/elimination-order"
+    },
+    {
+      "id": "unit-2-propagation-fever",
+      "slug": "propagation-fever",
+      "unitSlug": "unit-02",
+      "title": "Belief Propagation Message Passing in a Chain",
+      "difficulty": "exam-level",
+      "topicTitle": "Exact Inference in Bayesian Networks",
+      "path": "/problems/unit-02/propagation-fever"
+    },
+    {
+      "id": "unit-2-alarm-reasoning",
+      "slug": "alarm-reasoning",
+      "unitSlug": "unit-02",
+      "title": "Burglary-Alarm Network: Causal, Diagnostic & Explaining Away",
+      "difficulty": "exam-level",
+      "topicTitle": "Bayesian Networks",
+      "path": "/problems/unit-02/alarm-reasoning"
+    }
+  ]
+}

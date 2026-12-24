@@ -1,0 +1,285 @@
+{
+  "id": "unit-5-em-345",
+  "slug": "em-345",
+  "unit": 5,
+  "unitSlug": "unit-05",
+  "unitTitle": "Ensemble techniques and unsupervised learning",
+  "order": 11,
+  "title": "1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5)",
+  "originalTitle": "em 345",
+  "topicSlug": "gaussian-mixture-models",
+  "topicTitle": "Gaussian Mixture Models & EM",
+  "lessonPath": "/learn/unit-5/gaussian-mixture-models",
+  "difficulty": "exam-level",
+  "estimatedMinutes": 15,
+  "important": true,
+  "introduction": {
+    "whatYouLearn": [
+      "Compute Gaussian densities N(x | μₖ, σₖ²) and normalize posterior responsibilities γₙₖ in the E-step",
+      "Update effective cluster counts Nₖ = Σ γₙₖ, means μₖ, variances σₖ², and mixing weights πₖ = Nₖ/N in the M-step",
+      "Contrast soft probabilistic clustering (GMM/EM) against hard assignment (K-Means)"
+    ],
+    "prerequisites": [
+      "Gaussian PDF",
+      "Bayes' rule",
+      "Weighted averages"
+    ],
+    "realWorldRelevance": "Gaussian Mixture Models and EM power speaker verification, background subtraction in video surveillance, density estimation, and latent-variable modeling."
+  },
+  "statement": {
+    "fullMarkdown": "The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5. Do the E-step. Then find the new means and mixing coefficients.",
+    "given": "The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5. Do the E-step. Then find the new means and mixing coefficients.",
+    "find": "Compute the required solution and verify all intermediate steps.",
+    "conditions": "Follow the exact notation, constraints, and data values stated in the problem above without rounding intermediate results prematurely."
+  },
+  "concept": {
+    "definition": "A Gaussian Mixture Model represents data as a weighted sum of K Gaussian bells p(x) = Σ πₖ N(x | μₖ, Σₖ). Expectation-Maximization (EM) alternates: (E-step) compute each component's soft responsibility γₙₖ = πₖ N(xₙ | μₖ, σₖ²) / Σⱼ πⱼ N(xₙ | μⱼ, σⱼ²); (M-step) update Nₖ = Σₙ γₙₖ, μₖ = (1/Nₖ) Σₙ γₙₖ xₙ, σₖ² = (1/Nₖ) Σₙ γₙₖ (xₙ − μₖ)², and πₖ = Nₖ / N.",
+    "terminology": [
+      {
+        "term": "Responsibility (γₙₖ)",
+        "meaning": "Soft probability in [0, 1] that component k generated point xₙ; sums to 1 across k for every point n."
+      },
+      {
+        "term": "Effective Count (Nₖ)",
+        "meaning": "Sum of responsibilities for cluster k across all N points (Σ Nₖ = N)."
+      },
+      {
+        "term": "Mixing Coefficient (πₖ)",
+        "meaning": "Prior share of cluster k; updated to Nₖ / N (Σ πₖ = 1)."
+      }
+    ],
+    "intuition": "K-Means is a strict border guard ('point 4 belongs 100% to cluster 1'); GMM/EM is a diplomatic statistician ('point 4 sits right halfway between μ₁=2 and μ₂=6, so it is 50% cluster 1 and 50% cluster 2')!",
+    "howItWorks": "1) E-step: evaluate unnormalized πₖ·N(xₙ | μₖ, σₖ²) for every point & component, then divide each row by its row sum to get γₙₖ. 2) M-step: sum columns for Nₖ, take γ-weighted average of xₙ for μₖ, take Nₖ/N for πₖ (and weighted squared deviations for σₖ²).",
+    "whyUsed": "Models overlapping, elliptical clusters of different sizes and returns calibrated membership probabilities—and each EM iteration is guaranteed never to decrease log-likelihood!",
+    "whenToApply": "1D Gaussian Mixture E-step / M-step calculation exams."
+  },
+  "solutionSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Identify Method & Setup",
+      "why": "Selecting the exact rule, data structure, or formula before substituting numbers prevents structural mistakes.",
+      "content": "The variances and mixing coefficients are equal, so only e to the power −(distance)²/2 is left in the responsibilities.",
+      "result": "Strategy and governing formula established."
+    },
+    {
+      "stepNumber": 2,
+      "title": "E-step for x = 3",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "The distances to the two means are 1 and 3.\n   - Component 1: e to the power −1/2 = 0.6065\n   - Component 2: e to the power −9/2 = 0.0111\n   - Responsibility of component 1: 0.6065 ÷ (0.6065 + 0.0111) = 0.98\n   - Responsibility of component 2: 1 − 0.98 = 0.02",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Step 3 Calculation",
+      "why": "Carry out this sub-step carefully using the values derived above.",
+      "content": "Do the same for 4 and 5.",
+      "result": "Sub-step verified."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Step-by-Step Execution & Calculation Table",
+      "why": "Tabulating every iteration or row keeps intermediate states auditable for full exam credit.",
+      "content": "| Point | Component 1 | Component 2 |\n| --- | --- | --- |\n| 3 | 0.98 | 0.02 |\n| 4 | 0.50 | 0.50 |\n| 5 | 0.02 | 0.98 |\n| *Sum* | 1.50 | 1.50 |",
+      "result": "All intermediate states and calculations recorded in the table above."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Execute Step 5",
+      "why": "Advancing systematically through the calculation verifies each intermediate transition.",
+      "content": "3. *New mean of component 1:* (0.98 × 3 + 0.50 × 4 + 0.02 × 5) ÷ 1.50 = 5.04 ÷ 1.50 = 3.36.\n4. *New mean of component 2:* (0.02 × 3 + 0.50 × 4 + 0.98 × 5) ÷ 1.50 = 6.96 ÷ 1.50 = 4.64.\n5. *New mixing coefficients:* 1.50 ÷ 3 = 0.5 for each component.",
+      "result": "Intermediate values computed and carried forward."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Final Answer & Verification",
+      "why": "Stating the exact final answer with units and a quick sanity check completes an exam-ready solution.",
+      "content": "The new means are *3.36* and *4.64*, and the mixing coefficients stay *0.5*. The means move from 2 and 6 towards the data. The point 4 is exactly in the middle, so it belongs half to each component.",
+      "result": "The new means are 3.36 and 4.64, and the mixing coefficients stay 0.5. The means move from 2 and 6 towards the data. The point 4 is exactly in the middle, so it belongs half to eac"
+    }
+  ],
+  "conclusion": "The new means are *3.36* and *4.64*, and the mixing coefficients stay *0.5*. The means move from 2 and 6 towards the data. The point 4 is exactly in the middle, so it belongs half to each component.",
+  "diagram": {
+    "kind": "gmm-plot",
+    "title": "Visual Explanation — 1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5)",
+    "caption": "Structured diagram illustrating the key transitions and numerical relationships in 1D Gaussian Mixture Model: One Full E-Step and M-Step (3, 4, 5).",
+    "barData": [
+      {
+        "label": "3",
+        "value": 0.02
+      },
+      {
+        "label": "4",
+        "value": 0.5
+      },
+      {
+        "label": "5",
+        "value": 0.98
+      },
+      {
+        "label": "Sum",
+        "value": 1.5
+      }
+    ],
+    "localAsset": {
+      "src": "/learning-assets/unsupervised-rl/gifs/em-gaussian-mixture.gif",
+      "alt": "Animated Expectation-Maximization algorithm fitting two Gaussian ellipses to Old Faithful data",
+      "caption": "Expectation-Maximization (EM) iteratively refines Gaussian Mixture ellipses on the Old Faithful dataset.",
+      "type": "gif",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "video": {
+    "id": "qMTuMa86NzU",
+    "title": "Clustering (4): Gaussian Mixture Models and EM",
+    "source": "Prof. Alexander Ihler · UC Irvine",
+    "url": "https://www.youtube.com/watch?v=qMTuMa86NzU",
+    "teaches": "Derives soft cluster responsibilities (E-step) and updated means, variances, and mixing weights (M-step)."
+  },
+  "workedExample": {
+    "title": "Symmetry Shortcut in 1D E-Step (Equal Variances & Mixing Weights)",
+    "given": "Point x = 4, two components with μ₁ = 2, μ₂ = 6, equal σ₁² = σ₂² = 1, and equal π₁ = π₂ = 0.5.",
+    "required": "Compute responsibilities γ₁ and γ₂ for point x = 4.",
+    "steps": [
+      {
+        "label": "Step 1: Compare squared distances",
+        "detail": "(4 − 2)² = 4 and (4 − 6)² = 4 — equidistant!"
+      },
+      {
+        "label": "Step 2: Evaluate Gaussian exponent e^(−d²/2)",
+        "detail": "Both components have identical density (1/√(2π)) e⁻² ≈ 0.0540."
+      },
+      {
+        "label": "Step 3: Normalize",
+        "detail": "γ₁ = 0.5(0.054) / [0.5(0.054) + 0.5(0.054)] = 0.50; γ₂ = 0.50."
+      }
+    ],
+    "finalAnswer": "γ₁ = 0.50, γ₂ = 0.50 (50/50 split responsibility).",
+    "explanation": "Because equal constants (1/√(2π) and π = 0.5) cancel out in ratios when variances and priors match, you can compare e^(−(x−μ)²/(2σ²)) directly!"
+  },
+  "mistakesAndTips": {
+    "commonMistakes": [
+      "Dividing by N instead of Nₖ = Σ γₙₖ when updating cluster mean μₖ in the M-step!",
+      "Forgetting that for every single point xₙ, responsibilities across components MUST sum to 1 (γₙ₁ + γₙ₂ = 1)!"
+    ],
+    "examTips": [
+      "Three instant EM checks: (1) Every row of γ sums to 1; (2) N₁ + N₂ = N; (3) π₁ + π₂ = 1!"
+    ],
+    "howToIdentify": "Recognize this problem type by its focus on gaussian mixture models & em and look for Compute the required solution and verify all intermediate steps.",
+    "approachSummary": "1) E-step: evaluate unnormalized πₖ·N(xₙ | μₖ, σₖ²) for every point & component, then divide each row by its row sum to get γₙₖ. 2) M-step: sum columns for Nₖ, take γ-weighted average of xₙ for μₖ, take Nₖ/N for πₖ (and weighted squared deviations for σₖ²)."
+  },
+  "practice": [
+    {
+      "id": "unit-5-em-345-q1",
+      "difficulty": "beginner",
+      "question": "In a 2-component GMM, if point x₃ has responsibility γ₃₁ = 0.78 for component 1, what must γ₃₂ be?",
+      "options": [
+        "0.78",
+        "0.22",
+        "0.50",
+        "1.00"
+      ],
+      "answerIndex": 1,
+      "hint": "Responsibilities for a point form a probability distribution over the K components.",
+      "explanation": "γ₃₁ + γ₃₂ = 1 ⇒ γ₃₂ = 1 − 0.78 = 0.22."
+    },
+    {
+      "id": "unit-5-em-345-q2",
+      "difficulty": "intermediate",
+      "question": "In the M-step with 2 points x₁ = 2 (γ₁₁ = 0.8) and x₂ = 6 (γ₂₁ = 0.2), what is the updated mean μ₁?",
+      "options": [
+        "4.0",
+        "2.8",
+        "3.2",
+        "1.4"
+      ],
+      "answerIndex": 1,
+      "hint": "N₁ = 0.8 + 0.2 = 1.0; μ₁ = (0.8×2 + 0.2×6) / N₁.",
+      "explanation": "N₁ = 1.0; μ₁ = (1.6 + 1.2) / 1.0 = 2.8."
+    },
+    {
+      "id": "unit-5-em-345-q3",
+      "difficulty": "exam-level",
+      "question": "What monotonic guarantee holds after every complete E-step + M-step iteration of EM?",
+      "options": [
+        "The log-likelihood ln p(X) is guaranteed to stay the same or increase (converging to a local maximum)",
+        "EM always reaches the unique global maximum regardless of initialization",
+        "Mixing weights always converge to 0.5",
+        "All responsibilities become 0 or 1"
+      ],
+      "answerIndex": 0,
+      "hint": "Like K-Means, EM climbs smoothly but depends on initialization.",
+      "explanation": "EM monotonically increases (never decreases) the observed data log-likelihood, converging to a local optimum or saddle point."
+    }
+  ],
+  "formulas": [
+    {
+      "id": "gmm-density",
+      "name": "Gaussian Mixture Density & Log-Likelihood",
+      "latex": "p(\\mathbf{x}) = \\sum_{k=1}^{K} \\pi_k\\,\\mathcal{N}(\\mathbf{x} \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k), \\qquad \\ln p(\\mathbf{X}) = \\sum_{n=1}^{N} \\ln\\!\\left(\\sum_{k=1}^{K} \\pi_k\\,\\mathcal{N}(\\mathbf{x}_n \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)\\right)",
+      "meaning": "Models multi-modal overlapping clusters as a convex combination of K Gaussians."
+    },
+    {
+      "id": "em-estep",
+      "name": "EM E-Step: Posterior Responsibilities",
+      "latex": "\\gamma_{nk} = \\frac{\\pi_k\\,\\mathcal{N}(\\mathbf{x}_n \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)}{\\sum_{j=1}^{K} \\pi_j\\,\\mathcal{N}(\\mathbf{x}_n \\mid \\boldsymbol{\\mu}_j, \\boldsymbol{\\Sigma}_j)}",
+      "meaning": "Applies Bayes' rule to assign each point fractional soft memberships across all K Gaussian components."
+    },
+    {
+      "id": "em-mstep",
+      "name": "EM M-Step: Parameter Updates",
+      "latex": "N_k = \\sum_{n=1}^{N} \\gamma_{nk}, \\quad \\boldsymbol{\\mu}_k = \\frac{1}{N_k}\\sum_{n=1}^{N} \\gamma_{nk}\\,\\mathbf{x}_n, \\quad \\boldsymbol{\\Sigma}_k = \\frac{1}{N_k}\\sum_{n=1}^{N} \\gamma_{nk}(\\mathbf{x}_n - \\boldsymbol{\\mu}_k)(\\mathbf{x}_n - \\boldsymbol{\\mu}_k)^T, \\quad \\pi_k = \\frac{N_k}{N}",
+      "meaning": "Re-estimates each Gaussian's mean, variance, and prior weight using soft responsibility weights."
+    }
+  ],
+  "navigation": {
+    "prev": {
+      "title": "EM Algorithm on Two 1D Gaussians (Data: 1, 2, 3, 5)",
+      "path": "/problems/unit-05/em-1235",
+      "difficulty": "exam-level"
+    },
+    "next": {
+      "title": "KNN Regression Prediction by Neighbour Averaging",
+      "path": "/problems/unit-05/knn-regression",
+      "difficulty": "beginner"
+    },
+    "unitPath": "/problems/unit-05"
+  },
+  "relatedProblems": [
+    {
+      "id": "unit-5-em-1235",
+      "slug": "em-1235",
+      "unitSlug": "unit-05",
+      "title": "EM Algorithm on Two 1D Gaussians (Data: 1, 2, 3, 5)",
+      "difficulty": "exam-level",
+      "topicTitle": "Gaussian Mixture Models & EM",
+      "path": "/problems/unit-05/em-1235"
+    },
+    {
+      "id": "unit-5-adaboost-first-update",
+      "slug": "adaboost-first-update",
+      "unitSlug": "unit-05",
+      "title": "AdaBoost Round 1: Weighted Error, Sample Reweighting & Normalisation",
+      "difficulty": "exam-level",
+      "topicTitle": "Boosting",
+      "path": "/problems/unit-05/adaboost-first-update"
+    },
+    {
+      "id": "unit-5-adaboost-three-rounds",
+      "slug": "adaboost-three-rounds",
+      "unitSlug": "unit-05",
+      "title": "Three Complete Rounds of AdaBoost with Decision Stumps",
+      "difficulty": "exam-level",
+      "topicTitle": "Boosting",
+      "path": "/problems/unit-05/adaboost-three-rounds"
+    },
+    {
+      "id": "unit-5-bootstrap-six",
+      "slug": "bootstrap-six",
+      "unitSlug": "unit-05",
+      "title": "Bootstrap Sampling: Repeated vs Out-of-Bag Rows (6 Examples)",
+      "difficulty": "beginner",
+      "topicTitle": "Ensemble Learning",
+      "path": "/problems/unit-05/bootstrap-six"
+    }
+  ]
+}
