@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Bookmark,
@@ -19,6 +20,7 @@ import {
   getProblemSummaryById,
 } from "@/data/problemsRegistry";
 import { useLearning } from "@/store/useLearningStore";
+import { useSafeBack } from "@/hooks/useSafeBack";
 import { DisplayMath } from "@/components/MathBlock";
 import ProblemDiagram from "@/components/problems/ProblemDiagram";
 
@@ -35,6 +37,7 @@ const MODES: Array<{ id: RevisionMode; label: string }> = [
 
 export default function ProblemsRevisionPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { goBack, hasInAppHistory } = useSafeBack("/problems");
   const {
     problemCompleted,
     problemBookmarks,
@@ -97,6 +100,24 @@ export default function ProblemsRevisionPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={goBack}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
+        >
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Problems Hub"}
+        </button>
+
+        <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">
+          <Link to="/" className="hover:text-[#0d0d0c]">Home</Link>
+          <span>/</span>
+          <Link to="/problems" className="hover:text-[#0d0d0c]">Problems</Link>
+          <span>/</span>
+          <span className="text-[#0d0d0c] font-semibold">Revision</span>
+        </nav>
+      </div>
+
       {/* Header */}
       <header className="space-y-5 pb-6 border-b border-[#0d0d0c]/15">
         <div className="flex flex-wrap items-end justify-between gap-4">

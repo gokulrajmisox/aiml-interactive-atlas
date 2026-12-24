@@ -1,14 +1,15 @@
 import React, { useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Compass, Gamepad2, Lightbulb } from "lucide-react";
 import { EXPERIMENTS, getExperimentBySlug } from "../data/experimentsCatalog";
 import { DisplayMath } from "../components/MathBlock";
 import LivingRobot from "../mascot/LivingRobot";
 import { useMascot } from "../mascot/mascotStore";
+import { useSafeBack } from "../hooks/useSafeBack";
 
 export default function ExperimentDetailPage() {
   const { expSlug } = useParams();
-  const navigate = useNavigate();
+  const { goBack, hasInAppHistory } = useSafeBack("/experiments");
   const { triggerMood, pokeMascot } = useMascot();
 
   const exp = getExperimentBySlug(expSlug);
@@ -44,10 +45,10 @@ export default function ExperimentDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/experiments"))}
+          onClick={goBack}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
         >
-          <ArrowLeft size={14} /> Back
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Experiments"}
         </button>
 
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">

@@ -18,6 +18,7 @@ import LivingRobot from "../mascot/LivingRobot";
 import ReflectiveCard from "../components/ReflectiveCard";
 import { getLessonAssets } from "../components/LessonAssetFigure";
 import { InlineMath } from "../components/MathBlock";
+import { useSafeBack } from "../hooks/useSafeBack";
 
 function shuffle(arr) {
   const c = [...arr];
@@ -111,6 +112,7 @@ function buildQuizDefinition(quizId, data) {
 export default function QuizSessionPage() {
   const { quizId = "practice" } = useParams();
   const navigate = useNavigate();
+  const { goBack, hasInAppHistory } = useSafeBack("/quiz");
   const { data, recordQuizScore } = useLearning();
   const { triggerMood, pokeMascot } = useMascot();
 
@@ -539,10 +541,10 @@ export default function QuizSessionPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => navigate("/quiz")}
+          onClick={goBack}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] cursor-pointer"
         >
-          <ArrowLeft size={14} /> Quiz Hub
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Quiz Hub"}
         </button>
 
         <div className="flex items-center gap-4 font-mono text-xs text-[#393632] tabular-nums">

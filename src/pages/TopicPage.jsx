@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -20,10 +20,12 @@ import LessonLabPicker from "../components/interactive/LessonLabPicker";
 import LessonCompletionBanner from "../components/LessonCompletionBanner";
 import LivingRobot from "../mascot/LivingRobot";
 import { useMascot } from "../mascot/mascotStore";
+import { useSafeBack } from "../hooks/useSafeBack";
 
 export default function TopicPage() {
   const { unitSlug, topicSlug } = useParams();
   const navigate = useNavigate();
+  const navType = useNavigationType();
   const articleRef = useRef(null);
 
   const {
@@ -55,13 +57,20 @@ export default function TopicPage() {
   );
   const topic = topicIndex >= 0 ? data.topics[topicIndex] : null;
   const unit = data.units.find((u) => u.number === unitNum);
+  const { goBack, hasInAppHistory } = useSafeBack(unit ? `/learn/${unit.slug}` : "/learn");
 
-  // Record visit & restore saved reading position if the student previously scrolled mid-lesson
+  // Record visit & restore saved reading position on PUSH/REPLACE visits.
+  // On POP (Back/Forward), ScrollManager restores the exact history entry scroll position.
   useEffect(() => {
     if (!topic) return;
     recordVisit(topic.id);
     setHasScrolledEnough(false);
     setReadProgress(0);
+
+    if (navType === "POP") {
+      setResumedBanner(null);
+      return undefined;
+    }
 
     const saved = readingPositions[topic.id];
     if (saved && saved.scrollY > 240 && saved.scrollPct < 92) {
@@ -77,7 +86,7 @@ export default function TopicPage() {
     } else {
       setResumedBanner(null);
     }
-  }, [topic?.id]);
+  }, [topic?.id, navType]);
 
   // Track reading progress & persist debounced reading position
   useEffect(() => {
@@ -188,12 +197,10 @@ export default function TopicPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() =>
-              window.history.length > 1 ? navigate(-1) : navigate(`/learn/${unit.slug}`)
-            }
+            onClick={goBack}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
           >
-            <ArrowLeft size={14} /> Back
+            <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : `Unit 0${unit.number}`}
           </button>
 
           <nav

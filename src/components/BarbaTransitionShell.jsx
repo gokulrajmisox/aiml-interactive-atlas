@@ -2,10 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import {
   classifyTransition,
-  cleanupBarbaTransition,
-  ensureBarbaInitialized,
+  cleanupPageTransition,
   resolveRouteMeta,
-  runBarbaTransition,
+  runPageTransition,
   scheduleScrollTriggerRefresh,
 } from "../transitions/barbaManager";
 
@@ -22,10 +21,9 @@ export default function BarbaTransitionShell({ children }) {
   const [transitionKind, setTransitionKind] = useState("chapter-forward");
 
   useEffect(() => {
-    ensureBarbaInitialized();
     scheduleScrollTriggerRefresh();
     return () => {
-      cleanupBarbaTransition(curtainRef.current, containerRef.current);
+      cleanupPageTransition(curtainRef.current, containerRef.current);
     };
   }, []);
 
@@ -40,21 +38,20 @@ export default function BarbaTransitionShell({ children }) {
     setOverlayMeta(toMeta);
     setTransitionKind(kind);
 
-    runBarbaTransition({
+    runPageTransition({
       transitionName: kind,
       containerEl: containerRef.current,
       curtainEl: curtainRef.current,
       accentBarEl: accentBarRef.current,
       labelEl: labelRef.current,
-      toMeta,
     });
   }, [pathname, navType]);
 
   const currentMeta = resolveRouteMeta(pathname);
 
   return (
-    <div data-barba="wrapper" className="relative w-full">
-      {/* Barba.js + GSAP Cinematic Curtain Overlay */}
+    <div data-transition-wrapper className="relative w-full">
+      {/* Native React Router + GSAP Directional Curtain Overlay */}
       <div
         ref={curtainRef}
         aria-hidden="true"
@@ -87,11 +84,11 @@ export default function BarbaTransitionShell({ children }) {
         </div>
       </div>
 
-      {/* Barba Container */}
+      {/* Transition Container (owned 100% by React Router) */}
       <div
         ref={containerRef}
-        data-barba="container"
-        data-barba-namespace={currentMeta.namespace}
+        data-transition-container
+        data-route-namespace={currentMeta.namespace}
         className="w-full"
       >
         {children}

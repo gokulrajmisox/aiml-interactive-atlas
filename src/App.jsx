@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import React, { Suspense, lazy, useEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { ThemeProvider } from "./store/useThemeStore";
 import { LearningProvider } from "./store/useLearningStore";
@@ -31,14 +31,141 @@ const GlossaryPage = lazy(() => import("./pages/GlossaryPage"));
 const RevisionPage = lazy(() => import("./pages/RevisionPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 
-function ScrollToTopOnPush() {
-  const { pathname } = useLocation();
+const SCROLL_STORE_KEY = "aiml-atlas-scroll-positions-v1";
+const MAX_SCROLL_ENTRIES = 60;
+const memoryScrollMap = new Map();
+
+function readScrollStore() {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === "number" && Number.isFinite(v)) memoryScrollMap.set(k, v);
+      }
+    }
+  } catch {
+    // Ignore restricted sessionStorage
+  }
+}
+
+function writeScrollPosition(key, y) {
+  if (!key || !Number.isFinite(y)) return;
+  memoryScrollMap.delete(key);
+  memoryScrollMap.set(key, Math.max(0, Math.round(y)));
+  while (memoryScrollMap.size > MAX_SCROLL_ENTRIES) {
+    const oldest = memoryScrollMap.keys().next().value;
+    if (oldest === undefined) break;
+    memoryScrollMap.delete(oldest);
+  }
+  try {
+    const obj = {};
+    for (const [k, v] of memoryScrollMap.entries()) obj[k] = v;
+    sessionStorage.setItem(SCROLL_STORE_KEY, JSON.stringify(obj));
+  } catch {
+    // Ignore quota / privacy errors
+  }
+}
+
+readScrollStore();
+
+function ScrollManager() {
+  const location = useLocation();
   const navType = useNavigationType();
+  const activeKeyRef = useRef(location.key);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("scrollRestoration" in window.history)) return undefined;
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  // Continuously save scroll position for the active history entry
+  useEffect(() => {
+    const entryKey = location.key;
+    activeKeyRef.current = entryKey;
+    let raf = 0;
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (activeKeyRef.current === entryKey) {
+          writeScrollPosition(entryKey, window.scrollY);
+        }
+      });
+    };
+
+    const onPageHide = () => {
+      writeScrollPosition(entryKey, window.scrollY);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [location.key]);
+
+  // Restore scroll position on POP (Back/Forward), or scroll to top/#hash on PUSH/REPLACE
   useEffect(() => {
     if (navType !== "POP") {
+      if (location.hash) {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: "instant" });
+          return undefined;
+        }
+      }
       window.scrollTo({ top: 0, behavior: "instant" });
+      return undefined;
     }
-  }, [pathname, navType]);
+
+    const targetY = memoryScrollMap.get(location.key);
+    if (typeof targetY !== "number") return undefined;
+
+    let cancelled = false;
+    let attempts = 0;
+    let timer = 0;
+
+    const cancel = () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+
+    const tryRestore = () => {
+      if (cancelled) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: Math.min(targetY, maxScroll), behavior: "instant" });
+      attempts += 1;
+      // Keep retrying briefly while lazy route chunks, KaTeX, or SVG layouts expand the page height
+      if (maxScroll < targetY && attempts < 15) {
+        timer = window.setTimeout(tryRestore, 60);
+      }
+    };
+
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchstart", cancel, { passive: true, once: true });
+    window.addEventListener("keydown", cancel, { passive: true, once: true });
+
+    const raf = requestAnimationFrame(tryRestore);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
+  }, [location.key, location.pathname, location.hash, navType]);
+
   return null;
 }
 
@@ -87,7 +214,7 @@ export default function App() {
               cursorSize={24}
               contrastBoost={1.45}
             >
-              <ScrollToTopOnPush />
+              <ScrollManager />
               <AppShell>
                 <BarbaTransitionShell>
                   <AppRoutes />

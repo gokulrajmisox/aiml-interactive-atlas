@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigationType, useParams } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -28,6 +28,7 @@ import {
 } from "@/data/problemsRegistry";
 import { useLearning } from "@/store/useLearningStore";
 import { useMascot } from "@/mascot/mascotStore";
+import { useSafeBack } from "@/hooks/useSafeBack";
 import RichContent from "@/components/RichContent";
 import { DisplayMath } from "@/components/MathBlock";
 import ProblemDiagram from "@/components/problems/ProblemDiagram";
@@ -37,7 +38,7 @@ import LessonLabPicker from "@/components/interactive/LessonLabPicker";
 
 export default function ProblemDetailPage() {
   const { unitSlug, problemSlug } = useParams();
-  const navigate = useNavigate();
+  const navType = useNavigationType();
   const articleRef = useRef<HTMLElement>(null);
 
   const {
@@ -64,11 +65,12 @@ export default function ProblemDetailPage() {
   const [showWorkedExample, setShowWorkedExample] = useState(true);
 
   const normalizedUnit = normalizeUnitSlug(unitSlug);
-  if (unitSlug && normalizedUnit && unitSlug !== normalizedUnit) {
-    return <Navigate to={`/problems/${normalizedUnit}/${problemSlug}`} replace />;
-  }
+  const needsCanonicalRedirect = Boolean(unitSlug && normalizedUnit && unitSlug !== normalizedUnit);
+  const fallbackUnitPath = normalizedUnit ? `/problems/${normalizedUnit}` : "/problems";
+  const { goBack, hasInAppHistory } = useSafeBack(doc?.navigation.unitPath || fallbackUnitPath);
 
   useEffect(() => {
+    if (needsCanonicalRedirect) return undefined;
     let active = true;
     setLoading(true);
     setNotFound(false);
@@ -90,13 +92,19 @@ export default function ProblemDetailPage() {
     return () => {
       active = false;
     };
-  }, [normalizedUnit, problemSlug]);
+  }, [normalizedUnit, problemSlug, needsCanonicalRedirect]);
 
-  // Visit tracking + restore reading position
+  // Visit tracking + restore reading position on PUSH/REPLACE visits.
+  // On POP (Back/Forward), ScrollManager restores the exact history entry scroll position.
   useEffect(() => {
-    if (!doc) return;
+    if (!doc) return undefined;
     recordProblemVisit(doc.id);
     setReadProgress(0);
+
+    if (navType === "POP") {
+      setResumedBanner(null);
+      return undefined;
+    }
 
     const saved = problemReadingPositions[doc.id];
     if (saved && saved.scrollY > 280 && saved.scrollPct < 92) {
@@ -111,7 +119,8 @@ export default function ProblemDetailPage() {
       };
     }
     setResumedBanner(null);
-  }, [doc?.id]);
+    return undefined;
+  }, [doc?.id, navType]);
 
   // Track scroll progress & debounced reading position save
   useEffect(() => {
@@ -167,6 +176,10 @@ export default function ProblemDetailPage() {
 
     return () => ctx.revert();
   }, [doc?.id]);
+
+  if (needsCanonicalRedirect) {
+    return <Navigate to={`/problems/${normalizedUnit}/${problemSlug}`} replace />;
+  }
 
   if (loading) {
     return (
@@ -227,10 +240,10 @@ export default function ProblemDetailPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => navigate(doc.navigation.unitPath)}
+            onClick={goBack}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
           >
-            <ArrowLeft size={14} /> Unit 0{doc.unit}
+            <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : `Unit 0${doc.unit}`}
           </button>
 
           <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex flex-wrap items-center gap-1.5">

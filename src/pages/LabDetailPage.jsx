@@ -1,13 +1,14 @@
 import React from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Database, ExternalLink, FileCode2 } from "lucide-react";
 import { useLearning } from "../store/useLearningStore";
 import RichContent from "../components/RichContent";
 import LessonLabPicker from "../components/interactive/LessonLabPicker";
+import { useSafeBack } from "../hooks/useSafeBack";
 
 export default function LabDetailPage() {
   const { labSlug } = useParams();
-  const navigate = useNavigate();
+  const { goBack, hasInAppHistory } = useSafeBack("/labs");
   const { data, glossaryMap } = useLearning();
 
   const allLabs = data.experiments.flatMap((exp) =>
@@ -40,10 +41,10 @@ export default function LabDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/labs"))}
+          onClick={goBack}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
         >
-          <ArrowLeft size={14} /> Back
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Labs"}
         </button>
 
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">
