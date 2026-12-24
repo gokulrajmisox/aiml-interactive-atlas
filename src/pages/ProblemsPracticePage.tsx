@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   HelpCircle,
@@ -16,6 +17,7 @@ import {
   type PracticeQuestion,
 } from "@/data/problemsRegistry";
 import { useLearning } from "@/store/useLearningStore";
+import { useSafeBack } from "@/hooks/useSafeBack";
 
 interface PracticeDeckItem extends PracticeQuestion {
   problemId: string;
@@ -27,6 +29,7 @@ interface PracticeDeckItem extends PracticeQuestion {
 
 export default function ProblemsPracticePage() {
   const [searchParams] = useSearchParams();
+  const { goBack, hasInAppHistory } = useSafeBack("/problems");
   const { practiceAttempts, recordPracticeAttempt } = useLearning();
 
   const initialUnit = Number(searchParams.get("unit")) || 0;
@@ -111,6 +114,24 @@ export default function ProblemsPracticePage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={goBack}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
+        >
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Problems Hub"}
+        </button>
+
+        <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">
+          <Link to="/" className="hover:text-[#0d0d0c]">Home</Link>
+          <span>/</span>
+          <Link to="/problems" className="hover:text-[#0d0d0c]">Problems</Link>
+          <span>/</span>
+          <span className="text-[#0d0d0c] font-semibold">Practice</span>
+        </nav>
+      </div>
+
       <header className="space-y-5 pb-6 border-b border-[#0d0d0c]/15">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">

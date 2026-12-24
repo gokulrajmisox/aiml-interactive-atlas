@@ -1,11 +1,12 @@
 import React from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { UNIT_THEMES, useLearning } from "../store/useLearningStore";
+import { useSafeBack } from "../hooks/useSafeBack";
 
 export default function UnitPage() {
   const { unitSlug } = useParams();
-  const navigate = useNavigate();
+  const { goBack, hasInAppHistory } = useSafeBack("/learn");
   const { data, completed, quizScores, unitPercent } = useLearning();
 
   const unit = data.units.find((u) => u.slug === unitSlug);
@@ -32,10 +33,10 @@ export default function UnitPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/learn"))}
+          onClick={goBack}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
         >
-          <ArrowLeft size={14} /> Back
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Curriculum"}
         </button>
 
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">

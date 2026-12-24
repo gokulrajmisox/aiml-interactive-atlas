@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,10 +20,11 @@ import {
   type DifficultyLevel,
 } from "@/data/problemsRegistry";
 import { useLearning } from "@/store/useLearningStore";
+import { useSafeBack } from "@/hooks/useSafeBack";
 
 export default function ProblemUnitPage() {
   const { unitSlug } = useParams();
-  const navigate = useNavigate();
+  const { goBack, hasInAppHistory } = useSafeBack("/problems");
   const {
     problemCompleted,
     problemBookmarks,
@@ -37,11 +38,26 @@ export default function ProblemUnitPage() {
   const [statusFilter, setStatusFilter] = useState<"all" | "remaining" | "completed" | "important" | "bookmarked">("all");
 
   const normalized = normalizeUnitSlug(unitSlug);
+  const unit = getUnitBySlug(normalized || unitSlug);
+  const unitProblems = unit?.problems || [];
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return unitProblems.filter((p) => {
+      if (diffFilter !== "all" && p.difficulty !== diffFilter) return false;
+      if (statusFilter === "remaining" && problemCompleted.includes(p.id)) return false;
+      if (statusFilter === "completed" && !problemCompleted.includes(p.id)) return false;
+      if (statusFilter === "important" && !p.important) return false;
+      if (statusFilter === "bookmarked" && !problemBookmarks.includes(p.id)) return false;
+      if (q && !`${p.title} ${p.topicTitle} ${p.preview}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [unitProblems, query, diffFilter, statusFilter, problemCompleted, problemBookmarks]);
+
   if (unitSlug && normalized && unitSlug !== normalized) {
     return <Navigate to={`/problems/${normalized}`} replace />;
   }
 
-  const unit = getUnitBySlug(unitSlug);
   if (!unit) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-20 space-y-4">
@@ -60,29 +76,16 @@ export default function ProblemUnitPage() {
   const nextUnit = PROBLEMS_INDEX.units.find((u) => u.number === unit.number + 1);
   const nextUnsolved = unit.problems.find((p) => !problemCompleted.includes(p.id)) || unit.problems[0];
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return unit.problems.filter((p) => {
-      if (diffFilter !== "all" && p.difficulty !== diffFilter) return false;
-      if (statusFilter === "remaining" && problemCompleted.includes(p.id)) return false;
-      if (statusFilter === "completed" && !problemCompleted.includes(p.id)) return false;
-      if (statusFilter === "important" && !p.important) return false;
-      if (statusFilter === "bookmarked" && !problemBookmarks.includes(p.id)) return false;
-      if (q && !`${p.title} ${p.topicTitle} ${p.preview}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [unit.problems, query, diffFilter, statusFilter, problemCompleted, problemBookmarks]);
-
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 space-y-10">
       {/* Top Bar: Back + Breadcrumbs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => navigate("/problems")}
+          onClick={goBack}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0d0d0c]/20 text-xs font-mono uppercase tracking-wider hover:bg-[#0d0d0c] hover:text-[#e5e5e0] transition-colors cursor-pointer"
         >
-          <ArrowLeft size={14} /> Problems Hub
+          <ArrowLeft size={14} /> {hasInAppHistory ? "Back" : "Problems Hub"}
         </button>
 
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#6f6f5c] flex items-center gap-2">

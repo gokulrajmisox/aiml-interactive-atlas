@@ -1,4 +1,3 @@
-import barba from "@barba/core";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import data from "../data/studyGuideData.json";
@@ -6,8 +5,10 @@ import { getProblemSummaryByRoute, getUnitBySlug } from "../data/problemsRegistr
 import { EXPERIMENTS } from "../data/experimentsCatalog";
 import { UNIT_THEMES } from "../store/useLearningStore";
 
-let initialized = false;
 let activeTimeline = null;
+let activeTransitionToken = 0;
+let pendingRefreshRaf = 0;
+let pendingFontsToken = 0;
 
 /**
  * Resolve destination metadata (transition kind, unit accent, eyebrow, title)
@@ -171,66 +172,49 @@ export function classifyTransition(fromMeta, toMeta, navType) {
 }
 
 /**
- * Safely refresh ScrollTrigger once layout & webfonts settle.
+ * Safely refresh ScrollTrigger once layout & webfonts settle, cancelling superseded refreshes.
  */
 export function scheduleScrollTriggerRefresh() {
   if (typeof window === "undefined") return;
-  requestAnimationFrame(() => {
+  if (pendingRefreshRaf) {
+    cancelAnimationFrame(pendingRefreshRaf);
+    pendingRefreshRaf = 0;
+  }
+  const token = ++pendingFontsToken;
+  pendingRefreshRaf = requestAnimationFrame(() => {
+    pendingRefreshRaf = 0;
     ScrollTrigger.refresh();
   });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      if (token !== pendingFontsToken) return;
+      requestAnimationFrame(() => {
+        if (token === pendingFontsToken) ScrollTrigger.refresh();
+      });
     });
   }
 }
 
 /**
- * Initialize @barba/core once with SPA-safe lifecycle hooks.
- * IMPORTANT: React Router owns DOM reconciliation & component lifecycles.
- * Each page cleans up ONLY its own ScrollTriggers via useGSAP / gsap.context().revert().
- * We intentionally NEVER call `ScrollTrigger.getAll().forEach(st => st.kill())` inside
- * `afterLeave`, because React mounts the destination page BEFORE the curtain finishes
- * sweeping — killing global ScrollTriggers there was destroying the new page's animations
- * and leaving sections permanently hidden at opacity: 0 until a manual refresh.
+ * Immediately stop any active GSAP route transition, cancel pending refreshes,
+ * and restore clean DOM visibility. Prevents stuck overlays or half-transparent
+ * pages on rapid Back/Forward navigation or unmount.
  */
-export function ensureBarbaInitialized() {
-  if (initialized || typeof window === "undefined") return;
-  try {
-    barba.hooks.before(() => {
-      document.documentElement.dataset.barbaTransitioning = "true";
-    });
-    barba.hooks.afterEnter(() => {
-      delete document.documentElement.dataset.barbaTransitioning;
-      scheduleScrollTriggerRefresh();
-    });
-
-    barba.init({
-      preventRunning: true,
-      prevent: () => true,
-      transitions: [
-        { name: "chapter-forward", leave() {}, enter() {} },
-        { name: "chapter-back", leave() {}, enter() {} },
-        { name: "unit-switch", leave() {}, enter() {} },
-        { name: "lab-enter", leave() {}, enter() {} },
-      ],
-    });
-    initialized = true;
-  } catch {
-    // Graceful fallback if wrapper not mounted yet
+export function cleanupPageTransition(curtainEl, containerEl) {
+  activeTransitionToken += 1;
+  if (pendingRefreshRaf) {
+    cancelAnimationFrame(pendingRefreshRaf);
+    pendingRefreshRaf = 0;
   }
-}
+  pendingFontsToken += 1;
 
-/**
- * Immediately stop any active transition and restore clean DOM visibility.
- * Prevents stuck overlays or half-transparent pages on rapid navigation or unmount.
- */
-export function cleanupBarbaTransition(curtainEl, containerEl) {
   if (activeTimeline) {
     activeTimeline.kill();
     activeTimeline = null;
   }
-  delete document.documentElement.dataset.barbaTransitioning;
+  if (typeof document !== "undefined") {
+    delete document.documentElement.dataset.routeTransitioning;
+  }
   if (curtainEl) {
     gsap.killTweensOf(curtainEl);
     gsap.set(curtainEl, { autoAlpha: 0, pointerEvents: "none", clearProps: "clipPath" });
@@ -242,60 +226,65 @@ export function cleanupBarbaTransition(curtainEl, containerEl) {
 }
 
 /**
- * Run a fast, non-blocking Barba-orchestrated GSAP cinematic page transition:
- * before -> beforeLeave -> afterLeave -> beforeEnter -> afterEnter
- * Never offsets container `y` (which breaks ScrollTrigger measurements) and
- * never leaves elements hidden if interrupted.
+ * Run a fast, non-blocking GSAP directional page transition driven strictly by
+ * React Router navigation events (`useLocation` + `useNavigationType`).
+ *
+ * NOTE: `@barba/core` was intentionally removed here because `barba.init()` binds
+ * a global `window.addEventListener("popstate", ...)` that bypasses `prevent: () => true`,
+ * causing browser Back/Forward presses to fire XHR requests and `window.location.assign()`
+ * reloads outside React Router (yielding Vercel 404 errors and broken DOM reconciliation).
+ *
+ * Never mutates browser history, never intercepts clicks/popstate, never fetches HTML,
+ * never offsets container `y` (preserving ScrollTrigger measurements), and cleanly
+ * cancels mid-flight timelines on rapid Back/Forward presses.
  */
-export function runBarbaTransition({
+export function runPageTransition({
   transitionName,
   containerEl,
   curtainEl,
   accentBarEl,
   labelEl,
-  toMeta,
 }) {
   const prefersReduced =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  cleanupBarbaTransition(curtainEl, containerEl);
+  cleanupPageTransition(curtainEl, containerEl);
 
   if (prefersReduced || !curtainEl || !containerEl) {
     scheduleScrollTriggerRefresh();
     return;
   }
 
+  const token = activeTransitionToken;
   const isBack = transitionName === "chapter-back";
   const isUnit = transitionName === "unit-switch";
-
-  try {
-    barba.hooks.do("before", { transitionName, toMeta });
-    barba.hooks.do("beforeLeave", { container: containerEl });
-  } catch {
-    // ignore if barba hooks unavailable
-  }
 
   const enterFrom = isBack ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)";
   const exitTo = isBack ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
 
+  document.documentElement.dataset.routeTransitioning = "true";
+
   const tl = gsap.timeline({
     onComplete: () => {
+      if (token !== activeTransitionToken) return;
       gsap.set(curtainEl, { autoAlpha: 0, pointerEvents: "none", clearProps: "clipPath" });
       gsap.set(containerEl, { clearProps: "transform,opacity" });
-      try {
-        barba.hooks.do("afterEnter", { container: containerEl, toMeta });
-      } catch {
-        delete document.documentElement.dataset.barbaTransitioning;
-        scheduleScrollTriggerRefresh();
-      }
+      delete document.documentElement.dataset.routeTransitioning;
+      scheduleScrollTriggerRefresh();
       activeTimeline = null;
+    },
+    onInterrupt: () => {
+      if (token !== activeTransitionToken) return;
+      gsap.set(curtainEl, { autoAlpha: 0, pointerEvents: "none", clearProps: "clipPath" });
+      gsap.set(containerEl, { clearProps: "transform,opacity" });
+      delete document.documentElement.dataset.routeTransitioning;
     },
   });
 
   activeTimeline = tl;
 
-  // 1. Fast directional curtain sweeps across with destination chapter/unit title
+  // 1. Directional curtain sweep with destination chapter/unit title
   tl.set(curtainEl, {
     autoAlpha: 1,
     pointerEvents: "none",
@@ -305,35 +294,27 @@ export function runBarbaTransition({
     .set(accentBarEl, { scaleX: 0, transformOrigin: isBack ? "right center" : "left center" })
     .to(curtainEl, {
       clipPath: "inset(0% 0% 0% 0%)",
-      duration: isUnit ? 0.24 : 0.2,
+      duration: isUnit ? 0.22 : 0.18,
       ease: "power3.inOut",
-      onComplete: () => {
-        try {
-          barba.hooks.do("afterLeave", { container: containerEl });
-          barba.hooks.do("beforeEnter", { container: containerEl, toMeta });
-        } catch {
-          // ignore
-        }
-      },
     })
-    .to(accentBarEl, { scaleX: 1, duration: 0.18, ease: "power2.out" }, "-=0.1")
-    .to(labelEl, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, "-=0.14")
-    .to({}, { duration: isUnit ? 0.1 : 0.05 })
-    // 2. Curtain sweeps out cleanly while destination content is already rendered & ready
-    .to(labelEl, { opacity: 0, y: -10, duration: 0.12, ease: "power2.in" })
+    .to(accentBarEl, { scaleX: 1, duration: 0.16, ease: "power2.out" }, "-=0.09")
+    .to(labelEl, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, "-=0.12")
+    .to({}, { duration: isUnit ? 0.08 : 0.04 })
+    // 2. Sweep out cleanly while React Router's destination view is already mounted
+    .to(labelEl, { opacity: 0, y: -10, duration: 0.1, ease: "power2.in" })
     .to(
       curtainEl,
       {
         clipPath: exitTo,
-        duration: isUnit ? 0.28 : 0.24,
+        duration: isUnit ? 0.24 : 0.2,
         ease: "power3.inOut",
       },
-      "-=0.05"
+      "-=0.04"
     )
     .fromTo(
       containerEl,
-      { opacity: 0.88 },
-      { opacity: 1, duration: 0.22, ease: "power2.out", clearProps: "opacity" },
-      "-=0.18"
+      { opacity: 0.9 },
+      { opacity: 1, duration: 0.2, ease: "power2.out", clearProps: "opacity" },
+      "-=0.16"
     );
 }

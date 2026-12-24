@@ -22,7 +22,7 @@ export default defineConfig({
           if (id.includes("node_modules")) {
             if (id.includes("three") || id.includes("@react-three")) return "vendor-three";
             if (id.includes("katex")) return "vendor-katex";
-            if (id.includes("gsap") || id.includes("@barba")) return "vendor-motion";
+            if (id.includes("gsap")) return "vendor-motion";
             if (id.includes("@hugeicons") || id.includes("lucide-react")) return "vendor-icons";
             if (id.includes("react-router") || id.includes("react-dom") || id.includes("/react/")) {
               return "vendor-react";
